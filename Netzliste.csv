@@ -1,6 +1,6 @@
 Netlist
 
-Exported from WebController_1E1.sch at 28.12.2026 10:57
+Exported from WebController_1E1.sch at 28.12.2026 11:03
 
 EAGLE Version 9.7.0 Copyright (c) 1988-2026 Autodesk, Inc.
 
@@ -258,15 +258,14 @@ NEOPIXEL   ESP32-S3 IO16     IO16       1
 NEOPIXEL_  R20      1        1          1
            X1       38       S          1
 
-OE         IC1      7        !2OE       1
-           IC3      7        !2OE       1
-
 OE_ENC1    ESP32-S3 IO13     IO13       1
            IC3      1        !1OE       1
+           IC3      7        !2OE       1
            R23      1        1          1
 
 OE_ENC2    ESP32-S3 IO14     IO14       1
            IC1      1        !1OE       1
+           IC1      7        !2OE       1
            R21      1        1          1
 
 OE_NEO     ESP32-S3 IO17     IO17       1
