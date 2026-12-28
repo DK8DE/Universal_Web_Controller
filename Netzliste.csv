@@ -1,6 +1,6 @@
 Netlist
 
-Exported from WebController_1E1.sch at 28.12.2026 11:03
+Exported from WebController_1E1.sch at 28.12.2026 17:27
 
 EAGLE Version 9.7.0 Copyright (c) 1988-2026 Autodesk, Inc.
 
@@ -43,6 +43,7 @@ Net        Part     Pad      Pin        Sheet
            C2       1        1          1
            C20      1        +          1
            C5       2        2          1
+           F2       1        1          1
            FB1      1        1          1
            IC5      5        VCC        1
            U2       1        CTL        1
@@ -155,6 +156,7 @@ GND        +3.5V.OK 1        K          1
            U2       6        FIN        1
            X1       37       S          1
            X2       2        S          1
+           X3       2        S          1
 
 IC_USB_N   ESP32-S3 IO19     IO19       1
            R15      2        2          1
@@ -219,6 +221,9 @@ N$1        IC5      4        Y          1
 
 N$2        R12      1        1          1
            U$1      REXT     REXT       1
+
+N$3        F2       2        2          1
+           X3       1        S          1
 
 N$4        C10      2        2          1
            IC3      5        2A         1
