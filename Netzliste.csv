@@ -1,12 +1,10 @@
 Netlist
 
-Exported from WebController_1E1.sch at 28.12.2026 10:09
+Exported from WebController_1E1.sch at 28.12.2026 10:57
 
 EAGLE Version 9.7.0 Copyright (c) 1988-2026 Autodesk, Inc.
 
 Net        Part     Pad      Pin        Sheet
-
-+3V1       C19      1        1          1
 
 +3V3       C12      2        2          1
            C13      1        +          1
@@ -25,7 +23,10 @@ Net        Part     Pad      Pin        Sheet
            R10      2        2          1
            R11      2        2          1
            R13      2        2          1
-           R21      1        1          1
+           R21      2        2          1
+           R22      2        2          1
+           R23      2        2          1
+           R24      2        2          1
            R29      1        1          1
            R7       1        1          1
            R8       1        1          1
@@ -38,10 +39,12 @@ Net        Part     Pad      Pin        Sheet
            X2       1        S          1
 
 +5V        C1       1        1          1
+           C19      1        1          1
            C2       1        1          1
            C20      1        +          1
            C5       2        2          1
            FB1      1        1          1
+           IC5      5        VCC        1
            U2       1        CTL        1
            U2       2        VCC        1
            X1       39       S          1
@@ -161,7 +164,7 @@ IC_USB_P   ESP32-S3 IO20     IO20       1
 
 INT        ESP32-S3 IO10     IO10       1
            IC2      1        !INT       1
-           R21      2        2          1
+           R22      1        1          1
 
 LED00      U$1      LED0     LED0       1
            X1       1        S          1
@@ -217,8 +220,6 @@ N$1        IC5      4        Y          1
 N$2        R12      1        1          1
            U$1      REXT     REXT       1
 
-N$3        IC5      5        VCC        1
-
 N$4        C10      2        2          1
            IC3      5        2A         1
            R14      1        1          1
@@ -257,12 +258,22 @@ NEOPIXEL   ESP32-S3 IO16     IO16       1
 NEOPIXEL_  R20      1        1          1
            X1       38       S          1
 
-OE         ESP32-S3 IO11     IO11       1
-           IC1      1        !1OE       1
-           IC1      7        !2OE       1
-           IC3      1        !1OE       1
+OE         IC1      7        !2OE       1
            IC3      7        !2OE       1
+
+OE_ENC1    ESP32-S3 IO13     IO13       1
+           IC3      1        !1OE       1
+           R23      1        1          1
+
+OE_ENC2    ESP32-S3 IO14     IO14       1
+           IC1      1        !1OE       1
+           R21      1        1          1
+
+OE_NEO     ESP32-S3 IO17     IO17       1
            IC5      1        !OE        1
+           R24      1        1          1
+
+OE_PCA     ESP32-S3 IO11     IO11       1
            R10      1        1          1
            U$1      OE       OE         1
 
