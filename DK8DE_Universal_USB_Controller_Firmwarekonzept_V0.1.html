@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DK8DE Universal USB Controller – Firmware- und Softwarekonzept V0.20</title><style>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DK8DE Universal USB Controller – Firmware- und Softwarekonzept V0.21</title><style>
 :root{color-scheme:light;--bg:#fff;--fg:#202124;--muted:#60646c;--line:#dedfe2;--soft:#f5f6f7;--blue-bg:#eaf1ff;--purple-bg:#f2eaff;--green-bg:#eaf8ef;--amber-bg:#fff5e0;--accent:#2563eb}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#181a1b;--fg:#f0f0f0;--muted:#a9adb5;--line:#3d4147;--soft:#262a2e;--blue-bg:#202e48;--purple-bg:#332747;--green-bg:#18382a;--amber-bg:#3a2c19;--accent:#85b2ff}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.65}main{max-width:920px;margin:0 auto;padding:40px 32px 72px}header{margin-bottom:38px}h1{font-size:clamp(30px,5vw,39px);line-height:1.16;letter-spacing:-.03em;margin:0 0 12px;font-weight:720}.subtitle{font-size:22px;font-weight:600;margin:0;color:var(--muted)}h2{font-size:29px;letter-spacing:-.025em;line-height:1.25;margin:32px 0 22px}h3{font-size:22px;line-height:1.35;letter-spacing:-.015em;margin:28px 0 14px}h4{font-size:18px;margin:22px 0 10px}p{margin:0 0 15px}ul{margin:0 0 18px;padding-left:25px}li{padding:1px 0}section+section{border-top:1px solid var(--line);margin-top:32px;padding-top:8px}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;margin:18px 0 22px;overflow-wrap:anywhere}th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650}code{background:var(--soft);border-radius:4px;padding:2px 5px;font-size:.92em}figure{margin:22px 0}svg{display:block;width:100%;height:auto;overflow:visible}figcaption{color:var(--muted);font-size:13px;margin-top:8px}.component-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}.component{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;min-width:0}.component svg{border-radius:7px;margin-bottom:12px}.component strong{display:block;line-height:1.4}.component figcaption{margin-top:3px}.toc{display:flex;flex-wrap:wrap;gap:8px 18px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:26px;font-size:13px}.toc a{color:var(--accent);text-decoration:none}.toc a:hover{text-decoration:underline} @media(max-width:600px){main{padding:22px 17px 45px}.component-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}h2{font-size:25px}h3{font-size:19px}th,td{padding:8px}.subtitle{font-size:18px}}
 @media print{:root{color-scheme:light;--bg:#fff;--fg:#202124;--muted:#60646c;--line:#dedfe2;--soft:#f5f6f7;--blue-bg:#eaf1ff;--purple-bg:#f2eaff;--green-bg:#eaf8ef;--amber-bg:#fff5e0}body{font-size:11pt}main{max-width:none;padding:0}.toc{display:none}h2,h3,h4{break-after:avoid}figure,table,.component{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style></head><body><main><header>
 <h1>DK8DE Universal USB Controller</h1>
-<p class="subtitle">Firmware- und Softwarekonzept – Version 0.20</p>
-</header><nav class="toc" aria-label="Inhaltsübersicht"><a href="#kapitel-1">1. Anwendung</a><a href="#kapitel-2">2. Konfiguration</a><a href="#kapitel-3">3. Firmware</a><a href="#kapitel-4">4. Protokoll</a><a href="#kapitel-5">5. Planung</a><a href="#kapitel-6">6. Hardware-Pinbelegung</a><a href="#kapitel-7">7. Konfiguration, Profile und Speicher</a><a href="#kapitel-8">8. IDs, API-Zuordnung und Zustandsabgleich</a><a href="#kapitel-9">9. Taster, Schalter und Ereignisse</a><a href="#kapitel-10">10. Encoder-Auswertung</a><a href="#kapitel-11">11. LED-, RGB- und NeoPixel-Steuerung</a><a href="#kapitel-11-15">11.15 NeoPixel-Anzeigen und Timer</a><a href="#kapitel-12">12. OLED-Display und Anzeigeelemente</a><a href="#kapitel-13">13. Serielles Kommunikationsprotokoll</a><a href="#kapitel-14">14. JavaScript-API</a><a href="#kapitel-15">15. Python-API</a><a href="#kapitel-16">16. Grafischer Konfigurationseditor</a><a href="#kapitel-17">17. Firmware-Updates und Versionsverwaltung</a><a href="#kapitel-18">18. Fehlerbehandlung und Hardwarediagnose</a><a href="#kapitel-19">19. Softwarearchitektur und Entwicklungsphasen</a><a href="#kapitel-20">20. FT-991/A Audiomanager – Referenzanwendung</a></nav>
+<p class="subtitle">Firmware- und Softwarekonzept – Version 0.21</p>
+</header><nav class="toc" aria-label="Inhaltsübersicht"><a href="#kapitel-1">1. Anwendung</a><a href="#kapitel-2">2. Konfiguration</a><a href="#kapitel-3">3. Firmware</a><a href="#kapitel-4">4. Protokoll</a><a href="#kapitel-5">5. Planung</a><a href="#kapitel-6">6. Hardware-Pinbelegung</a><a href="#kapitel-7">7. Konfiguration, Profile und Speicher</a><a href="#kapitel-8">8. IDs, API-Zuordnung und Zustandsabgleich</a><a href="#kapitel-9">9. Taster, Schalter und Ereignisse</a><a href="#kapitel-10">10. Encoder-Auswertung</a><a href="#kapitel-11">11. LED-, RGB- und NeoPixel-Steuerung</a><a href="#kapitel-11-15">11.15 NeoPixel-Anzeigen und Timer</a><a href="#kapitel-12">12. OLED-Display und Anzeigeelemente</a><a href="#kapitel-13">13. Serielles Kommunikationsprotokoll</a><a href="#kapitel-14">14. JavaScript-API</a><a href="#kapitel-15">15. Python-API</a><a href="#kapitel-16">16. Grafischer Konfigurationseditor</a><a href="#kapitel-17">17. Firmware-Updates und Versionsverwaltung</a><a href="#kapitel-18">18. Fehlerbehandlung und Hardwarediagnose</a><a href="#kapitel-19">19. Softwarearchitektur und Entwicklungsphasen</a><a href="#kapitel-20">20. FT-991/A Audiomanager – Referenzanwendung</a><a href="#kapitel-21">21. USB Composite, MIDI und HID</a><a href="#anhang-usb-test">Anhang A: USB-Testcode</a></nav>
 <section id="kapitel-1">
 <h2>1. Vorstellung und Anwendungsbereich</h2>
 <h3>1.1 Grundidee</h3>
@@ -20,7 +20,7 @@
 <ul>
 <li>WebSDR-Empfänger</li><li>SDR-Software</li><li>FM-Funknetz</li><li>Amateurfunkanwendungen</li><li>VFO- und Frequenzsteuerungen</li><li>Rotorsteuerungen</li><li>Audiosteuerungen</li><li>Individuell entwickelte Webanwendungen</li><li>Lokal installierte Python-, C++- oder andere Programme</li><li>Universelle Bedien- und Steuerungspanele</li><li>Visualisierung von Betriebszuständen</li>
 </ul>
-<p>Die Kommunikation erfolgt über USB mittels einer eigenen seriellen Schnittstelle. Browserbasierte Anwendungen können den Controller direkt über Web Serial einbinden.</p>
+<p>Die Kommunikation erfolgt über ein USB-Verbundgerät mit CDC-ACM für das eigene binäre Protokoll, USB MIDI 1.0, HID Keyboard und HID Consumer Control (siehe <a href="#kapitel-21">Kapitel 21</a>). Browserbasierte Anwendungen können den Controller direkt über Web Serial einbinden.</p>
 <h3>1.3 Modularer Hardwareaufbau</h3>
 <p>Die Platine dient als zentrale Controllerplatine, an der die verschiedenen Bedienelemente und Anzeigeelemente angeschlossen werden können.</p>
 <p>Sämtliche dafür vorgesehenen Ein- und Ausgänge werden auf Steckverbindungen herausgeführt. Dadurch kann die eigentliche Frontplatte unabhängig von der Controllerplatine aufgebaut werden.</p>
@@ -125,13 +125,14 @@
 </section>
 <section id="kapitel-5">
 <h2>5. Weitere Planungsschritte</h2>
-<p>Kapitel 6 bis 19 sind als Fach- und Architekturkonzept ausgearbeitet. Kapitel 19 beschreibt den vereinbarten Entwicklungs- und Testfahrplan; Kapitel 20 ergänzt die konkrete Python-Referenzanwendung FT-991/A Audiomanager mit allen 13 bestätigten Integrationsentscheidungen:</p>
-<table><thead><tr><th>Kapitel</th><th>Thema</th></tr></thead><tbody><tr><td>6</td><td><a href="#kapitel-6">Festlegung der Hardware-Pinbelegung (Revision 1E1)</a></td></tr><tr><td>7</td><td><a href="#kapitel-7">Konfiguration, Profile und permanente Speicherung</a></td></tr><tr><td>8</td><td><a href="#kapitel-8">Physische und logische IDs, API-Zuordnung und Zustandsabgleich</a></td></tr><tr><td>9</td><td><a href="#kapitel-9">Taster, Schalter, Entprellung und Ereignisse</a></td></tr><tr><td>10</td><td><a href="#kapitel-10">Encoder-Auswertung und Drehbeschleunigung</a></td></tr><tr><td>11</td><td><a href="#kapitel-11">LED-, RGB- und NeoPixel-Steuerung</a></td></tr><tr><td>12</td><td><a href="#kapitel-12">OLED-Display und konfigurierbare Anzeigeelemente</a> </td></tr><tr><td>13</td><td><a href="#kapitel-13">Definition des seriellen Kommunikationsprotokolls</a></td></tr><tr><td>14</td><td><a href="#kapitel-14">JavaScript-API für Webanwendungen</a></td></tr><tr><td>15</td><td><a href="#kapitel-15">Python-API für externe Programme</a></td></tr><tr><td>16</td><td><a href="#kapitel-16">Grafischer Konfigurationseditor</a></td></tr><tr><td>17</td><td><a href="#kapitel-17">Firmware-Updates und Versionsverwaltung</a></td></tr><tr><td>18</td><td><a href="#kapitel-18">Fehlerbehandlung und Hardwarediagnose</a></td></tr><tr><td>19</td><td><a href="#kapitel-19">Softwarearchitektur und Entwicklungsphasen</a></td></tr><tr><td>20</td><td><a href="#kapitel-20">FT-991/A Audiomanager – Python-API-Referenzanwendung</a></td></tr></tbody></table>
+<p>Kapitel 6 bis 19 sind als Fach- und Architekturkonzept ausgearbeitet. Kapitel 19 beschreibt den vereinbarten Entwicklungs- und Testfahrplan; Kapitel 20 ergänzt die konkrete Python-Referenzanwendung FT-991/A Audiomanager mit allen 13 bestätigten Integrationsentscheidungen. Kapitel 21 legt die zwölf bestätigten USB-Composite-, MIDI- und HID-Entscheidungen fest; Anhang A enthält den aktuellen erfolgreichen Arduino-Test:</p>
+<table><thead><tr><th>Kapitel</th><th>Thema</th></tr></thead><tbody><tr><td>6</td><td><a href="#kapitel-6">Festlegung der Hardware-Pinbelegung (Revision 1E1)</a></td></tr><tr><td>7</td><td><a href="#kapitel-7">Konfiguration, Profile und permanente Speicherung</a></td></tr><tr><td>8</td><td><a href="#kapitel-8">Physische und logische IDs, API-Zuordnung und Zustandsabgleich</a></td></tr><tr><td>9</td><td><a href="#kapitel-9">Taster, Schalter, Entprellung und Ereignisse</a></td></tr><tr><td>10</td><td><a href="#kapitel-10">Encoder-Auswertung und Drehbeschleunigung</a></td></tr><tr><td>11</td><td><a href="#kapitel-11">LED-, RGB- und NeoPixel-Steuerung</a></td></tr><tr><td>12</td><td><a href="#kapitel-12">OLED-Display und konfigurierbare Anzeigeelemente</a> </td></tr><tr><td>13</td><td><a href="#kapitel-13">Definition des seriellen Kommunikationsprotokolls</a></td></tr><tr><td>14</td><td><a href="#kapitel-14">JavaScript-API für Webanwendungen</a></td></tr><tr><td>15</td><td><a href="#kapitel-15">Python-API für externe Programme</a></td></tr><tr><td>16</td><td><a href="#kapitel-16">Grafischer Konfigurationseditor</a></td></tr><tr><td>17</td><td><a href="#kapitel-17">Firmware-Updates und Versionsverwaltung</a></td></tr><tr><td>18</td><td><a href="#kapitel-18">Fehlerbehandlung und Hardwarediagnose</a></td></tr><tr><td>19</td><td><a href="#kapitel-19">Softwarearchitektur und Entwicklungsphasen</a></td></tr><tr><td>20</td><td><a href="#kapitel-20">FT-991/A Audiomanager – Python-API-Referenzanwendung</a></td></tr><tr><td>21</td><td><a href="#kapitel-21">USB Composite Device, MIDI und HID</a></td></tr><tr><td>A</td><td><a href="#anhang-usb-test">Original-Arduino-Machbarkeitstest</a></td></tr></tbody></table>
 <p><strong>Der entscheidende Grundgedanke des Projekts:</strong> Wir entwickeln keinen fest programmierten FM-Funknetz- oder SDR-Controller, sondern eine frei konfigurierbare Controllerplattform, die für unterschiedlichste Anwendungen verwendet werden kann.</p>
 <p>Die ID-Struktur ist in Kapitel 8 festgelegt. Optionale Encoderbeschleunigung und getrennte Displayhelligkeit werden in den folgenden Kapiteln weiter ausgearbeitet. Diese können wir bei der detaillierten Ausarbeitung der einzelnen Kapitel noch verändern.</p>
 </section>
 <section id="kapitel-6">
 <h2>6. Hardware-Pinbelegung und Schnittstellen (Revision 1E1)</h2>
+<p>Die vier USB-Funktionen nutzen dieselben nativen USB-Leitungen. Der Machbarkeitstest und die USB-Anmeldung sind in <a href="#kapitel-21">Kapitel 21</a> dokumentiert; die Pinbelegung der Produktionsplatine ändert sich dadurch nicht.</p>
 <p>Die Zuordnung der physischen Anschlüsse basiert ab dieser Revision auf dem tatsächlichen Schaltplan und der EAGLE-Netzliste, nicht auf dem früheren Funktionsbild. Die logischen IDs und die Zuordnung zu Anwendungsfunktionen bleiben frei konfigurierbar. Die Pinbelegung der Revision 1E1 ist für die Firmware festgelegt. Die Aktualisierungen wurden anhand des Schaltplans und der EAGLE-Netzliste vom 28.12.2026 um 11:03 Uhr geprüft. Die noch ausstehenden Layout-, Serviceanschluss- und Prototypenprüfungen sind in Abschnitt 6.9 dokumentiert; dies ist keine Freigabe zur Serienfertigung.</p>
 <p><strong>Quellen:</strong> <a href="WebController_1E1.pdf">Schaltplan WebController_1E1.pdf</a>, <a href="Netzliste.csv">Netzliste.csv</a> (EAGLE-Export 28.12.2026, 11:03 Uhr), Herstellerdatenblätter am Ende des Kapitels.</p>
 <h3>6.1 Hardwareübersicht</h3>
@@ -613,6 +614,7 @@
 </section>
 <section id="kapitel-10">
 <h2>10. Encoder-Auswertung und Drehbeschleunigung</h2>
+<p>MIDI- und HID-Ausgaben verwenden die logischen Encoderwerte dieser PCNT-Engine; siehe <a href="#kapitel-21">Kapitel 21</a>.</p>
 <p>Zwei unabhängig arbeitende A/B-Encoder sind optional. Die Firmware unterstützt mechanische Encoder mit Rastung, rastungslose optische oder magnetische Inkrementalencoder sowie Varianten mit oder ohne Drucktaster. Ziel ist eine flüssige Bedienung auch bei hohen Auflösungen und schnellen Drehbewegungen. Die physische Erfassung auf dem ESP32-S3 bleibt unabhängig von der aktuell gewählten Funktion, der USB-Ereignisrate und dem Browser.</p>
 <h3>10.1 Hardwaredefinition und feste Drucktaster</h3>
 <table><thead><tr><th>Komponente</th><th>A / CLK</th><th>B / DT</th><th>Hardwarefreigabe</th><th>Optionaler Drucktaster (fest)</th></tr></thead><tbody><tr><td>Encoder 1</td><td>GPIO4</td><td>GPIO5</td><td>OE_ENC1 · GPIO13 · IC3</td><td>SW15 / PCF8575 P16 / IC2 Pin 19 / X1.30</td></tr><tr><td>Encoder 2</td><td>GPIO6</td><td>GPIO7</td><td>OE_ENC2 · GPIO14 · IC1</td><td>SW16 / PCF8575 P17 / IC2 Pin 20 / X1.32</td></tr></tbody></table>
@@ -931,6 +933,7 @@ const n=e('ch11-np'),nb=e('ch11-nb'),bg=e('ch11-budget');if(n&&nb&&bg){function 
 </section>
 <section id="kapitel-13">
 <h2>13. Serielles Kommunikationsprotokoll</h2>
+<p>Das binäre Protokoll bleibt ausschließlich der CDC-ACM-Schnittstelle zugeordnet. MIDI und HID sind parallele standardisierte Transporte, keine Erweiterung der COBS-Rahmung. Siehe <a href="#kapitel-21">Kapitel 21</a>.</p>
 <p>Das gemeinsame Protokoll für native USB-Serial-Verbindungen des ESP32-S3, JavaScript/Web Serial und Python ist vollständig binär, bidirektional, kompakt und ereignisorientiert. Es ist anwendungsneutral und nutzt die bereits beschlossenen UUIDs, stabilen internen Schlüssel, Profile, Eingabe- und Anzeigeobjekte sowie den Kommunikations-Watchdog. Ziel ist eine geringe Übertragungslast sowohl im laufenden Betrieb als auch beim erstmaligen Austausch kompletter Konfigurationsbestände. Die 18 fachlichen Entscheidungen sind bestätigt. Numerische Opcodes, exakte CRC-Varianten und Testvektoren, Datenstrukturdetails und maximale Laufzeit-/Puffergrenzen werden als technische Details vor Implementierung spezifiziert; Angaben zu Übertragungslatenzen sind Entwicklungsziele, keine bereits gemessenen Garantien.</p>
 <h3>13.1 Binäres Protokoll und lesbarer Protokollmonitor</h3>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 110" role="img" aria-label="Nutzdatenvergleich"><text x="4" y="23" font-family="Arial,sans-serif" font-size="14" text-anchor="start" fill="currentColor">JSON</text><rect x="80" y="7" width="480" height="23" fill="#334155" stroke="none" rx="4"/><rect x="80" y="7" width="480" height="23" fill="#94a3b8" stroke="none" rx="4"/><text x="575" y="23" font-family="Arial,sans-serif" font-size="13" text-anchor="start" fill="currentColor">20 Byte</text><text x="4" y="58" font-family="Arial,sans-serif" font-size="14" text-anchor="start" fill="currentColor">Text</text><rect x="80" y="42" width="480" height="23" fill="#334155" stroke="none" rx="4"/><rect x="80" y="42" width="216" height="23" fill="#0ea5e9" stroke="none" rx="4"/><text x="575" y="58" font-family="Arial,sans-serif" font-size="13" text-anchor="start" fill="currentColor">9 Byte</text><text x="4" y="93" font-family="Arial,sans-serif" font-size="14" text-anchor="start" fill="currentColor">Binär</text><rect x="80" y="77" width="480" height="23" fill="#334155" stroke="none" rx="4"/><rect x="80" y="77" width="96" height="23" fill="#16a34a" stroke="none" rx="4"/><text x="575" y="93" font-family="Arial,sans-serif" font-size="13" text-anchor="start" fill="currentColor">4 Byte</text></svg><figcaption>Beispiel: Encoder-ID 123, Delta +3. Nur Nutzdaten, ohne Paketrahmen.</figcaption></figure>
@@ -1140,6 +1143,7 @@ const n=e('ch11-np'),nb=e('ch11-nb'),bg=e('ch11-budget');if(n&&nb&&bg){function 
 </section>
 <section id="kapitel-16">
 <h2>16. Grafischer Konfigurationseditor</h2>
+<p>Der Aktionseditor wird um MIDI-Sende-/Empfangszuordnung, HID Keyboard und Consumer Control einschließlich Testfreigaben, MIDI-Lernmodus und Vorlagen gemäß <a href="#kapitel-21">Kapitel 21</a> erweitert.</p>
 <p>Der grafische Konfigurator ist die zentrale Entwicklungsumgebung für den Universal USB Controller. Er verbindet die tatsächliche Hardwarebestückung mit einer frei gestaltbaren Frontplatte, Profilen, lokalen Funktionen, Anzeigeelementen und der beidseitigen Zuordnung zu externen Anwendungen. Alle 16 fachlichen Entscheidungen sind bestätigt. Ziel ist eine Bedienung ähnlich einem Schaltplan- oder Layouteditor, ohne dass der Anwender Firmwarecode oder das binäre Protokoll kennen muss.</p>
 <figure><svg font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;" font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(237, 237, 237)" viewBox="0 0 360 295" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="358" height="293" rx="7" fill="#111827" stroke="#475569"/><text x="12" y="20" font-size="11" fill="#e2e8f0" font-weight="bold">DK8DE Universal Controller – Konfigurator</text><rect x="8" y="29" width="344" height="25" rx="4" fill="#263449"/><text x="16" y="45" font-size="9" fill="#4ade80">● Verbunden</text><text x="142" y="45" font-size="9" fill="#e2e8f0">Profil: FM-Funknetz</text><text x="344" y="45" text-anchor="end" font-size="9" fill="#e2e8f0">FRAM 68 %</text><rect x="8" y="62" width="89" height="19" rx="3" fill="#263449"/><text x="16" y="75" font-size="10" fill="#e2e8f0">Hardware</text><rect x="8" y="83" width="89" height="19" rx="3" fill="#2563eb"/><text x="16" y="96" font-size="10" fill="#e2e8f0">Dashboard</text><rect x="8" y="104" width="89" height="19" rx="3" fill="#263449"/><text x="16" y="117" font-size="10" fill="#e2e8f0">Profile</text><rect x="8" y="125" width="89" height="19" rx="3" fill="#263449"/><text x="16" y="138" font-size="10" fill="#e2e8f0">Aktionen</text><rect x="8" y="146" width="89" height="19" rx="3" fill="#263449"/><text x="16" y="159" font-size="10" fill="#e2e8f0">Encoder</text><rect x="8" y="167" width="89" height="19" rx="3" fill="#263449"/><text x="16" y="180" font-size="10" fill="#e2e8f0">LEDs</text><rect x="8" y="188" width="89" height="19" rx="3" fill="#263449"/><text x="16" y="201" font-size="10" fill="#e2e8f0">NeoPixel</text><rect x="8" y="209" width="89" height="19" rx="3" fill="#263449"/><text x="16" y="222" font-size="10" fill="#e2e8f0">Displays</text><rect x="8" y="230" width="89" height="19" rx="3" fill="#263449"/><text x="16" y="243" font-size="10" fill="#e2e8f0">Timer</text><rect x="8" y="251" width="89" height="19" rx="3" fill="#263449"/><text x="16" y="264" font-size="10" fill="#e2e8f0">Diagnose</text><rect x="105" y="62" width="247" height="145" rx="5" fill="#242b35"/><rect x="118" y="71" width="128" height="51" rx="4" fill="#080d12" stroke="#64748b"/><text x="182" y="86" text-anchor="middle" font-size="8" fill="#cffafe">FM-FUNKNETZ</text><text x="182" y="108" text-anchor="middle" font-size="22" fill="#cffafe">TG 9990</text><circle cx="285" cy="98" r="15" fill="#94a3b8"/><circle cx="285" cy="98" r="11" fill="#334155"/><path d="M285 88V95" stroke="#fff" stroke-width="2"/><text x="285" y="120" font-size="7" text-anchor="middle" fill="#e2e8f0">ENC 1</text><circle cx="322" cy="98" r="15" fill="#94a3b8"/><circle cx="322" cy="98" r="11" fill="#334155"/><path d="M322 88V95" stroke="#fff" stroke-width="2"/><text x="322" y="120" font-size="7" text-anchor="middle" fill="#e2e8f0">ENC 2</text><rect x="118" y="140" width="36" height="34" rx="4" fill="#dc2626"/><text x="136" y="160" font-size="8" text-anchor="middle" fill="#ffffff">PTT</text><rect x="163" y="140" width="36" height="34" rx="4" fill="#22c55e"/><text x="181" y="160" font-size="8" text-anchor="middle" fill="#ffffff">MUTE</text><rect x="208" y="140" width="36" height="34" rx="4" fill="#2563eb"/><text x="226" y="160" font-size="8" text-anchor="middle" fill="#ffffff">SCAN</text><rect x="253" y="140" width="36" height="34" rx="4" fill="#eab308"/><text x="271" y="160" font-size="8" text-anchor="middle" fill="#ffffff">TG</text><rect x="298" y="140" width="36" height="34" rx="4" fill="#a855f7"/><text x="316" y="160" font-size="8" text-anchor="middle" fill="#ffffff">MENU</text><circle cx="125" cy="190" r="5" fill="#22c55e"/><circle cx="147" cy="190" r="5" fill="#22c55e"/><circle cx="169" cy="190" r="5" fill="#22c55e"/><circle cx="191" cy="190" r="5" fill="#22c55e"/><circle cx="213" cy="190" r="5" fill="#22c55e"/><circle cx="235" cy="190" r="5" fill="#22c55e"/><circle cx="257" cy="190" r="5" fill="#eab308"/><circle cx="279" cy="190" r="5" fill="#eab308"/><circle cx="301" cy="190" r="5" fill="#475569"/><circle cx="323" cy="190" r="5" fill="#475569"/><rect x="105" y="215" width="247" height="51" rx="4" fill="#1e293b"/><text x="114" y="228" font-size="9" fill="#94a3b8">AUSGEWÄHLTES ELEMENT</text><text x="114" y="245" font-size="10" fill="#e2e8f0">PTT · SW01 · RGB-Gruppe</text><text x="114" y="258" font-size="8" fill="#94a3b8">Eigenschaften · Aktionen · Verknüpfungen</text><rect x="8" y="274" width="344" height="13" rx="3" fill="#263449"/><rect x="8" y="274" width="234" height="13" rx="3" fill="#16a34a"/><text x="180" y="284" text-anchor="middle" font-size="8" fill="#fff">FRAM-Speicherbelegung: 68 %</text></svg><figcaption>Zentrale Konzeptansicht des DK8DE-Konfigurators – vom Anwender ausgewählte Original-SVG-Grafik. Die Beispielwerte und Bedienelemente sind illustrativ.</figcaption></figure>
 <h3 id="kapitel-16-1">16.1 Gemeinsame Editoroberfläche für Browser und Python</h3>
@@ -1231,6 +1235,7 @@ const n=e('ch11-np'),nb=e('ch11-nb'),bg=e('ch11-budget');if(n&&nb&&bg){function 
 </section>
 <section id="kapitel-17">
 <h2>17. Firmware-Updates und Versionsverwaltung</h2>
+<p>Beim USB-Verbundgerät ist der kontrollierte Übergang zum ROM-Bootloader gesondert zu testen. Im erfolgreichen Arduino-Test wurde der automatische CDC-Reboot deaktiviert; siehe <a href="#kapitel-21">Kapitel 21</a>. Das allein ist kein Nachweis der Webflasher-Kompatibilität.</p>
 <p>Der DK8DE Universal USB Controller erhält eine zentrale, automatisierte Firmwareveröffentlichung über GitHub Actions und GitHub Releases. Alle 15 fachlichen Entscheidungen sind bestätigt. Wir trennen Entwicklung, Build, Veröffentlichung, Versionsabfrage und Installation. Firmwareupdates erfolgen ausschließlich über den DK8DE-Webflasher per USB; weder die JavaScript-API noch die Python-API implementieren eine eigene Flashfunktion. Es sind kein WLAN-OTA, keine automatische Hintergrundinstallation und kein zusätzliches Firmware-Updateprogramm vorgesehen.</p>
 <h3 id="kapitel-17-1">17.1 Grundarchitektur</h3>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 425" role="img" aria-label="GitHub Release-System und Webflasher"><rect x="1" y="1" width="758" height="423" rx="13" fill="#101827" stroke="none"/><g font-family="Arial,sans-serif"><text x="380" y="28" font-size="12" fill="#94a3b8" text-anchor="middle" font-weight="bold">DK8DE · FIRMWARE RELEASE SYSTEM</text><rect x="240" y="45" width="280" height="58" rx="7" fill="#253044" stroke="#64748b"/><text x="380" y="69" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold">GitHub Repository</text><text x="380" y="88" font-size="12" fill="#cbd5e1" text-anchor="middle">Quellcode · Tags · Versionsverwaltung</text><path d="M380 103 V126 M375 119 L380 126 L385 119" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="240" y="128" width="280" height="58" rx="7" fill="#172f52" stroke="#60a5fa"/><text x="380" y="152" font-size="16" fill="#93c5fd" text-anchor="middle" font-weight="bold">GitHub Actions</text><text x="380" y="171" font-size="12" fill="#cbd5e1" text-anchor="middle">Build · Tests · Firmware-Binärdateien</text><path d="M380 186 V209 M375 202 L380 209 L385 202" fill="none" stroke="#60a5fa" stroke-width="2"/><rect x="240" y="211" width="280" height="64" rx="7" fill="#143a32" stroke="#34d399"/><text x="380" y="235" font-size="16" fill="#6ee7b7" text-anchor="middle" font-weight="bold">GitHub Releases</text><text x="380" y="254" font-size="12" fill="#cbd5e1" text-anchor="middle">Firmware · Manifest · Prüfsummen · Changelog</text><path d="M240 243 H126 V289 M520 243 H634 V289 M380 275 V289" fill="none" stroke="#34d399" stroke-width="2"/><rect x="15" y="290" width="222" height="57" rx="7" fill="#203044" stroke="#60a5fa"/><text x="126" y="314" font-size="16" fill="#93c5fd" text-anchor="middle" font-weight="bold">JavaScript-API</text><text x="126" y="333" font-size="12" fill="#cbd5e1" text-anchor="middle">Versionsprüfung · Updatehinweis</text><rect x="523" y="290" width="222" height="57" rx="7" fill="#203044" stroke="#60a5fa"/><text x="634" y="314" font-size="16" fill="#93c5fd" text-anchor="middle" font-weight="bold">Python-API</text><text x="634" y="333" font-size="12" fill="#cbd5e1" text-anchor="middle">Versionsprüfung · Updatehinweis</text><rect x="255" y="290" width="250" height="57" rx="7" fill="#493018" stroke="#f59e0b"/><text x="380" y="314" font-size="16" fill="#fcd34d" text-anchor="middle" font-weight="bold">DK8DE Webflasher</text><text x="380" y="333" font-size="12" fill="#cbd5e1" text-anchor="middle">Einziger vorgesehener Updateweg</text><path d="M237 318 H252 M523 318 H508" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/><path d="M380 347 V363" fill="none" stroke="#f59e0b" stroke-width="2"/><rect x="255" y="365" width="250" height="43" rx="7" fill="#252049" stroke="#a78bfa"/><text x="380" y="392" font-size="15" fill="#ddd6fe" text-anchor="middle" font-weight="bold">ESP32-S3 Controller · USB</text></g></svg><figcaption>GitHub ist die zentrale Veröffentlichungsquelle; beide APIs prüfen Versionen, ausschließlich der Webflasher schreibt Firmware.</figcaption></figure>
@@ -1288,6 +1293,7 @@ const n=e('ch11-np'),nb=e('ch11-nb'),bg=e('ch11-budget');if(n&&nb&&bg){function 
 </section>
 <section id="kapitel-18">
 <h2>18. Fehlerbehandlung und Hardwarediagnose</h2>
+<p>USB-Diagnose umfasst zusätzlich MIDI RX/TX, HID-Reports, DTR/RTS, USB-Zustände und transportbezogene Warteschlangen; siehe <a href="#kapitel-21">Kapitel 21</a>.</p>
 <p>Der universelle Controller erhält eine zentrale Diagnoseverwaltung für Hardware, Firmware, Konfiguration und Kommunikation. Alle 18 fachlichen Entscheidungen sind bestätigt. Insbesondere unterscheiden wir bewusst unbestückte optionale Hardware von tatsächlich gestörten Bauteilen. Ein Fehler soll möglichst nur die betroffenen Funktionen beeinträchtigen; zeitkritische Funktionen und PTT-Sicherheit haben Vorrang. Die Diagnose muss sowohl lokal als auch über die JavaScript- und Python-API verfügbar sein.</p>
 <h3 id="kapitel-18-1">18.1 Zentrale Diagnosearchitektur</h3>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 395" role="img" aria-label="Zentrale Diagnoseverwaltung"><rect x="1" y="1" width="758" height="393" rx="13" fill="#101827" stroke="none"/><g font-family="Arial,sans-serif"><text x="380" y="27" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="bold">DK8DE · DIAGNOSE- UND FEHLERVERWALTUNG</text><rect x="20" y="47" width="165" height="63" rx="7" fill="#253044" stroke="#6ee7b7"/><text x="102.5" y="71" font-size="15" fill="#6ee7b7" text-anchor="middle" font-weight="bold">Hardware</text><text x="102.5" y="91" font-size="11" fill="#cbd5e1" text-anchor="middle">I²C · GPIO · PCNT</text><path d="M102.5 110 V134 H380 V153" fill="none" stroke="#64748b" stroke-width="2"/><rect x="205" y="47" width="165" height="63" rx="7" fill="#253044" stroke="#93c5fd"/><text x="287.5" y="71" font-size="15" fill="#93c5fd" text-anchor="middle" font-weight="bold">Firmware</text><text x="287.5" y="91" font-size="11" fill="#cbd5e1" text-anchor="middle">Tasks · RAM · CPU</text><path d="M287.5 110 V134 H380 V153" fill="none" stroke="#64748b" stroke-width="2"/><rect x="390" y="47" width="165" height="63" rx="7" fill="#253044" stroke="#c4b5fd"/><text x="472.5" y="71" font-size="15" fill="#c4b5fd" text-anchor="middle" font-weight="bold">Kommunikation</text><text x="472.5" y="91" font-size="11" fill="#cbd5e1" text-anchor="middle">USB · CRC · Watchdog</text><path d="M472.5 110 V134 H380 V153" fill="none" stroke="#64748b" stroke-width="2"/><rect x="575" y="47" width="165" height="63" rx="7" fill="#253044" stroke="#fcd34d"/><text x="657.5" y="71" font-size="15" fill="#fcd34d" text-anchor="middle" font-weight="bold">Konfiguration</text><text x="657.5" y="91" font-size="11" fill="#cbd5e1" text-anchor="middle">FRAM · UUID · Profile</text><path d="M657.5 110 V134 H380 V153" fill="none" stroke="#64748b" stroke-width="2"/><rect x="195" y="154" width="370" height="74" rx="7" fill="#17375b" stroke="#60a5fa"/><text x="380" y="181" font-size="20" fill="#93c5fd" text-anchor="middle" font-weight="bold">Zentrale Diagnose-Engine</text><text x="380" y="202" font-size="12" fill="#dbeafe" text-anchor="middle">Erkennen · Klassifizieren · Zählen · Reagieren</text><path d="M380 228 V250 H133 V268 M380 250 V268 M380 250 H627 V268" fill="none" stroke="#60a5fa" stroke-width="2"/><rect x="20" y="268" width="226" height="60" rx="7" fill="#253044" stroke="#f87171"/><text x="133" y="292" font-size="15" fill="#f87171" text-anchor="middle" font-weight="bold">Fehlerbehandlung</text><text x="133" y="312" font-size="11" fill="#cbd5e1" text-anchor="middle">Recovery · Notbetrieb</text><rect x="267" y="268" width="226" height="60" rx="7" fill="#253044" stroke="#fcd34d"/><text x="380" y="292" font-size="15" fill="#fcd34d" text-anchor="middle" font-weight="bold">Ereignisspeicher</text><text x="380" y="312" font-size="11" fill="#cbd5e1" text-anchor="middle">RAM · FRAM-Ringpuffer</text><rect x="514" y="268" width="226" height="60" rx="7" fill="#253044" stroke="#6ee7b7"/><text x="627" y="292" font-size="15" fill="#6ee7b7" text-anchor="middle" font-weight="bold">Live-Diagnose</text><text x="627" y="312" font-size="11" fill="#cbd5e1" text-anchor="middle">Serial · JavaScript · Python</text><rect x="20" y="347" width="720" height="30" rx="7" fill="#143a32" stroke="none"/><text x="380" y="367" font-size="13" fill="#6ee7b7" text-anchor="middle" font-weight="bold">PTT-Sicherheit und zeitkritische Funktionen haben immer Vorrang</text></g></svg><figcaption>Gemeinsame Diagnose-Engine für alle Hardware-, Firmware-, Konfigurations- und Kommunikationsbereiche.</figcaption></figure>
@@ -1403,6 +1409,7 @@ const n=e('ch11-np'),nb=e('ch11-nb'),bg=e('ch11-budget');if(n&&nb&&bg){function 
 </section>
 <section id="kapitel-19">
 <h2>19. Softwarearchitektur und Entwicklungsphasen</h2>
+<p>Die Composite-USB-Implementierung und der Abbruch-/Reconnect-Test werden bereits in Phase 1/Basistests erprobt; der vollständige Aktionskatalog und die Konfigurator-Integration folgen in den bestehenden Phasen. Der Machbarkeitstest in <a href="#anhang-usb-test">Anhang A</a> ist kein Wechsel zu Arduino als Entwicklungsframework.</p>
 <p>Mit dem Abschluss der vorherigen Kapitel sind die fachlichen Anforderungen an den DK8DE Universal USB Controller festgelegt. Dieses Kapitel übersetzt sie in eine wartbare technische Architektur, eine gemeinsame Entwicklungsumgebung und überprüfbare Meilensteine. Alle 20 fachlichen Entscheidungen sind bestätigt. Wir entwickeln die einzelnen Hardwaretreiber, Systemdienste und Anwendungsmodule getrennt, bauen früh einen funktionsfähigen Controller und erweitern ihn schrittweise. Dieses Dokument bleibt die Grundlage der Umsetzung; es enthält noch keine implementierte Firmware.</p>
 <h3 id="kapitel-19-1">19.1 Auswahl des Entwicklungsframeworks</h3>
 <p>Die Firmware wird für den ESP32-S3 mit ESP-IDF und C/C++ entwickelt. Arduino wird nicht als zusätzliches Framework eingebunden. Wir nutzen die geeigneten ESP-IDF-Treiber und FreeRTOS-Funktionen direkt, insbesondere für USB, I²C, GPIO, PCNT, RMT, Zeitfunktionen, Task-Verwaltung und Watchdogs.</p>
@@ -1439,8 +1446,8 @@ const n=e('ch11-np'),nb=e('ch11-nb'),bg=e('ch11-budget');if(n&&nb&&bg){function 
 <p>Eine zentrale, versionierte, maschinenlesbare Protokolldefinition bildet die einzige verbindliche Quelle für Befehlsnummern, Ereignistypen, Datentypen, Feldstrukturen, Flags, Fähigkeiten, Fehlercodes und gemeinsame Konfigurationsdefinitionen. Daraus sollen C/C++-Definitionen, JavaScript- und Python-Definitionen, Protokoll-/API-Dokumentation, Fehlerkataloge und geeignete gemeinsame Testpakete automatisiert erzeugt werden. Der Generator und sein Eingabeschema werden versioniert und mit Tests abgesichert. Generierte Dateien werden nicht unabhängig manuell geändert.</p>
 <p>Die drei Serialisierungs-/Decoder-Implementierungen werden mit identischen binären Referenzvektoren geprüft. Das festgelegte COBS-/CRC-Rahmenformat, Little Endian, Kontextkennung, Sequenznummern und kompakte 16-Bit-Adressen bleiben gemäß Kapitel 13 erhalten. C/C++-Strukturen werden nicht unkontrolliert mitsamt compilerabhängigen Padding-Bytes übertragen. Kompatibilitäts- und Migrationsregeln, UUID-Ableitung, Datensatzgrenzen, ungültige Pakete, Zeitabgleich gemäß Kapitel 18.8 und alle Referenzcodierungen werden explizit dokumentiert. Das endgültige Schemaformat und die konkrete Codegenerierung sind Implementierungsaufgaben.</p>
 <h3 id="kapitel-19-10">19.10 Native USB-Kommunikation</h3>
-<p>Die USB-Kommunikation wird über eine eigene Transportschnittstelle gekapselt. Das binäre Protokoll ist von der gewählten USB-Implementierung unabhängig. USB Serial/JTAG und eine USB-CDC-Implementierung werden auf der tatsächlichen ESP32-S3-Platine als mögliche Ansätze bewertet; gewählt wird der zuverlässig funktionierende Weg. Zu prüfen sind automatische Erkennung unter Windows und Linux (weitere Zielsysteme nach Bedarf), Web Serial, Wiederverbindung nach Neustart, Zugriff auf den ROM-Bootloader, Kompatibilität zum DK8DE-Webflasher und Verhalten bei blockiertem oder langsamem Host. Die in Kapitel 6 und 17 dokumentierte manuelle Bootloader-/Servicezugänglichkeit bleibt eine frühe Hardwareprüfung.</p>
-<p>Der Transport begrenzt Ein-/Ausgangspuffer, meldet Überlast und unterstützt priorisierten Versand ohne Rückstau in zeitkritischen Verarbeitungswegen. USB- und Protokoll-Logs werden nicht als ungerahmter Text in den binären Kanal geschrieben. Die endgültige USB-Treiberwahl sowie etwaige Betriebssystem- und Browserbeschränkungen werden in den Tests dokumentiert. Firmwareinstallation erfolgt weiterhin ausschließlich über den Webflasher, nicht über die normale JavaScript- oder Python-API.</p>
+<p>Die USB-Kommunikation wird über eine eigene Transportschnittstelle gekapselt. Das binäre Protokoll ist von der gewählten USB-Implementierung unabhängig. Für den normalen Firmwarebetrieb ist USB-OTG/TinyUSB als USB-Verbundgerät mit CDC-ACM, MIDI 1.0 und gemeinsamem HID für Keyboard/Consumer Control festgelegt (siehe <a href="#kapitel-21">Kapitel 21</a>). Der Arduino-Machbarkeitstest des Projektinhabers war erfolgreich; die Übertragung auf ESP-IDF und die Abnahme bleiben Entwicklungsaufgaben. Zu prüfen sind automatische Erkennung unter Windows und Linux (weitere Zielsysteme nach Bedarf), Web Serial, Wiederverbindung nach Neustart, Zugriff auf den ROM-Bootloader, Kompatibilität zum DK8DE-Webflasher und Verhalten bei blockiertem oder langsamem Host. Die in Kapitel 6 und 17 dokumentierte manuelle Bootloader-/Servicezugänglichkeit bleibt eine frühe Hardwareprüfung.</p>
+<p>Der Transport begrenzt Ein-/Ausgangspuffer, meldet Überlast und unterstützt priorisierten Versand ohne Rückstau in zeitkritischen Verarbeitungswegen. USB- und Protokoll-Logs werden nicht als ungerahmter Text in den binären Kanal geschrieben. Die ausgewählte USB-Architektur wird in ESP-IDF umgesetzt; konkrete Deskriptoren, Betriebssystem- und Browserbeschränkungen werden in den Tests dokumentiert. Firmwareinstallation erfolgt weiterhin ausschließlich über den Webflasher, nicht über die normale JavaScript- oder Python-API.</p>
 <h3 id="kapitel-19-11">19.11 Speicher- und Ressourcenplanung</h3>
 <table><thead><tr><th>Testkonfiguration</th><th>Ausstattung / Inhalt</th></tr></thead><tbody><tr><td>Mini</td><td>4 Taster, 4 LEDs, 1 Profil.</td></tr><tr><td>Standard</td><td>5 RGB-Taster, 2 Encoder, OLED.</td></tr><tr><td>Vollausbau</td><td>16 Eingänge, 16 PCA9955-Kanäle, NeoPixel, 2 Encoder und optionales OLED.</td></tr><tr><td>WebSDR</td><td>Mehrere Encoder-Modi, Funktionsgruppen und Screens.</td></tr><tr><td>FM-Funknetz</td><td>Talkgroups, PTT, Timer, Signalisierungen und Screens.</td></tr><tr><td>Multiprofil</td><td>WebSDR und FM-Funknetz auf demselben Controller mit gemeinsam verwendbaren Objekten.</td></tr></tbody></table>
 <p>Bereits vor der vollständigen Implementierung werden das kompakte Binärschema und realistische Beispielkonfigurationen dimensioniert. Für jede Testkonfiguration werden tatsächliche serialisierte Größe, Schlüssel-/UUID-Referenzbedarf, grafische Positionen, Screens, Aktionen, gemeinsam verwendete Objekte, Namen, Texte und vorhandene Reserve ermittelt. Vollständige UUIDs werden wie in Kapitel 8 vereinbart aus stabilen internen Schlüsseln und Namensräumen abgeleitet, nicht für jedes Objekt einzeln im FRAM gespeichert. Der FRAM fasst 2.048 Byte, davon 32 Byte Verwaltungsdaten sowie 0–256 Byte Logs (Standard 128 Byte). Das ergibt standardmäßig 1.888 Byte Konfigurationsbudget, maximal 2.016 Byte ohne Logs.</p>
@@ -1571,5 +1578,527 @@ const n=e('ch11-np'),nb=e('ch11-nb'),bg=e('ch11-budget');if(n&&nb&&bg){function 
 })();
 </script>
 <p>Quellen: <a href="https://github.com/DK8DE/FT991AudioManager/blob/main/README.md">README</a>, <a href="https://github.com/DK8DE/FT991AudioManager/blob/main/Bedienungsanleitung.md">Bedienungsanleitung</a>, oben verlinkte Quelltextmodule, <a href="https://github.com/DK8DE/FT991AudioManager/blob/main/gui/settings_dialog.py">Einstellungsdialog</a> und <a href="https://github.com/DK8DE/FT991AudioManager/blob/main/requirements.txt">Abhängigkeiten</a>. Keine Änderungen am Audiomanager selbst vorgenommen; keine Firmware, API oder Integration implementiert.</p>
+</section>
+<section id="kapitel-21">
+<h2>21. USB Composite Device, MIDI und HID</h2>
+<p>Der Controller meldet sich im normalen Firmwarebetrieb über den nativen USB-OTG-Anschluss des ESP32-S3 (GPIO19 D−, GPIO20 D+) als USB-Verbundgerät an. Er unterstützt verbindlich CDC-ACM, MIDI 1.0, HID Keyboard und HID Consumer Control. Alle zwölf fachlichen Entscheidungen sind bestätigt. Ziel ist Plug-and-play unter Windows, Linux und macOS mit den Standardtreibern der Betriebssysteme, ohne zusätzliche Bridge, eigenen Kernel-Treiber oder weitere Hardware. Konfiguration, Diagnose und unsere JavaScript-/Python-API bleiben auf dem binären CDC-Protokoll gemäß Kapitel 13. Die Arduino-Machbarkeitstests des Projektinhabers waren erfolgreich; die produktive ESP-IDF-Firmware und plattformübergreifende Abnahme stehen noch aus.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-label="USB-Verbundgerät mit vier Funktionen"><rect x="1" y="1" width="758" height="358" rx="13" fill="#101827"/><g font-family="Arial,sans-serif"><rect x="18" y="75" width="210" height="210" rx="12" fill="#243449" stroke="#64748b"/><text x="123" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">DK8DE UNIVERSAL CONTROLLER</text><circle cx="70" cy="147" r="31" fill="#64748b" stroke="#94a3b8"/><circle cx="70" cy="147" r="24" fill="#263949"/><path d="M70 127 V139" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="176" cy="147" r="31" fill="#64748b" stroke="#94a3b8"/><circle cx="176" cy="147" r="24" fill="#263949"/><path d="M176 127 V139" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="43" y="190" width="160" height="38" rx="5" fill="#08121c"/><text x="123" y="205" font-size="10" text-anchor="middle" fill="#79d7ea">AKTIVES PROFIL</text><text x="123" y="220" font-size="14" font-weight="bold" text-anchor="middle" fill="#c6f4ff">SDR CONSOLE</text><rect x="36" y="245" width="29" height="25" rx="4" fill="#ef4444"/><rect x="72" y="245" width="29" height="25" rx="4" fill="#22c55e"/><rect x="108" y="245" width="29" height="25" rx="4" fill="#3b82f6"/><rect x="144" y="245" width="29" height="25" rx="4" fill="#eab308"/><rect x="180" y="245" width="29" height="25" rx="4" fill="#a855f7"/><path d="M228 180 H248" stroke="#94a3b8" stroke-width="3"/><rect x="248" y="120" width="145" height="120" rx="9" fill="#253044" stroke="#93c5fd"/><text x="320" y="150" font-size="16" font-weight="bold" fill="#e2e8f0" text-anchor="middle">ESP32-S3</text><text x="320" y="173" font-size="13" fill="#cbd5e1" text-anchor="middle">TinyUSB / OTG</text><text x="320" y="193" font-size="12" fill="#cbd5e1" text-anchor="middle">GPIO19 / GPIO20</text><text x="320" y="220" font-size="14" fill="#93c5fd" text-anchor="middle" font-weight="bold">USB-C · 1 Kabel</text><path d="M393 180 H420 V49 H438 M420 136 H438 M420 223 H438 M420 180 V310 H438" stroke="#94a3b8" stroke-width="2" fill="none"/><rect x="438" y="13" width="304" height="72" rx="8" fill="#253044" stroke="#93c5fd"/><text x="450" y="34" font-size="15" font-weight="bold" fill="#93c5fd">CDC-ACM</text><text x="450" y="55" font-size="12" fill="#e2e8f0">Web Serial / Python</text><text x="450" y="72" font-size="11" fill="#cbd5e1">Binäres Protokoll</text><rect x="438" y="100" width="304" height="72" rx="8" fill="#253044" stroke="#6ee7b7"/><text x="450" y="121" font-size="15" font-weight="bold" fill="#6ee7b7">USB MIDI 1.0</text><text x="450" y="142" font-size="12" fill="#e2e8f0">SDR Console / MIDI-Anwendungen</text><text x="450" y="159" font-size="11" fill="#cbd5e1">Encoder · Taster · Rückmeldungen</text><rect x="438" y="187" width="304" height="72" rx="8" fill="#253044" stroke="#c4b5fd"/><text x="450" y="208" font-size="15" font-weight="bold" fill="#c4b5fd">HID Keyboard</text><text x="450" y="229" font-size="12" fill="#e2e8f0">Hotkeys / Makros</text><text x="450" y="246" font-size="11" fill="#cbd5e1">Tasten und Tastenkombinationen</text><rect x="438" y="274" width="304" height="72" rx="8" fill="#253044" stroke="#fcd34d"/><text x="450" y="295" font-size="15" font-weight="bold" fill="#fcd34d">HID Consumer Control</text><text x="450" y="316" font-size="12" fill="#e2e8f0">Multimedia / Lautstärke</text><text x="450" y="333" font-size="11" fill="#cbd5e1">Gemeinsame HID-Schnittstelle</text></g></svg><figcaption>USB-Verbundgerät mit vier logischen Funktionen über die vorhandenen USB-Leitungen. Keyboard und Consumer Control teilen sich eine HID-Schnittstelle.</figcaption></figure>
+<h3>21.1 Stabile USB-Anmeldung und Endpunktbudget</h3>
+<table><thead><tr><th>Funktion</th><th>Verwendung</th><th>IN zusätzlich zu EP0</th><th>OUT zusätzlich zu EP0</th></tr></thead><tbody><tr><td>CDC-ACM</td><td>Binäres Serial-Protokoll; Web Serial, Python, Konfigurator und Diagnose</td><td>2</td><td>1</td></tr>
+<tr><td>USB MIDI 1.0</td><td>SDR Console, MIDI-Anwendungen und bidirektionale Steuerung</td><td>1</td><td>1</td></tr>
+<tr><td>HID Keyboard</td><td>Tastatur, Hotkeys, Tastenkombinationen und Makros</td><td>gemeinsam 1</td><td>0</td></tr>
+<tr><td>HID Consumer Control</td><td>Multimedia, Lautstärke, Mute, Wiedergabe</td><td>gemeinsam mit Keyboard</td><td>0</td></tr></tbody></table>
+<p>Alle vier Funktionen werden dauerhaft angemeldet, unabhängig vom aktiven Profil. Der Profilwechsel verändert ausschließlich die Aktionszuordnungen und Laufzeitwerte; keine USB-Neuanmeldung. CDC-ACM bleibt verfügbar. Keyboard und Consumer Control werden über eine gemeinsame HID-Schnittstelle mit getrennten Report-IDs realisiert. CDC benötigt typischerweise zwei IN-Endpunkte (Benachrichtigung und Daten) und einen OUT-Endpunkt; MIDI einen IN- und einen OUT-Endpunkt; HID einen IN-Endpunkt, Steuertransfers über EP0. Damit ergibt sich ein Budget von vier IN- und zwei OUT-Endpunktadressen zusätzlich zu EP0. Es passt rechnerisch in die Ressourcen des ESP32-S3; die konkrete Endpunktbelegung, USB-Deskriptoren und die Betriebssystemerkennung sind in ESP-IDF zu validieren. Die IDs und Seriennummern der finalen Geräte bleiben stabil; Test-VID/PID werden nicht ungeprüft für eine Veröffentlichung übernommen.</p>
+<p>USB-OTG/TinyUSB ersetzt die fest implementierte USB-Serial/JTAG-Funktion im normalen Firmwarebetrieb am gemeinsam genutzten internen PHY. Die serielle Verbindung wird über CDC-ACM innerhalb des Verbundgeräts hergestellt. Bootloader und Wiederherstellung bleiben separate Betriebszustände; siehe Kapitel 17.</p>
+<h3>21.2 Gemeinsame Ereignis- und Aktionsverwaltung</h3>
+<p>Physische und logische UUIDs bleiben unverändert. Taster, Encoder, Schalter, Timer und interne Variablen erzeugen Ereignisse nach Kapitel 8–10; je Profil kann ein Ereignis beliebig kombinierte, validierte Aktionen auslösen: CDC-Ereignis senden, MIDI senden, HID-Hotkey oder Multimediaaktion ausführen, LED aktualisieren, Screen wechseln, Encoder-Modus wechseln. Eine Aktion muss nicht an einen Serial-Client gebunden sein. Die Firmware verarbeitet die Schnittstellen unabhängig und priorisiert zeitkritische Funktionen. Lokale LED-/OLED-Zustände sind nicht automatisch bestätigte Zustände einer externen MIDI- oder HID-Anwendung.</p>
+<h3>21.3 MIDI-Nachrichtenkatalog</h3>
+<table><thead><tr><th>MIDI-1.0-Nachricht</th><th>Verwendung</th></tr></thead><tbody><tr><td>Note On / Note Off</td><td>Betätigen und Loslassen von Tastern, Velocity konfigurierbar</td></tr>
+<tr><td>Control Change (CC) absolut</td><td>0–127, z. B. Lautstärke</td></tr>
+<tr><td>Control Change relativ</td><td>VFO und rastlose Encoder</td></tr>
+<tr><td>Program Change</td><td>Programm-/Funktionsauswahl</td></tr>
+<tr><td>Pitch Bend</td><td>14-Bit-Werte, sofern Zielanwendung unterstützt</td></tr>
+<tr><td>CC 14 Bit</td><td>Zusammengehörige MSB-/LSB-Controller, sofern unterstützt</td></tr>
+<tr><td>System Exclusive (SysEx)</td><td>Gerätespezifische Daten, Länge begrenzt und validiert</td></tr></tbody></table>
+<p>Der Anwender wählt MIDI-Kanal (1–16), Nachrichtentyp, Adresse, Werte, Auslöseereignis, Sendeart und Wiederholverhalten. Momentary, Toggle, feste Werte und variablenbasierte Werte können verwendet werden. Die Unterstützung einzelner Nachrichtentypen durch die Zielanwendung ist unabhängig davon zu prüfen.</p>
+<h3>21.4 MIDI-Encoderformate</h3>
+<table><thead><tr><th>Format</th><th>Links</th><th>Rechts</th></tr></thead><tbody><tr><td>Relativ um 64</td><td>63</td><td>65</td></tr>
+<tr><td>Zweierkomplement</td><td>127</td><td>1</td></tr>
+<tr><td>Benutzerdefiniert</td><td>frei</td><td>frei</td></tr>
+<tr><td>Geschwindigkeit / Delta</td><td>variabel</td><td>variabel</td></tr>
+<tr><td>Absolut</td><td>0–127</td><td>0–127</td></tr>
+<tr><td>Hochauflösend (geeigneter Nachrichtentyp)</td><td>0–16383</td><td>0–16383</td></tr></tbody></table>
+<p>Schrittteilung, Auflösung, Schrittweite, Beschleunigung, Richtungswechsel und Übertragungsrate stammen aus der PCNT-basierten Encoder-Engine (Kapitel 10). Die MIDI-Transportabbildung arbeitet auf den logischen Werten. Bei relativen Wertebereichen sind große Deltas sinnvoll aufzuteilen statt sie stillschweigend abzuschneiden. Vorlagen definieren bekannte Gerätemodi; die Bedeutung variabler Deltas ist anwendungsabhängig. SDR Console verarbeitet relative Werte um 64; der Test nutzt CC16 auf Kanal 1. Die Skalierung der Geschwindigkeit und die tatsächliche Frequenzschrittweite sind gesondert zu prüfen.</p>
+<h3>21.5 Bidirektionales MIDI und Zustandsverantwortung</h3>
+<p>MIDI-Nachrichten werden auch empfangen und auf frei definierbare Aktionen, Variablen, LED-Gruppen, NeoPixel-Anzeigen, OLED-Elemente, Encoder-Synchronisation oder Profilwechsel abgebildet. Eingehende Daten werden validiert und Rückkopplungsschleifen werden vermieden. Der bestätigte Zustand einer Anwendung ist von einem lokal erzeugten Ereignis zu unterscheiden. SDR Console dokumentiert die MIDI-Ansteuerung, jedoch aktuell keine entsprechende LED-Rückmeldung; Frequenzanzeige und S-Meter lassen sich darüber allein nicht als bestätigt voraussetzen.</p>
+<h3>21.6 MIDI-Lernfunktion und Monitor</h3>
+<p>Im Konfigurator kann ein Lernmodus eingehende MIDI-Nachrichten erkennen und Kanal, Typ, Adresse und Wert übernehmen; der Benutzer bestätigt die Zuordnung. Externe MIDI-Lernfunktionen werden durch gezielte Testnachrichten unterstützt. Der Monitor zeigt Richtung, Zeitstempel, Typ, Kanal, Adresse, Wert und Rohdaten; Filter und Export entsprechen dem Diagnosekonzept der Kapitel 13 und 18.</p>
+<h3>21.7 HID Keyboard und Makros</h3>
+<p>Unterstützt werden einzelne Tasten, Sondertasten, Modifier (Strg, Shift, Alt, GUI), Tastenkombinationen, gedrückt halten und loslassen, Wiederholungen, Tastenfolgen, Textausgabe und begrenzte Makros mit konfigurierbaren Wartezeiten. Keyboard-Aktionen benutzen HID Usage Codes; das Host-Layout bestimmt die resultierenden Zeichen. Für Text und Hotkeys stehen passende Layoutoptionen (anfangs Deutsch/Englisch) zur Verfügung. Makros laufen nicht blockierend und sind abbrechbar; Ressourcen und Warteschlangen sind begrenzt.</p>
+<h3>21.8 HID Consumer Control</h3>
+<table><thead><tr><th>Funktionsgruppe</th><th>Beispiele</th></tr></thead><tbody><tr><td>Audio</td><td>Lautstärke erhöhen/reduzieren, Mute</td></tr>
+<tr><td>Wiedergabe</td><td>Play/Pause, Stop, nächster/vorheriger Titel</td></tr>
+<tr><td>Weitere standardisierte Funktionen</td><td>Aufnahme, Displayhelligkeit und andere Consumer Usages, soweit Host unterstützt</td></tr></tbody></table>
+<p>Ein Encoder kann beispielsweise die Systemlautstärke über Consumer Control steuern, der andere gleichzeitig den VFO über MIDI. Keyboard und Consumer Control sind zwei logische HID-Report-Typen derselben USB-HID-Schnittstelle.</p>
+<h3>21.9 Sicherheit und Freigabe</h3>
+<ul><li>HID-Aktionen sind pro Profil aktivier- und deaktivierbar; keine Tastatureingaben automatisch beim Einschalten.</li><li>Während Konfiguration und Hardwaretest werden HID-Ausgaben nur im explizit freigegebenen Testmodus erlaubt.</li><li>Beim Profilwechsel, Makroabbruch, Fehler, Suspend und kontrollierten Sitzungsende werden gehaltene Tasten und Modifier freigegeben, soweit der Host erreichbar ist; nach Wiederanmeldung beginnt der HID-Zustand neutral.</li><li>Keine unkontrollierten Wiederholungen und keine automatische Wiederholung alter Ereignisse nach Reconnect. MIDI-Halteaktionen werden bei kontrollierter Beendigung ebenfalls neutralisiert, soweit möglich.</li><li>Eine USB-Tastatur erzeugt systemweite Eingaben in der vom Betriebssystem ausgewählten Anwendung. Eine sichere Bindung an ein bestimmtes Fenster wird nicht garantiert.</li><li>Standard-MIDI und HID bieten allein keinen verbindlichen PTT-Watchdog. PTT-Schnellmodus, explizite Freigabe und beidseitiger Watchdog gemäß Kapitel 9/13 bleiben verbindlich. Keine sicherheitskritische Freigabe allein über einen generischen Hotkey.</li></ul>
+<h3>21.10 Grafischer USB-Aktionseditor und Speicherung</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 275" role="img" aria-label="USB-Aktionseditor und beispielhafte Zuordnungen"><rect x="1" y="1" width="758" height="273" rx="12" fill="#101827"/><g font-family="Arial,sans-serif" fill="#e2e8f0"><text x="20" y="29" font-size="17" font-weight="bold">USB-Aktionseditor · Profil SDR Console</text><rect x="20" y="49" width="235" height="206" rx="8" fill="#253044" stroke="#64748b"/><text x="34" y="72" font-size="12" fill="#93c5fd">Hardwareobjekte / Ereignisse</text><rect x="34" y="84" width="207" height="31" rx="4" fill="#334155"/><text x="45" y="104" font-size="12">Encoder 1 · Drehung</text><rect x="34" y="123" width="207" height="31" rx="4" fill="#334155"/><text x="45" y="143" font-size="12">SW01 · Kurzer Druck</text><rect x="34" y="162" width="207" height="31" rx="4" fill="#334155"/><text x="45" y="182" font-size="12">Encoder 2 · Drehung</text><rect x="34" y="201" width="207" height="31" rx="4" fill="#334155"/><text x="45" y="221" font-size="12">SW02 · Kurzer Druck</text><path d="M255 100 H300 M255 139 H300 M255 178 H300 M255 217 H300" stroke="#94a3b8" stroke-width="2"/><rect x="300" y="49" width="440" height="206" rx="8" fill="#253044" stroke="#64748b"/><text x="315" y="72" font-size="12" fill="#93c5fd">Aktionen (jeweils mit frei konfigurierbaren Parametern)</text><rect x="314" y="84" width="412" height="31" rx="4" fill="#334155"/><text x="327" y="104" font-size="12" fill="#6ee7b7">MIDI · CC16 · Kanal 1 · relativ um 64</text><rect x="314" y="123" width="412" height="31" rx="4" fill="#334155"/><text x="327" y="143" font-size="12" fill="#6ee7b7">MIDI · CC17 · Toggle + lokale LED-Aktion</text><rect x="314" y="162" width="412" height="31" rx="4" fill="#334155"/><text x="327" y="182" font-size="12" fill="#fcd34d">Consumer Control · Volume + / −</text><rect x="314" y="201" width="412" height="31" rx="4" fill="#334155"/><text x="327" y="221" font-size="12" fill="#c4b5fd">Keyboard · Strg + Shift + R</text></g></svg><figcaption>Beispielhafte Zuordnung mehrerer USB- und lokaler Aktionen über den bereits geplanten grafischen Aktionseditor. Keine Live-Verbindung.</figcaption></figure>
+<p>Die USB-Aktionen werden im vorhandenen Aktionseditor (Kapitel 16) mit Ereignis, Zielprotokoll und typabhängigen Parametern konfiguriert. MIDI-Eingänge können ebenfalls Ereignisquellen sein. Mehrere Aktionen je Hardwareobjekt sind möglich; zugehörige lokale LED- und Screen-Aktionen bleiben erhalten. Die Konfiguration wird mit den vorhandenen UUID-Referenzen und kompakten Parametern im FRAM abgelegt. Vorlagen und statische Kataloge können in Firmware, Flash-Ressourcen oder Projektdateien liegen; die tatsächliche FRAM-Belegung und verbleibende Kapazität zeigt der Konfigurator an. Keine zweite redundante Konfiguration im FRAM.</p>
+<h3>21.11 Geräte- und Anwendungsvorlagen</h3>
+<table><thead><tr><th>Vorlage</th><th>Schnittstelle</th></tr></thead><tbody><tr><td>SDR Console</td><td>MIDI 1.0</td></tr>
+<tr><td>WebSDR / FM-Funknetz</td><td>CDC-ACM</td></tr>
+<tr><td>FT-991/A Audiomanager</td><td>Python über CDC-ACM</td></tr>
+<tr><td>Multimedia Controller</td><td>HID Consumer Control</td></tr>
+<tr><td>Makro-Tastatur</td><td>HID Keyboard</td></tr>
+<tr><td>Universal MIDI Controller</td><td>MIDI 1.0</td></tr>
+<tr><td>Benutzerdefiniert</td><td>Alle Schnittstellen</td></tr></tbody></table>
+<p>Vorlagen sind importier-, exportier- und anpassbar; gemeinsame Veröffentlichung über GitHub ist vorgesehen. Sie enthalten logische Zuordnungen und werden mit der tatsächlich bestückten Hardware validiert.</p>
+<h3>21.12 USB-Diagnose, Machbarkeitsnachweis und Abnahme</h3>
+<p><strong>Erfolgreiche Praxisversuche des Projektinhabers:</strong> ESP32-S3 über USB-OTG (GPIO19/20) mit gleichzeitig angemeldeten CDC-, MIDI-, Keyboard- und Consumer-Control-Funktionen. SDR Console hat bereits im ersten Test die MIDI-Encoderbewegungen und eine Mute-Taste verarbeitet. Der aktuelle kombinierte Test läuft nach Rückmeldung auch im Terminal mit gesetzten DTR-/RTS-Steuerleitungen (in der Rückmeldung als DTR/RST bezeichnet). Der vollständige Originalsketch steht in <a href="#anhang-usb-test">Anhang A</a>.</p>
+<table><thead><tr><th>Testpunkt</th><th>Stand</th></tr></thead><tbody><tr><td>USB-Verbundgerät unter Windows</td><td>Vom Projektinhaber erfolgreich erprobt; vier Funktionen gemeinsam angemeldet</td></tr>
+<tr><td>MIDI-VFO / Mute in SDR Console</td><td>Erster MIDI-/CDC-Test erfolgreich</td></tr>
+<tr><td>Aktueller Testsketch, Betriebsarten 0–3</td><td>MIDI-CC, Lautstärke, Tastatur a/b oder Serial-Logging über denselben Encoder; Taster wechselt Modus. CDC bleibt parallel aktiv.</td></tr>
+<tr><td>Serieller Terminalbetrieb</td><td>Nach Rückmeldung erfolgreich mit DTR/RTS; Echo, Heartbeat und Diagnose im Sketch vorgesehen</td></tr>
+<tr><td>ESP-IDF-Endpunktbelegung und gleichzeitiger Nutzdaten-Lasttest</td><td>Noch ausstehend</td></tr>
+<tr><td>Windows/Linux/macOS, Browser/Python und Reconnect</td><td>Plattformübergreifende Abnahme noch ausstehend</td></tr>
+<tr><td>Webflasher / Bootloader / Wiederherstellung</td><td>Gesondert zu prüfen, nicht durch den Terminaltest nachgewiesen</td></tr></tbody></table>
+<p>Das Testprogramm zeigt die parallele USB-Anmeldung und die Funktionswahl mit einem Encoder. Es ist kein Beleg dafür, dass alle vier Schnittstellen unter maximaler gleichzeitiger Last verlustfrei arbeiten. Ein 8-Bit-Encoderdelta und Begrenzung auf 0–127 sind für den Prototyp ausreichend, jedoch nicht für garantierte hochauflösende Auswertung. Die endgültige Firmware verwendet PCNT, breite RAM-Zähler, priorisierte Warteschlangen, nicht blockierende Aktionen und das binäre Protokoll.</p>
+<h4>CDC-Initialisierung und Terminalverhalten</h4>
+<ul><li>Arduino-Test: USB Mode = USB-OTG (TinyUSB). USB CDC On Boot = Enabled; bedingte USBCDC-Instanz verhindert die Doppelanlage bei aktivierter Boot-CDC. Alle USB-Funktionen werden vor <code>USB.begin()</code> initialisiert.</li><li><code>USBSerial.enableReboot(false)</code> deaktiviert die Arduino-CDC-Autoreboot-Logik. DTR/RTS oder eine 1200-Baud-Signalisierung sollen im Normalbetrieb keinen unbeabsichtigten Bootloaderwechsel auslösen.</li><li><code>USBSerial.begin(115200)</code> und <code>setTxTimeoutMs(10)</code> im Test; kein Warten auf DTR/RTS oder den Terminalmonitor. USB-CDC-Verbindungsstatus nur zur Diagnose. Echo verarbeitet bis zu 32 Zeichen pro Schleifendurchlauf; Heartbeat alle 2 Sekunden.</li><li>In ESP-IDF entsprechend implementieren: CDC-Steuerleitungszustände und Host-Verbindungswechsel explizit erfassen, keine unbeabsichtigte Reset-Sequenz; binäre Protokollrahmen und begrenzte TX-Zeiten. Das Test-<code>flush()</code> und Textlogging sind nicht ungeprüft in Produktionspfade zu übernehmen.</li><li>Firmwareupdates weiterhin ausschließlich über den Webflasher. Ein kontrollierter Bootloaderübergang muss gesondert unterstützt und getestet werden; wegen der deaktivierten Autoreboot-Logik darf der Webflasher nicht davon ausgehen, dass eine beliebige DTR-/RTS- oder 1200-Baud-Sequenz ausreicht. Manueller Bootloaderzugang bleibt erforderlich; Port/USB-Gerät kann sich neu anmelden.</li></ul>
+<p>Die erweiterte Diagnose enthält MIDI RX/TX, HID- und CDC-Monitor, USB-Verbindungsstatus einschließlich DTR/RTS, Nachrichten- und Fehlerzähler, Warteschlangenauslastung, Latenzen, Überlast, Suspend/Reconnect und Wiederherstellung. Tests umfassen gleichzeitige Nutzdaten aller vier Funktionen, blockierten/nicht geöffneten CDC-Host, schnelle Encoder, Profilwechsel, neutrale HID-Zustände, Webflasher, USB-Deskriptoren und Systemtreiber unter Windows/Linux/macOS. Hardware-Testresultate bleiben von simulierten CI-Tests getrennt.</p>
+<p>Technische Referenzen: <a href="https://docs.espressif.com/projects/esp-usb/en/latest/esp32s3/usb_device.html">ESP32-S3 USB Device Stack</a>, <a href="https://github.com/hathach/tinyusb/blob/master/examples/device/hid_composite/README.md">TinyUSB HID Composite mit Report-IDs</a>, <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/guides/tools_menu.html">Arduino-ESP32 USB-Einstellungen</a>, <a href="https://www.sdr-radio.com/midi-controllers">SDR Console MIDI-Dokumentation</a>. Alle zwölf Entscheidungen sind bestätigt; die endgültige Firmware bleibt ESP-IDF/C/C++.</p>
+</section>
+<section id="anhang-usb-test">
+<h2>Anhang A – Erfolgreicher Arduino-USB-Composite-Test</h2>
+<p>Originaldatei des Projektinhabers: Eingefügter Text(1).txt. Vollständiger unveränderter Quelltext (447 Zeilen), Stand der Übergabe. Die Test-Pinbelegung GPIO4/5/6 (externe Pull-ups) gilt nur für diesen Prüfaufbau; die Produktionsplatine verwendet Kapitel 6 und 10 einschließlich Encoder-Drucktaster am PCF8575. Dieser Sketch ist ausschließlich ein Machbarkeitsnachweis, nicht die produktive Firmware. Die Test-VID/PID sind Bestandteil des Originalcodes und keine verbindliche Hersteller-/Produkt-ID für die Veröffentlichung.</p>
+<pre style="overflow:auto;max-height:900px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:16px;line-height:1.45;font-size:13px;tab-size:2;white-space:pre"><code style="padding:0;background:none">#include &lt;Arduino.h&gt;
+#include "USB.h"
+#include "USBCDC.h"
+#include "USBMIDI.h"
+#include "USBHIDKeyboard.h"
+#include "USBHIDConsumerControl.h"
+
+// ============================================================
+// USB-Konfiguration überprüfen
+// ============================================================
+
+#if !defined(ARDUINO_USB_MODE) || ARDUINO_USB_MODE != 0
+#error "Bitte USB Mode auf USB-OTG (TinyUSB) einstellen!"
+#endif
+
+// ============================================================
+// USB-Geräte instanziieren
+// ============================================================
+
+#if !ARDUINO_USB_CDC_ON_BOOT
+USBCDC USBSerial;
+#endif
+
+USBMIDI MIDI;
+USBHIDKeyboard Keyboard;
+USBHIDConsumerControl ConsumerControl;
+
+// ============================================================
+// GPIO-Konfiguration
+// ============================================================
+
+#define PIN_CLK 4
+#define PIN_DT  5
+#define PIN_SW  6
+
+// ============================================================
+// MIDI-Konfiguration
+// ============================================================
+
+const uint8_t MIDI_CH_ENCODER = 1;
+const uint8_t CC_VFO = 16;
+
+// ============================================================
+// Encoder-Variablen
+// ============================================================
+
+volatile int8_t encoderDelta = 0;
+uint8_t lastEncoded = 0;
+
+// ============================================================
+// Betriebsmodus und Tasterentprellung
+// ============================================================
+
+int currentMode = 0;
+
+unsigned long lastDebounceTime = 0;
+const unsigned long debounceDelay = 50;
+
+int lastSwReading = HIGH;
+
+// ============================================================
+// Heartbeat-Konfiguration
+// ============================================================
+
+unsigned long lastHeartbeat = 0;
+
+const unsigned long heartbeatInterval = 2000;
+
+unsigned long heartbeatCounter = 0;
+
+// ============================================================
+// Interrupt-Routine für den Drehgeber
+// ============================================================
+
+void IRAM_ATTR isrEncoder() {
+
+  uint8_t clk = digitalRead(PIN_CLK);
+  uint8_t dt  = digitalRead(PIN_DT);
+
+  uint8_t encoded = (clk &lt;&lt; 1) | dt;
+  uint8_t sum = (lastEncoded &lt;&lt; 2) | encoded;
+
+  // Positive Drehrichtung
+  if (sum == 0b1101 ||
+      sum == 0b0100 ||
+      sum == 0b0010 ||
+      sum == 0b1011) {
+
+    encoderDelta = encoderDelta + 1;
+  }
+
+  // Negative Drehrichtung
+  if (sum == 0b1110 ||
+      sum == 0b1000 ||
+      sum == 0b0001 ||
+      sum == 0b0111) {
+
+    encoderDelta = encoderDelta - 1;
+  }
+
+  lastEncoded = encoded;
+}
+
+// ============================================================
+// Aktuellen Betriebsmodus ausgeben
+// ============================================================
+
+void printCurrentMode() {
+
+  // Bewusst keine Abfrage von if (USBSerial).
+  // Die Ausgabe wird direkt an die CDC-Schnittstelle gesendet.
+
+  USBSerial.println();
+  USBSerial.println("===========================================");
+
+  switch (currentMode) {
+
+    case 0:
+      USBSerial.println("[MODUS 0] USB-MIDI (SDR Console)");
+      break;
+
+    case 1:
+      USBSerial.println("[MODUS 1] Consumer Control (Lautstaerke)");
+      break;
+
+    case 2:
+      USBSerial.println("[MODUS 2] USB Keyboard ('a' / 'b')");
+      break;
+
+    case 3:
+      USBSerial.println("[MODUS 3] Reines Serial-Logging");
+      break;
+  }
+
+  USBSerial.println("===========================================");
+}
+
+// ============================================================
+// USB-Serial-Echo-Test
+// ============================================================
+
+void checkSerialInput() {
+
+  // Maximal 32 Zeichen pro Programmdurchlauf bearbeiten.
+  // Dadurch bleibt die Verarbeitung des Encoders reaktionsfähig.
+
+  for (int i = 0; i &lt; 32; i++) {
+
+    if (USBSerial.available() &lt;= 0) {
+      break;
+    }
+
+    int received = USBSerial.read();
+
+    if (received &gt;= 0) {
+
+      // Empfangenes Zeichen und Hex-Wert zurückgeben
+      USBSerial.printf(
+        "[RX] Zeichen: %c | HEX: 0x%02X\n",
+        (char)received,
+        received
+      );
+    }
+  }
+}
+
+// ============================================================
+// Setup
+// ============================================================
+
+void setup() {
+
+  // ----------------------------------------------------------
+  // GPIO konfigurieren
+  // ----------------------------------------------------------
+
+  pinMode(PIN_CLK, INPUT);
+  pinMode(PIN_DT,  INPUT);
+  pinMode(PIN_SW,  INPUT);
+
+  // Aktuellen Zustand des Encoders übernehmen
+  lastEncoded = (digitalRead(PIN_CLK) &lt;&lt; 1) |
+                 digitalRead(PIN_DT);
+
+  // Encoder-Interrupts aktivieren
+  attachInterrupt(
+    digitalPinToInterrupt(PIN_CLK),
+    isrEncoder,
+    CHANGE
+  );
+
+  attachInterrupt(
+    digitalPinToInterrupt(PIN_DT),
+    isrEncoder,
+    CHANGE
+  );
+
+  // ----------------------------------------------------------
+  // USB-Geräteinformationen
+  // ----------------------------------------------------------
+
+  USB.VID(0x303A);
+  USB.PID(0xFF02);
+
+  USB.productName("ESP32-S3 SDR &amp; HID Multi");
+  USB.manufacturerName("DK8DE");
+
+  // ----------------------------------------------------------
+  // WICHTIG: Automatische USB-Neustartlogik deaktivieren
+  // ----------------------------------------------------------
+
+  // Verhindert, dass bestimmte DTR-/RTS-Signalfolgen
+  // oder eine Baudrate von 1200 einen Bootloader-Neustart
+  // über die USB-CDC-Schnittstelle auslösen.
+
+  USBSerial.enableReboot(false);
+
+  // ----------------------------------------------------------
+  // USB-CDC-Schnittstelle initialisieren
+  // ----------------------------------------------------------
+
+  USBSerial.begin(115200);
+
+  // Kurzer Timeout für USB-Schreiboperationen.
+  // Der Controller soll möglichst reaktionsfähig bleiben,
+  // auch wenn keine Anwendung die seriellen Daten empfängt.
+
+  USBSerial.setTxTimeoutMs(10);
+
+  // ----------------------------------------------------------
+  // Weitere USB-Schnittstellen initialisieren
+  // ----------------------------------------------------------
+
+  MIDI.begin();
+
+  Keyboard.begin();
+
+  ConsumerControl.begin();
+
+  // ----------------------------------------------------------
+  // Komplettes USB-Verbundgerät starten
+  // ----------------------------------------------------------
+
+  USB.begin();
+
+  // Kein Warten auf DTR, RTS oder einen seriellen Monitor.
+
+  lastHeartbeat = millis();
+}
+
+// ============================================================
+// Hauptprogramm
+// ============================================================
+
+void loop() {
+
+  // ----------------------------------------------------------
+  // 1. Eingehende serielle Daten prüfen
+  // ----------------------------------------------------------
+
+  checkSerialInput();
+
+  // ----------------------------------------------------------
+  // 2. Taster auswerten
+  // ----------------------------------------------------------
+
+  int reading = digitalRead(PIN_SW);
+
+  if (reading != lastSwReading) {
+    lastDebounceTime = millis();
+  }
+
+  if ((millis() - lastDebounceTime) &gt; debounceDelay) {
+
+    static bool buttonPressed = false;
+
+    // Taster wurde gedrückt
+    if (reading == LOW &amp;&amp; !buttonPressed) {
+
+      buttonPressed = true;
+
+      // Zum nächsten Betriebsmodus wechseln
+      currentMode = (currentMode + 1) % 4;
+
+      printCurrentMode();
+
+    } else if (reading == HIGH &amp;&amp; buttonPressed) {
+
+      // Taster wurde losgelassen
+      buttonPressed = false;
+    }
+  }
+
+  lastSwReading = reading;
+
+  // ----------------------------------------------------------
+  // 3. Encoder auswerten
+  // ----------------------------------------------------------
+
+  if (encoderDelta != 0) {
+
+    // Encoderwert übernehmen
+    noInterrupts();
+
+    int8_t step = encoderDelta;
+    encoderDelta = 0;
+
+    interrupts();
+
+    switch (currentMode) {
+
+      // ------------------------------------------------------
+      // MODUS 0: USB-MIDI
+      // ------------------------------------------------------
+
+      case 0: {
+
+        int rawMidiVal = 64 + step;
+
+        uint8_t midiOutVal =
+          (uint8_t)constrain(rawMidiVal, 0, 127);
+
+        MIDI.controlChange(
+          CC_VFO,
+          midiOutVal,
+          MIDI_CH_ENCODER
+        );
+
+        USBSerial.printf(
+          "[MIDI] CC %d = %d (%+d)\n",
+          CC_VFO,
+          midiOutVal,
+          step
+        );
+
+        break;
+      }
+
+      // ------------------------------------------------------
+      // MODUS 1: USB Consumer Control
+      // ------------------------------------------------------
+
+      case 1: {
+
+        if (step &gt; 0) {
+
+          // Lautstärke erhöhen
+          for (int i = 0; i &lt; step; i++) {
+
+            ConsumerControl.press(
+              CONSUMER_CONTROL_VOLUME_INCREMENT
+            );
+
+            ConsumerControl.release();
+          }
+
+        } else {
+
+          // Lautstärke reduzieren
+          for (int i = 0; i &lt; -step; i++) {
+
+            ConsumerControl.press(
+              CONSUMER_CONTROL_VOLUME_DECREMENT
+            );
+
+            ConsumerControl.release();
+          }
+        }
+
+        USBSerial.printf("[VOL] %+d\n", step);
+
+        break;
+      }
+
+      // ------------------------------------------------------
+      // MODUS 2: USB-Tastatur
+      // ------------------------------------------------------
+
+      case 2: {
+
+        if (step &gt; 0) {
+
+          // Taste 'a' senden
+          for (int i = 0; i &lt; step; i++) {
+            Keyboard.write('a');
+          }
+
+        } else {
+
+          // Taste 'b' senden
+          for (int i = 0; i &lt; -step; i++) {
+            Keyboard.write('b');
+          }
+        }
+
+        USBSerial.printf("[KEY] %+d\n", step);
+
+        break;
+      }
+
+      // ------------------------------------------------------
+      // MODUS 3: Ausschließlich USB-Serial
+      // ------------------------------------------------------
+
+      case 3: {
+
+        USBSerial.printf(
+          "[SERIAL ONLY] Step: %+d\n",
+          step
+        );
+
+        break;
+      }
+    }
+  }
+
+  // ----------------------------------------------------------
+  // 4. Heartbeat und Diagnose
+  // ----------------------------------------------------------
+
+  if (millis() - lastHeartbeat &gt;= heartbeatInterval) {
+
+    lastHeartbeat = millis();
+
+    heartbeatCounter++;
+
+    // Internen Verbindungsstatus nur noch zur Diagnose
+    // verwenden, nicht mehr zur Steuerung der Ausgabe.
+
+    bool cdcConnected = (bool)USBSerial;
+
+    // Verfügbaren Platz im USB-Sendepuffer abfragen
+    int txAvailable = USBSerial.availableForWrite();
+
+    // Diagnoseausgabe unabhängig vom Verbindungsstatus
+    USBSerial.printf(
+      "[Heartbeat %lu] Laufzeit: %lu s | Modus: %d | CDC: %d | TX: %d\n",
+      heartbeatCounter,
+      millis() / 1000,
+      currentMode,
+      cdcConnected ? 1 : 0,
+      txAvailable
+    );
+
+    // Vorhandene USB-Sendedaten zur Übertragung freigeben
+    USBSerial.flush();
+  }
+}</code></pre>
 </section>
 </main></body></html>
