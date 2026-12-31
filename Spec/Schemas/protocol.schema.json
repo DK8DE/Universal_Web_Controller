@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dk8de-sdd/protocol.schema.json",
+  "title": "PROTOCOL",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "spec_source", "commands", "types", "events"],
+  "properties": {
+    "schema_version": { "$ref": "defs.schema.json#/$defs/schema_version" },
+    "spec_source": { "type": "string", "minLength": 1 },
+    "commands": { "type": "array", "items": { "$ref": "#/$defs/command" } },
+    "types": { "type": "array", "items": { "$ref": "#/$defs/named" } },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/named" } }
+  },
+  "$defs": {
+    "command": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "defs.schema.json#/$defs/protocol_id" },
+        "name": { "type": "string", "minLength": 1 },
+        "spec_refs": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/spec_ref" }
+        }
+      }
+    },
+    "named": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "spec_refs": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/spec_ref" }
+        }
+      }
+    }
+  }
+}

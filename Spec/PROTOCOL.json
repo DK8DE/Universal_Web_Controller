@@ -1,0 +1,752 @@
+{
+  "schema_version": "1.0.0",
+  "spec_source": "Doku/Spezifikation_Universal_Controller.html",
+  "commands": [
+    {
+      "id": "CMD-SYSTEM",
+      "name": "SYSTEM",
+      "group": "SYSTEM",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Geräteinformationen, Neustart",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-DISCOVERY",
+      "name": "DISCOVERY",
+      "group": "DISCOVERY",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Objektbeschreibungen, Fähigkeiten, Identitäten",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-GET",
+      "name": "GET",
+      "group": "GET",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Werte und Zustände lesen",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-SET",
+      "name": "SET",
+      "group": "SET",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Werte und Zustände setzen",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-EVENT",
+      "name": "EVENT",
+      "group": "EVENT",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Asynchrone Ereignisse",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-SUBSCRIBE",
+      "name": "SUBSCRIBE",
+      "group": "SUBSCRIBE",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Ereignisse und Werte abonnieren",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-PROFILE",
+      "name": "PROFILE",
+      "group": "PROFILE",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Profile verwalten und wechseln",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-CONFIG",
+      "name": "CONFIG",
+      "group": "CONFIG",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Konfiguration übertragen, prüfen, übernehmen, speichern",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-ACTION",
+      "name": "ACTION",
+      "group": "ACTION",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Definierte Aktion ausführen",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-TIMER",
+      "name": "TIMER",
+      "group": "TIMER",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Timer steuern",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-RESOURCE",
+      "name": "RESOURCE",
+      "group": "RESOURCE",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Grafikressourcen übertragen",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-DIAGNOSTIC",
+      "name": "DIAGNOSTIC",
+      "group": "DIAGNOSTIC",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Hardwaretest und Diagnose",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-LOG",
+      "name": "LOG",
+      "group": "LOG",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Diagnosehistorie",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-HEARTBEAT",
+      "name": "HEARTBEAT",
+      "group": "HEARTBEAT",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Sitzungsüberwachung",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-UPDATE",
+      "name": "UPDATE",
+      "group": "UPDATE",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Firmwareupdate vorbereiten",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-RESPONSE",
+      "name": "RESPONSE",
+      "group": "RESPONSE",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Antworten",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-ERROR",
+      "name": "ERROR",
+      "group": "ERROR",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Fehler",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.5",
+          "anchor": "kapitel-13-5"
+        }
+      ]
+    },
+    {
+      "id": "CMD-HELLO",
+      "name": "HELLO",
+      "group": "HELLO",
+      "opcode": null,
+      "opcode_status": "noch_nicht_festgelegt",
+      "transport": "CDC-ACM",
+      "function": "Versions- und Fähigkeitsabgleich beim Verbindungsaufbau",
+      "notes": "Numerische Opcodes und Nutzdatenlayouts werden vor der Implementierung im versionierten Befehlskatalog festgeschrieben.",
+      "spec_refs": [
+        {
+          "chapter": "13.18",
+          "anchor": "kapitel-13-18"
+        }
+      ]
+    },
+    {
+      "id": "CMD-I2C-INFO",
+      "name": "0x00 INFO",
+      "opcode": null,
+      "register_proposal": "0x00",
+      "register_status": "implementierungsentwurf",
+      "transport": "I2C-1",
+      "function": "Magic, Version, Fähigkeiten, Boot-ID",
+      "notes": "Vorschlag aus Kapitel 10.11. Byte-Offsets und Golden Vectors sind vor der Implementierung zu finalisieren. Nur relevant, wenn das optionale RP2354A-Zusatzmodul verwendet wird.",
+      "spec_refs": [
+        {
+          "chapter": "10.11",
+          "anchor": "kapitel-10-11"
+        }
+      ]
+    },
+    {
+      "id": "CMD-I2C-STATUS",
+      "name": "0x10 STATUS",
+      "opcode": null,
+      "register_proposal": "0x10",
+      "register_status": "implementierungsentwurf",
+      "transport": "I2C-1",
+      "function": "Snapshot- und Ereignissequenz, Masken, Fehlerflags",
+      "notes": "Vorschlag aus Kapitel 10.11. Byte-Offsets und Golden Vectors sind vor der Implementierung zu finalisieren. Nur relevant, wenn das optionale RP2354A-Zusatzmodul verwendet wird.",
+      "spec_refs": [
+        {
+          "chapter": "10.11",
+          "anchor": "kapitel-10-11"
+        }
+      ]
+    },
+    {
+      "id": "CMD-I2C-SNAPSHOT",
+      "name": "0x11 SNAPSHOT",
+      "opcode": null,
+      "register_proposal": "0x11",
+      "register_status": "implementierungsentwurf",
+      "transport": "I2C-1",
+      "function": "Atomarer Encoder- und Tasterstand ohne Read-to-clear",
+      "notes": "Vorschlag aus Kapitel 10.11. Byte-Offsets und Golden Vectors sind vor der Implementierung zu finalisieren. Nur relevant, wenn das optionale RP2354A-Zusatzmodul verwendet wird.",
+      "spec_refs": [
+        {
+          "chapter": "10.11",
+          "anchor": "kapitel-10-11"
+        }
+      ]
+    },
+    {
+      "id": "CMD-I2C-EVENTS",
+      "name": "0x12 EVENTS",
+      "opcode": null,
+      "register_proposal": "0x12",
+      "register_status": "implementierungsentwurf",
+      "transport": "I2C-1",
+      "function": "Tasterereignisse und Bewegungssegmente",
+      "notes": "Vorschlag aus Kapitel 10.11. Byte-Offsets und Golden Vectors sind vor der Implementierung zu finalisieren. Nur relevant, wenn das optionale RP2354A-Zusatzmodul verwendet wird.",
+      "spec_refs": [
+        {
+          "chapter": "10.11",
+          "anchor": "kapitel-10-11"
+        }
+      ]
+    },
+    {
+      "id": "CMD-I2C-ACK",
+      "name": "0x13 ACK",
+      "opcode": null,
+      "register_proposal": "0x13",
+      "register_status": "implementierungsentwurf",
+      "transport": "I2C-1",
+      "function": "Quittierung bis gelesener Sequenz",
+      "notes": "Vorschlag aus Kapitel 10.11. Byte-Offsets und Golden Vectors sind vor der Implementierung zu finalisieren. Nur relevant, wenn das optionale RP2354A-Zusatzmodul verwendet wird.",
+      "spec_refs": [
+        {
+          "chapter": "10.11",
+          "anchor": "kapitel-10-11"
+        }
+      ]
+    },
+    {
+      "id": "CMD-I2C-CONFIG",
+      "name": "0x20 CONFIG",
+      "opcode": null,
+      "register_proposal": "0x20",
+      "register_status": "implementierungsentwurf",
+      "transport": "I2C-1",
+      "function": "Kanalkonfiguration mit Staging und APPLY",
+      "notes": "Vorschlag aus Kapitel 10.11. Byte-Offsets und Golden Vectors sind vor der Implementierung zu finalisieren. Nur relevant, wenn das optionale RP2354A-Zusatzmodul verwendet wird.",
+      "spec_refs": [
+        {
+          "chapter": "10.11",
+          "anchor": "kapitel-10-11"
+        }
+      ]
+    },
+    {
+      "id": "CMD-I2C-COMMAND",
+      "name": "0x21 COMMAND",
+      "opcode": null,
+      "register_proposal": "0x21",
+      "register_status": "implementierungsentwurf",
+      "transport": "I2C-1",
+      "function": "Diagnose, Neureferenzierung, Testmodus",
+      "notes": "Vorschlag aus Kapitel 10.11. Byte-Offsets und Golden Vectors sind vor der Implementierung zu finalisieren. Nur relevant, wenn das optionale RP2354A-Zusatzmodul verwendet wird.",
+      "spec_refs": [
+        {
+          "chapter": "10.11",
+          "anchor": "kapitel-10-11"
+        }
+      ]
+    },
+    {
+      "id": "CMD-I2C-DIAG",
+      "name": "0x30 DIAG",
+      "opcode": null,
+      "register_proposal": "0x30",
+      "register_status": "implementierungsentwurf",
+      "transport": "I2C-1",
+      "function": "Uptime, Fehlerzähler, Auslastung, Firmwareversion",
+      "notes": "Vorschlag aus Kapitel 10.11. Byte-Offsets und Golden Vectors sind vor der Implementierung zu finalisieren. Nur relevant, wenn das optionale RP2354A-Zusatzmodul verwendet wird.",
+      "spec_refs": [
+        {
+          "chapter": "10.11",
+          "anchor": "kapitel-10-11"
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "id": "TYPE-BOOL",
+      "name": "Boolean",
+      "size": "1 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-UINT8",
+      "name": "UINT8",
+      "size": "1 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-INT8",
+      "name": "INT8",
+      "size": "1 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-UINT16",
+      "name": "UINT16",
+      "size": "2 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-INT16",
+      "name": "INT16",
+      "size": "2 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-UINT32",
+      "name": "UINT32",
+      "size": "4 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-INT32",
+      "name": "INT32",
+      "size": "4 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-FLOAT32",
+      "name": "FLOAT32",
+      "size": "4 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-UINT64",
+      "name": "UINT64",
+      "size": "8 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-INT64",
+      "name": "INT64",
+      "size": "8 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-FLOAT64",
+      "name": "FLOAT64",
+      "size": "8 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-RGB",
+      "name": "RGB",
+      "size": "3 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-RGBB",
+      "name": "RGB + Helligkeit",
+      "size": "4 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-BITFIELD",
+      "name": "Bitfeld",
+      "size": "variabel",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-UTF8",
+      "name": "UTF-8-Text",
+      "size": "variabel",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-BLOB",
+      "name": "Binärblock",
+      "size": "variabel",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-UUID",
+      "name": "UUID",
+      "size": "16 Byte",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    },
+    {
+      "id": "TYPE-HANDLE",
+      "name": "Transport-Handle",
+      "size": "UINT16, 0 und 0xFFFF reserviert",
+      "endianness": "little",
+      "spec_refs": [
+        {
+          "chapter": "13.4",
+          "anchor": "kapitel-13-4"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT-PRESS",
+      "name": "PRESS",
+      "function": "Entprellte Flanke in den aktiven Zustand",
+      "spec_refs": [
+        {
+          "chapter": "9.3",
+          "anchor": "kapitel-9-3"
+        }
+      ]
+    },
+    {
+      "id": "EVT-RELEASE",
+      "name": "RELEASE",
+      "function": "Entprellte Flanke in den inaktiven Zustand",
+      "spec_refs": [
+        {
+          "chapter": "9.3",
+          "anchor": "kapitel-9-3"
+        }
+      ]
+    },
+    {
+      "id": "EVT-SHORT-PRESS",
+      "name": "SHORT_PRESS",
+      "function": "Kurze Betätigung beim Loslassen",
+      "spec_refs": [
+        {
+          "chapter": "9.3",
+          "anchor": "kapitel-9-3"
+        }
+      ]
+    },
+    {
+      "id": "EVT-LONG-PRESS",
+      "name": "LONG_PRESS",
+      "function": "Lange Haltezeit einmal pro Betätigung",
+      "spec_refs": [
+        {
+          "chapter": "9.3",
+          "anchor": "kapitel-9-3"
+        }
+      ]
+    },
+    {
+      "id": "EVT-LONG-RELEASE",
+      "name": "LONG_RELEASE",
+      "function": "Loslassen nach langem Druck",
+      "spec_refs": [
+        {
+          "chapter": "9.3",
+          "anchor": "kapitel-9-3"
+        }
+      ]
+    },
+    {
+      "id": "EVT-DOUBLE-CLICK",
+      "name": "DOUBLE_CLICK",
+      "function": "Zwei kurze Betätigungen im Zeitfenster",
+      "spec_refs": [
+        {
+          "chapter": "9.3",
+          "anchor": "kapitel-9-3"
+        }
+      ]
+    },
+    {
+      "id": "EVT-REPEAT",
+      "name": "REPEAT",
+      "function": "Wiederholung während gehaltenem Taster",
+      "spec_refs": [
+        {
+          "chapter": "9.3",
+          "anchor": "kapitel-9-3"
+        }
+      ]
+    },
+    {
+      "id": "EVT-CHANGE",
+      "name": "CHANGE",
+      "function": "Schalter- oder Zustandsänderung",
+      "spec_refs": [
+        {
+          "chapter": "9.3",
+          "anchor": "kapitel-9-3"
+        }
+      ]
+    },
+    {
+      "id": "EVT-ENCODER-DELTA",
+      "name": "ENCODER_DELTA",
+      "function": "Kompaktes Encoder-Delta, Standard INT16",
+      "spec_refs": [
+        {
+          "chapter": "13.9",
+          "anchor": "kapitel-13-9"
+        }
+      ]
+    },
+    {
+      "id": "EVT-BUTTON-BITMAP",
+      "name": "BUTTON_BITMAP",
+      "function": "16-Bit-Tasterzustand, Bit 0 = SW01",
+      "spec_refs": [
+        {
+          "chapter": "13.8",
+          "anchor": "kapitel-13-8"
+        }
+      ]
+    }
+  ]
+}

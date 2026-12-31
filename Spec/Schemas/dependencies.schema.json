@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dk8de-sdd/dependencies.schema.json",
+  "title": "DEPENDENCIES",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "repositories", "packages"],
+  "properties": {
+    "schema_version": { "$ref": "defs.schema.json#/$defs/schema_version" },
+    "repositories": { "type": "array", "items": { "$ref": "#/$defs/repository" } },
+    "packages": { "type": "array", "items": { "$ref": "#/$defs/package" } }
+  },
+  "$defs": {
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "url"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 1 },
+        "role": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "ecosystem"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "ecosystem": { "type": "string", "minLength": 1 },
+        "version": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

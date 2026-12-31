@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0.0",
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "title": "Phase 1: Grundlagen und Hardware",
+      "status": "offen",
+      "priority": "sehr_hoch",
+      "requirements": [
+        "ARCH-002",
+        "ARCH-018",
+        "HW-001",
+        "HW-003",
+        "USB-002"
+      ],
+      "depends_on": [],
+      "github_issue": null
+    },
+    {
+      "id": "TASK-002",
+      "title": "Phase 2: Binäres Kommunikationsprotokoll",
+      "status": "offen",
+      "priority": "sehr_hoch",
+      "requirements": [
+        "PROTO-002",
+        "PROTO-004",
+        "ARCH-010"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "github_issue": null
+    },
+    {
+      "id": "TASK-003",
+      "title": "Phase 3: Erster funktionsfähiger Controller",
+      "status": "offen",
+      "priority": "sehr_hoch",
+      "requirements": [
+        "BTN-002",
+        "LED-002",
+        "ENC-002",
+        "BTN-010",
+        "BTN-011",
+        "REF-003"
+      ],
+      "depends_on": [
+        "TASK-002"
+      ],
+      "github_issue": null
+    },
+    {
+      "id": "TASK-004",
+      "title": "Phase 4: Speicher und Objektverwaltung",
+      "status": "offen",
+      "priority": "hoch",
+      "requirements": [
+        "CFG-002",
+        "IDN-003",
+        "ARCH-009"
+      ],
+      "depends_on": [
+        "TASK-003"
+      ],
+      "github_issue": null
+    },
+    {
+      "id": "TASK-005",
+      "title": "Phase 5: Lokale Funktionslogik",
+      "status": "offen",
+      "priority": "hoch",
+      "requirements": [
+        "CFG-013",
+        "LED-006",
+        "ENC-007"
+      ],
+      "depends_on": [
+        "TASK-004"
+      ],
+      "github_issue": null
+    },
+    {
+      "id": "TASK-006",
+      "title": "Phase 6: Erweiterte Anzeigen",
+      "status": "offen",
+      "priority": "hoch",
+      "requirements": [
+        "LED-015",
+        "DSP-004",
+        "DSP-010"
+      ],
+      "depends_on": [
+        "TASK-005"
+      ],
+      "github_issue": null
+    },
+    {
+      "id": "TASK-007",
+      "title": "Phase 7: Vollständige APIs",
+      "status": "offen",
+      "priority": "hoch",
+      "requirements": [
+        "JS-002",
+        "PY-002",
+        "REF-011"
+      ],
+      "depends_on": [
+        "TASK-006"
+      ],
+      "github_issue": null
+    },
+    {
+      "id": "TASK-008",
+      "title": "Phase 8: Grafischer Konfigurator",
+      "status": "offen",
+      "priority": "hoch",
+      "requirements": [
+        "EDIT-002",
+        "EDIT-005",
+        "EDIT-013"
+      ],
+      "depends_on": [
+        "TASK-007"
+      ],
+      "github_issue": null
+    },
+    {
+      "id": "TASK-009",
+      "title": "Phase 9: Firmwareveröffentlichung",
+      "status": "offen",
+      "priority": "hoch",
+      "requirements": [
+        "UPD-002",
+        "UPD-008",
+        "UPD-015"
+      ],
+      "depends_on": [
+        "TASK-008"
+      ],
+      "github_issue": null
+    },
+    {
+      "id": "TASK-010",
+      "title": "Phase 10: Gesamttests und Freigabe",
+      "status": "offen",
+      "priority": "hoch",
+      "requirements": [
+        "ARCH-022",
+        "DIAG-019"
+      ],
+      "depends_on": [
+        "TASK-009"
+      ],
+      "github_issue": null
+    },
+    {
+      "id": "TASK-011",
+      "title": "Numerischen CDC-Befehlskatalog und Golden Vectors festlegen",
+      "status": "offen",
+      "priority": "sehr_hoch",
+      "requirements": [
+        "PROTO-004",
+        "PROTO-006",
+        "ARCH-010"
+      ],
+      "depends_on": [
+        "TASK-002"
+      ],
+      "github_issue": null,
+      "notes": "Kapitel 13 legt Gruppen fest, aber noch keine numerischen Opcodes."
+    },
+    {
+      "id": "TASK-012",
+      "title": "Hauptplatine Rev. 1E2 korrigieren: X2.3 auf SW16, UART-Labels, GPIO1/2/38",
+      "status": "offen",
+      "priority": "sehr_hoch",
+      "requirements": [
+        "HW-006",
+        "EXT-001",
+        "HW-011"
+      ],
+      "depends_on": [],
+      "github_issue": null,
+      "notes": "Die 1E2-Ergänzungen sind nicht Bestandteil der geprüften Netzliste 1E1."
+    },
+    {
+      "id": "TASK-013",
+      "title": "Schaltplan, Layout und Netzliste des optionalen RP2354A-Zusatzmoduls erstellen",
+      "status": "offen",
+      "priority": "hoch",
+      "requirements": [
+        "EXT-002",
+        "EXT-003"
+      ],
+      "depends_on": [
+        "TASK-012"
+      ],
+      "github_issue": null,
+      "notes": "Das 8x-Rotary-Zusatzmodul hat noch keinen Schaltplan. Es wird nur bei Bedarf für den Anwender gebaut und angeschlossen. Die Hauptplatine bleibt ohne dieses Modul vollständig nutzbar."
+    },
+    {
+      "id": "TASK-014",
+      "title": "Serviceanschluss J2 klären und Bootloaderzugang prüfen",
+      "status": "offen",
+      "priority": "hoch",
+      "requirements": [
+        "HW-011",
+        "UPD-009"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "github_issue": null
+    },
+    {
+      "id": "TASK-015",
+      "title": "Flash-Kapazität, Partitionen und RAM-Budget der Hauptplatine bestätigen",
+      "status": "offen",
+      "priority": "sehr_hoch",
+      "requirements": [
+        "CFG-002",
+        "ARCH-012"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "github_issue": null
+    }
+  ]
+}

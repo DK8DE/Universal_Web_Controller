@@ -1,0 +1,159 @@
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+
+from conftest import REPO_ROOT
+from sdd.context import generate_context
+from sdd.coverage import check_coverage
+from sdd.graph import build_graph
+from sdd.pipeline import run_pipeline
+from sdd.validate import validate_root
+
+
+def _copy_repo_skeleton(tmp_path: Path) -> Path:
+    shutil.copytree(REPO_ROOT / "Spec", tmp_path / "Spec")
+    empty_docs = {
+        "REQUIREMENTS.json": {
+            "schema_version": "1.0.0",
+            "spec_source": "Doku/Spezifikation_Universal_Controller.html",
+            "requirements": [],
+        },
+        "HARDWARE.json": {
+            "schema_version": "1.0.0",
+            "spec_source": "Doku/Spezifikation_Universal_Controller.html",
+            "boards": [],
+            "gpios": [],
+            "buses": [],
+            "devices": [],
+            "connectors": [],
+            "limits": {},
+        },
+        "PROTOCOL.json": {
+            "schema_version": "1.0.0",
+            "spec_source": "Doku/Spezifikation_Universal_Controller.html",
+            "commands": [],
+            "types": [],
+            "events": [],
+        },
+        "ARCHITECTURE.json": {
+            "schema_version": "1.0.0",
+            "spec_source": "Doku/Spezifikation_Universal_Controller.html",
+            "modules": [],
+            "interfaces": [],
+        },
+        "TEST_MATRIX.json": {"schema_version": "1.0.0", "tests": []},
+        "TASKS.json": {"schema_version": "1.0.0", "tasks": []},
+        "DEPENDENCIES.json": {"schema_version": "1.0.0", "repositories": [], "packages": []},
+    }
+    for name, payload in empty_docs.items():
+        (tmp_path / "Spec" / name).write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    (tmp_path / "AGENTS.md").write_text("# Test\n", encoding="utf-8")
+    doku = tmp_path / "Doku"
+    doku.mkdir()
+    (doku / "Spezifikation_Universal_Controller.html").write_text(
+        "<html><body><h2 id='kapitel-1'>1. Testkapitel</h2></body></html>",
+        encoding="utf-8",
+    )
+    for name in ("Firmware", "JavaScript", "Python", "WebConfig", "Tests", "Tools"):
+        (tmp_path / name).mkdir()
+    return tmp_path
+
+
+def test_requirement_catalog_is_valid() -> None:
+    result = validate_root(REPO_ROOT)
+    assert result["ok"] is True
+    assert result["counts"]["requirements"] > 0
+
+
+def test_invalid_requirement_id_is_rejected(tmp_path: Path) -> None:
+    root = _copy_repo_skeleton(tmp_path)
+    path = root / "Spec" / "REQUIREMENTS.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["requirements"].append(
+        {
+            "id": "ungueltig",
+            "title": "Beispiel",
+            "statement": "Beispielhafte Aussage",
+            "status": "geplant",
+            "spec_refs": [{"chapter": "1"}],
+        }
+    )
+    path.write_text(json.dumps(data), encoding="utf-8")
+    result = validate_root(root)
+    assert result["ok"] is False
+    assert any("REQUIREMENTS.json" in error or "ungültige ID" in error for error in result["errors"])
+
+
+def test_unknown_requirement_reference_is_rejected(tmp_path: Path) -> None:
+    root = _copy_repo_skeleton(tmp_path)
+    path = root / "Spec" / "TEST_MATRIX.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["tests"].append(
+        {
+            "id": "T-PREFIX-001",
+            "title": "Beispieltest",
+            "status": "geplant",
+            "requirements": ["PREFIX-001"],
+        }
+    )
+    path.write_text(json.dumps(data), encoding="utf-8")
+    result = validate_root(root)
+    assert result["ok"] is False
+    assert any("PREFIX-001" in error for error in result["errors"])
+
+
+def test_pipeline_writes_generated_files(tmp_path: Path) -> None:
+    root = _copy_repo_skeleton(tmp_path)
+    tools_src = REPO_ROOT / "Tools" / "sdd"
+    shutil.copytree(tools_src, root / "Tools" / "sdd")
+    assert run_pipeline(root) == 0
+    generated = root / "Generated"
+    for name in (
+        "PROJECT_INDEX.md",
+        "PROJECT_GRAPH.json",
+        "PROJECT_GRAPH.html",
+        "DEVELOPMENT_STATUS.html",
+        "DEPENDENCIES.json",
+        "REQUIREMENTS_STATUS.json",
+        "CONTEXT/index.json",
+    ):
+        assert (generated / name).is_file(), name
+
+
+def test_graph_marks_python_imports_as_proven(tmp_path: Path) -> None:
+    root = _copy_repo_skeleton(tmp_path)
+    sample = root / "Tools" / "sample.py"
+    sample.write_text("import json\n\ndef load():\n    return json.loads('{}')\n", encoding="utf-8")
+    graph = build_graph(root)
+    proven_imports = [
+        edge for edge in graph["edges"] if edge["kind"] == "imports" and edge["evidence"] == "proven"
+    ]
+    assert proven_imports
+    suspected_calls = [
+        edge for edge in graph["edges"] if edge["kind"] == "calls" and edge["evidence"] == "suspected"
+    ]
+    assert suspected_calls
+
+
+def test_coverage_catalog_is_specified_but_unimplemented() -> None:
+    result = check_coverage(REPO_ROOT)
+    assert result["counts"]["requirements"] > 0
+    assert result["counts"]["implemented"] == 0
+    assert result["percent"]["implemented"] == 0.0
+    assert result["percent"]["tested"] == 0.0
+    assert result["counts"]["missing_tests"] == 0
+
+
+def test_context_for_unknown_requirement_fails(tmp_path: Path) -> None:
+    root = _copy_repo_skeleton(tmp_path)
+    try:
+        generate_context(root, "PREFIX-001")
+    except KeyError as error:
+        assert error.args[0] == "PREFIX-001"
+    else:
+        raise AssertionError("Unbekannte Anforderung muss fehlschlagen")

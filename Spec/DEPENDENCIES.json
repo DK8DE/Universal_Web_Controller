@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "repositories": [
+    {
+      "id": "Universal_Web_Controller",
+      "url": "https://github.com/DK8DE/Universal_Web_Controller",
+      "role": "Hauptrepository",
+      "notes": "ESP32-Firmware, Protokoll, APIs, Konfigurator, Hardwareunterlagen und Spezifikation."
+    },
+    {
+      "id": "Universal_Controller_Encoder_Expansion",
+      "url": "https://github.com/DK8DE/Universal_Controller_Encoder_Expansion",
+      "role": "Optionale RP2354A-Firmware",
+      "notes": "Vorgeschlagener Name aus Kapitel 19.12. Repository ist noch anzulegen. Nur relevant, wenn das Zusatzmodul gebaut wird."
+    }
+  ],
+  "packages": []
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dk8de-sdd/architecture.schema.json",
+  "title": "ARCHITECTURE",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "spec_source", "modules", "interfaces"],
+  "properties": {
+    "schema_version": { "$ref": "defs.schema.json#/$defs/schema_version" },
+    "spec_source": { "type": "string", "minLength": 1 },
+    "modules": { "type": "array", "items": { "$ref": "#/$defs/module" } },
+    "interfaces": { "type": "array", "items": { "$ref": "#/$defs/interface" } }
+  },
+  "$defs": {
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "path"],
+      "properties": {
+        "id": { "$ref": "defs.schema.json#/$defs/module_id" },
+        "name": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "area": { "type": "string" },
+        "depends_on": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/module_id" }
+        },
+        "requirements": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/requirement_id" }
+        },
+        "spec_refs": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/spec_ref" }
+        }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "provider"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "provider": { "$ref": "defs.schema.json#/$defs/module_id" },
+        "consumers": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/module_id" }
+        },
+        "spec_refs": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/spec_ref" }
+        }
+      }
+    }
+  }
+}

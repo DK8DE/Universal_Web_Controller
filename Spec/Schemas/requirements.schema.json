@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dk8de-sdd/requirements.schema.json",
+  "title": "REQUIREMENTS",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "spec_source", "requirements"],
+  "properties": {
+    "schema_version": { "$ref": "defs.schema.json#/$defs/schema_version" },
+    "spec_source": { "type": "string", "minLength": 1 },
+    "requirements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/requirement" }
+    }
+  },
+  "$defs": {
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "statement", "status", "spec_refs"],
+      "properties": {
+        "id": { "$ref": "defs.schema.json#/$defs/requirement_id" },
+        "title": { "type": "string", "minLength": 1 },
+        "statement": { "type": "string", "minLength": 1 },
+        "status": {
+          "enum": [
+            "geplant",
+            "spezifiziert",
+            "in_umsetzung",
+            "implementiert",
+            "verifiziert",
+            "zurueckgestellt",
+            "verworfen"
+          ]
+        },
+        "priority": { "enum": ["sehr_hoch", "hoch", "mittel", "niedrig"] },
+        "spec_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "defs.schema.json#/$defs/spec_ref" }
+        },
+        "modules": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/module_id" }
+        },
+        "hardware_refs": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/hardware_id" }
+        },
+        "protocol_refs": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/protocol_id" }
+        },
+        "depends_on": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/requirement_id" }
+        },
+        "acceptance": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

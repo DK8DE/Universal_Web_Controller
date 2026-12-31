@@ -1,0 +1,36 @@
+name: Aufgabe
+description: Entwicklungsaufgabe mit Bezug zu Anforderungen erfassen
+title: "[TASK] "
+labels: ["task"]
+body:
+  - type: input
+    id: task_id
+    attributes:
+      label: Aufgaben-ID
+      placeholder: TASK-001
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Ziel
+    validations:
+      required: true
+  - type: input
+    id: requirements
+    attributes:
+      label: Zugehörige Anforderungs-IDs
+      placeholder: PREFIX-001, PREFIX-002
+    validations:
+      required: false
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priorität
+      options:
+        - sehr_hoch
+        - hoch
+        - mittel
+        - niedrig
+    validations:
+      required: true

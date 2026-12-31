@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "independent_review_required": true,
+  "binding_evidence": [
+    "reproduzierbare Tests",
+    "Compiler- und Analyseprüfungen",
+    "Hardwaremessungen"
+  ],
+  "rules": [
+    {
+      "id": "REV-SPEC",
+      "title": "Spec-Konformität",
+      "question": "Ist die implementierte Funktion entsprechend der Anforderung umgesetzt?"
+    },
+    {
+      "id": "REV-HW",
+      "title": "Hardware-Konformität",
+      "question": "Werden ausschließlich definierte GPIOs und Hardwaregrenzen verwendet?"
+    },
+    {
+      "id": "REV-ARCH",
+      "title": "Architektur",
+      "question": "Werden die vorgesehenen Modulschnittstellen eingehalten?"
+    },
+    {
+      "id": "REV-MEM",
+      "title": "Speicher",
+      "question": "Sind RAM-, Flash- und FRAM-Grenzen berücksichtigt?"
+    },
+    {
+      "id": "REV-RT",
+      "title": "Echtzeitverhalten",
+      "question": "Gibt es blockierende Operationen in Interrupts?"
+    },
+    {
+      "id": "REV-CONC",
+      "title": "Nebenläufigkeit",
+      "question": "Sind gemeinsam genutzte Variablen geschützt?"
+    },
+    {
+      "id": "REV-PROTO",
+      "title": "Protokoll",
+      "question": "Sind JavaScript, Python und Firmware kompatibel?"
+    },
+    {
+      "id": "REV-ERR",
+      "title": "Fehlerbehandlung",
+      "question": "Werden Timeouts und fehlerhafte Pakete verarbeitet?"
+    },
+    {
+      "id": "REV-SAFE",
+      "title": "Sicherheit",
+      "question": "Ist bei Verbindungsverlust ein sicherer Gerätezustand gewährleistet?"
+    },
+    {
+      "id": "REV-TEST",
+      "title": "Tests",
+      "question": "Existieren Tests für alle geänderten Anforderungen?"
+    },
+    {
+      "id": "REV-DOC",
+      "title": "Dokumentation",
+      "question": "Stimmen Spezifikation und Implementierung überein?"
+    },
+    {
+      "id": "REV-REG",
+      "title": "Regression",
+      "question": "Funktionieren bisherige Funktionen weiterhin?"
+    }
+  ]
+}

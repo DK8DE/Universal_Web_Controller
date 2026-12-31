@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "universal-web-controller",
+  "name": "DK8DE Universal USB Controller",
+  "spec_source": "Doku/Spezifikation_Universal_Controller.html",
+  "spec_version": "0.25",
+  "phase": "spezifikation",
+  "implementation_started": false,
+  "notes": "Anforderungen, Hardware, Protokoll, Architektur, Tests und Aufgaben aus Spezifikation V0.25 abgeleitet. Die HTML-Datei bleibt verbindlich. Das optionale RP2354A-Zusatzmodul hat noch keinen Schaltplan und wird nur bei Bedarf gebaut. Numerische CDC-Opcodes sind noch nicht festgelegt."
+}

@@ -1,0 +1,80 @@
+{
+  "declared": {
+    "packages": [],
+    "repositories": [
+      {
+        "id": "Universal_Web_Controller",
+        "notes": "ESP32-Firmware, Protokoll, APIs, Konfigurator, Hardwareunterlagen und Spezifikation.",
+        "role": "Hauptrepository",
+        "url": "https://github.com/DK8DE/Universal_Web_Controller"
+      },
+      {
+        "id": "Universal_Controller_Encoder_Expansion",
+        "notes": "Vorgeschlagener Name aus Kapitel 19.12. Repository ist noch anzulegen. Nur relevant, wenn das Zusatzmodul gebaut wird.",
+        "role": "Optionale RP2354A-Firmware",
+        "url": "https://github.com/DK8DE/Universal_Controller_Encoder_Expansion"
+      }
+    ],
+    "schema_version": "1.0.0"
+  },
+  "imports": [
+    "import:__future__",
+    "import:argparse",
+    "import:ast",
+    "import:catalog",
+    "import:conftest",
+    "import:context",
+    "import:coverage",
+    "import:graph",
+    "import:html",
+    "import:html.parser",
+    "import:html_toc",
+    "import:io",
+    "import:json",
+    "import:jsonschema",
+    "import:markers",
+    "import:pathlib",
+    "import:paths",
+    "import:re",
+    "import:referencing",
+    "import:referencing.jsonschema",
+    "import:report",
+    "import:scan",
+    "import:schema",
+    "import:sdd.context",
+    "import:sdd.coverage",
+    "import:sdd.graph",
+    "import:sdd.pipeline",
+    "import:sdd.report",
+    "import:sdd.validate",
+    "import:shutil",
+    "import:sys",
+    "import:typing",
+    "import:validate"
+  ],
+  "schema_version": "1.0.0",
+  "source_files": [
+    "Tools/build_project_graph.py",
+    "Tools/check_requirements.py",
+    "Tools/generate_context.py",
+    "Tools/generate_report.py",
+    "Tools/run_sdd.py",
+    "Tools/sdd/__init__.py",
+    "Tools/sdd/catalog.py",
+    "Tools/sdd/context.py",
+    "Tools/sdd/coverage.py",
+    "Tools/sdd/graph.py",
+    "Tools/sdd/html_toc.py",
+    "Tools/sdd/io.py",
+    "Tools/sdd/markers.py",
+    "Tools/sdd/paths.py",
+    "Tools/sdd/pipeline.py",
+    "Tools/sdd/report.py",
+    "Tools/sdd/scan.py",
+    "Tools/sdd/schema.py",
+    "Tools/sdd/validate.py",
+    "Tools/tests/conftest.py",
+    "Tools/tests/test_sdd.py",
+    "Tools/validate_spec.py"
+  ]
+}

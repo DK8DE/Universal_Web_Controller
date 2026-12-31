@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dk8de-sdd/id_system.schema.json",
+  "title": "ID_SYSTEM",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "stable", "reuse_forbidden", "renumber_forbidden", "kinds", "prefixes", "code_markers"],
+  "properties": {
+    "schema_version": { "$ref": "defs.schema.json#/$defs/schema_version" },
+    "stable": { "type": "boolean" },
+    "reuse_forbidden": { "type": "boolean" },
+    "renumber_forbidden": { "type": "boolean" },
+    "kinds": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pattern", "example", "description"],
+        "properties": {
+          "pattern": { "type": "string", "minLength": 1 },
+          "example": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "prefixes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prefix", "meaning"],
+        "properties": {
+          "prefix": { "type": "string", "pattern": "^[A-Z][A-Z0-9]{1,11}$" },
+          "meaning": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "code_markers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["implements", "verifies"],
+      "properties": {
+        "implements": { "type": "string", "minLength": 1 },
+        "verifies": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

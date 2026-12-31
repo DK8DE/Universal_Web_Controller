@@ -1,0 +1,34 @@
+name: Anforderung
+description: Neue oder geänderte Anforderung mit dauerhafter ID erfassen
+title: "[REQ] "
+labels: ["requirement"]
+body:
+  - type: input
+    id: req_id
+    attributes:
+      label: Anforderungs-ID
+      description: Dauerhafte ID nach Spec/ID_SYSTEM.json, zum Beispiel PREFIX-001
+      placeholder: PREFIX-001
+    validations:
+      required: true
+  - type: input
+    id: chapter
+    attributes:
+      label: Kapitel der HTML-Spezifikation
+      placeholder: "10.1"
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Anforderung
+      description: Verbindlicher Wortlaut oder knappe, prüfbare Aussage
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Abnahme
+      description: Woran ist die Erfüllung erkennbar?
+    validations:
+      required: true

@@ -1,0 +1,1184 @@
+{
+  "schema_version": "1.0.0",
+  "spec_source": "Doku/Spezifikation_Universal_Controller.html",
+  "boards": [
+    {
+      "id": "HW-BOARD-MAIN",
+      "name": "Hauptplatine WebController Revision 1E1",
+      "revision": "1E1",
+      "status": "schaltplan_und_netzliste_vorhanden",
+      "notes": "Keine Freigabe zur Serienfertigung. Layout-, Service- und Prototypenprüfungen stehen aus.",
+      "sources": [
+        "Doku/WebController_1E1.pdf",
+        "Doku/Netzliste.csv"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "6",
+          "anchor": "kapitel-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-BOARD-RP2354A",
+      "name": "Optionales Zusatzmodul 8x Rotary mit RP2354A",
+      "revision": "1E2-geplant",
+      "optional": true,
+      "build_policy": "nur_bei_bedarf",
+      "schematic_status": "fehlt",
+      "notes": "Zusatzmodul für acht weitere Encoder. Wird nur gebaut und angeschlossen, wenn der Anwender es benötigt. Schaltplan, Layout und Netzliste fehlen noch und müssen erstellt werden.",
+      "spec_refs": [
+        {
+          "chapter": "6.10",
+          "anchor": "kapitel-6-10"
+        }
+      ]
+    }
+  ],
+  "gpios": [
+    {
+      "id": "HW-GPIO-04",
+      "name": "ENC_A_IN",
+      "gpio": 4,
+      "direction": "eingang",
+      "net": "ENC_A_IN",
+      "function": "Encoder 1 A/CLK über IC3, X1.34",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-05",
+      "name": "ENC_B_IN",
+      "gpio": 5,
+      "direction": "eingang",
+      "net": "ENC_B_IN",
+      "function": "Encoder 1 B/DT über IC3, X1.36",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-06",
+      "name": "ENC_A_IN1",
+      "gpio": 6,
+      "direction": "eingang",
+      "net": "ENC_A_IN1",
+      "function": "Encoder 2 A/CLK über IC1, X2.4",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-07",
+      "name": "ENC_B_IN1",
+      "gpio": 7,
+      "direction": "eingang",
+      "net": "ENC_B_IN1",
+      "function": "Encoder 2 B/DT über IC1, X2.5",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-08",
+      "name": "SDA",
+      "gpio": 8,
+      "direction": "bidirektional",
+      "net": "SDA",
+      "function": "I²C-0 Daten, X1.33",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-09",
+      "name": "SCL",
+      "gpio": 9,
+      "direction": "ausgang",
+      "net": "SCL",
+      "function": "I²C-0 Takt, X1.35",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-10",
+      "name": "INT",
+      "gpio": 10,
+      "direction": "eingang",
+      "net": "INT",
+      "function": "PCF8575TS INT#, aktiv LOW",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-11",
+      "name": "OE_PCA",
+      "gpio": 11,
+      "direction": "ausgang",
+      "net": "OE_PCA",
+      "function": "PCA9955B OE#, aktiv LOW, R10 10 kΩ",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-12",
+      "name": "PCA_RESET",
+      "gpio": 12,
+      "direction": "ausgang",
+      "net": "PCA_RESET",
+      "function": "PCA9955B RESET#, aktiv LOW",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-13",
+      "name": "OE_ENC1",
+      "gpio": 13,
+      "direction": "ausgang",
+      "net": "OE_ENC1",
+      "function": "IC3 Pin 1 und 7, aktiv LOW, R23 10 kΩ",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-14",
+      "name": "OE_ENC2",
+      "gpio": 14,
+      "direction": "ausgang",
+      "net": "OE_ENC2",
+      "function": "IC1 Pin 1 und 7, aktiv LOW, R21 10 kΩ",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-15",
+      "name": "RESET",
+      "gpio": 15,
+      "direction": "eingang",
+      "net": "RESET",
+      "function": "Taster S1 gegen GND, Konfigurations-/Werksreset, nicht EN",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-16",
+      "name": "NEOPIXEL",
+      "gpio": 16,
+      "direction": "ausgang",
+      "net": "NEOPIXEL",
+      "function": "NeoPixel-Daten über IC5 und R20 zu X1.38",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-17",
+      "name": "OE_NEO",
+      "gpio": 17,
+      "direction": "ausgang",
+      "net": "OE_NEO",
+      "function": "IC5 OE#, aktiv LOW, R24 10 kΩ",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-19",
+      "name": "IC_USB_N",
+      "gpio": 19,
+      "direction": "usb",
+      "net": "IC_USB_N",
+      "function": "USB D− über R15 27 Ω an J3",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-20",
+      "name": "IC_USB_P",
+      "gpio": 20,
+      "direction": "usb",
+      "net": "IC_USB_P",
+      "function": "USB D+ über R19 27 Ω an J3",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-43",
+      "name": "U0TXD",
+      "gpio": 43,
+      "direction": "ausgang",
+      "net": "U0TXD",
+      "function": "UART0-TX an J2.3; Netzliste 1E1 trägt noch das Label RX",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-44",
+      "name": "U0RXD",
+      "gpio": 44,
+      "direction": "eingang",
+      "net": "U0RXD",
+      "function": "UART0-RX an J2.4; Netzliste 1E1 trägt noch das Label TX",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-01",
+      "name": "SDA1",
+      "gpio": 1,
+      "direction": "bidirektional",
+      "net": "SDA1",
+      "function": "I²C-1 Daten für optionale RP2354A-Erweiterung; nicht in Netzliste 1E1",
+      "revision": "1E2-geplant",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-02",
+      "name": "SCL1",
+      "gpio": 2,
+      "direction": "ausgang",
+      "net": "SCL1",
+      "function": "I²C-1 Takt für optionale RP2354A-Erweiterung; nicht in Netzliste 1E1",
+      "revision": "1E2-geplant",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-38",
+      "name": "ENC_INT",
+      "gpio": 38,
+      "direction": "eingang",
+      "net": "ENC_INT",
+      "function": "Interrupt der RP2354A-Erweiterung, Open Drain aktiv LOW; nicht in Netzliste 1E1",
+      "revision": "1E2-geplant",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-GPIO-EN",
+      "name": "CHIPPU",
+      "gpio": null,
+      "direction": "eingang",
+      "net": "CHIPPU",
+      "function": "Hardware-Reset des ESP32-S3, 10 kΩ an 3,3 V, 1 µF an GND",
+      "revision": "1E1",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    }
+  ],
+  "buses": [
+    {
+      "id": "HW-BUS-I2C0",
+      "name": "I²C 0",
+      "speed_khz": 400,
+      "sda": "HW-GPIO-08",
+      "scl": "HW-GPIO-09",
+      "devices": [
+        "HW-DEV-PCF8575",
+        "HW-DEV-PCA9955",
+        "HW-DEV-FRAM",
+        "HW-DEV-OLED"
+      ],
+      "pullups": "R8/R9 4,7 kΩ Startwert",
+      "spec_refs": [
+        {
+          "chapter": "6.3",
+          "anchor": "kapitel-6-3"
+        }
+      ]
+    },
+    {
+      "id": "HW-BUS-I2C1",
+      "name": "I²C 1",
+      "speed_khz": 400,
+      "sda": "HW-GPIO-01",
+      "scl": "HW-GPIO-02",
+      "devices": [
+        "HW-DEV-RP2354A"
+      ],
+      "optional": true,
+      "notes": "Nur für die optionale Encoder-Erweiterung. Eigene Pull-ups, Startwert 4,7 kΩ.",
+      "spec_refs": [
+        {
+          "chapter": "6.3",
+          "anchor": "kapitel-6-3"
+        }
+      ]
+    },
+    {
+      "id": "HW-BUS-USB",
+      "name": "Native USB GPIO19/20",
+      "devices": [
+        "HW-DEV-ESP32S3"
+      ],
+      "connector": "HW-CONN-J3",
+      "spec_refs": [
+        {
+          "chapter": "6.2",
+          "anchor": "kapitel-6-2"
+        }
+      ]
+    },
+    {
+      "id": "HW-BUS-UART0",
+      "name": "UART0 Service",
+      "tx": "HW-GPIO-43",
+      "rx": "HW-GPIO-44",
+      "connector": "HW-CONN-J2",
+      "notes": "3,3-V-UART, keine RS-232-Pegel. Servicefunktion bis zur Klärung von J2 nicht voraussetzen.",
+      "spec_refs": [
+        {
+          "chapter": "6.9",
+          "anchor": "kapitel-6-9"
+        }
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "id": "HW-DEV-ESP32S3",
+      "name": "ESP32-S3",
+      "role": "Hauptcontroller",
+      "supply": "3.3V",
+      "spec_refs": [
+        {
+          "chapter": "6.1",
+          "anchor": "kapitel-6-1"
+        }
+      ]
+    },
+    {
+      "id": "HW-DEV-IC1",
+      "name": "74LVC2G125DC IC1",
+      "role": "Eingangspuffer Encoder 2",
+      "supply": "3.3V",
+      "spec_refs": [
+        {
+          "chapter": "6.1",
+          "anchor": "kapitel-6-1"
+        }
+      ]
+    },
+    {
+      "id": "HW-DEV-IC3",
+      "name": "74LVC2G125DC IC3",
+      "role": "Eingangspuffer Encoder 1",
+      "supply": "3.3V",
+      "spec_refs": [
+        {
+          "chapter": "6.1",
+          "anchor": "kapitel-6-1"
+        }
+      ]
+    },
+    {
+      "id": "HW-DEV-PCF8575",
+      "name": "PCF8575TS IC2",
+      "role": "16 digitale Eingänge",
+      "i2c_address": "0x20",
+      "supply": "3.3V",
+      "spec_refs": [
+        {
+          "chapter": "6.3",
+          "anchor": "kapitel-6-3"
+        }
+      ]
+    },
+    {
+      "id": "HW-DEV-PCA9955",
+      "name": "PCA9955BTWJ U$1",
+      "role": "16 Konstantstrom-LED-Kanäle",
+      "i2c_address": "0x69",
+      "address_note": "Am Prototyp bestätigen",
+      "supply": "3.3V Logik, LED-Anoden +5V",
+      "spec_refs": [
+        {
+          "chapter": "6.3",
+          "anchor": "kapitel-6-3"
+        }
+      ]
+    },
+    {
+      "id": "HW-DEV-FRAM",
+      "name": "FM24CL16B-G IC4",
+      "role": "FRAM 2048 Byte für Checkpoints und Crash-Logs",
+      "i2c_address": "0x50-0x57",
+      "supply": "3.3V",
+      "spec_refs": [
+        {
+          "chapter": "6.8",
+          "anchor": "kapitel-6-8"
+        }
+      ]
+    },
+    {
+      "id": "HW-DEV-IC5",
+      "name": "74AHCT1G125SE-7 IC5",
+      "role": "NeoPixel-Pegelwandler 3,3 V auf 5 V",
+      "supply": "5V",
+      "spec_refs": [
+        {
+          "chapter": "6.1",
+          "anchor": "kapitel-6-1"
+        }
+      ]
+    },
+    {
+      "id": "HW-DEV-U2",
+      "name": "BD33FD0WHFP-TR U2",
+      "role": "3,3-V-Regler",
+      "spec_refs": [
+        {
+          "chapter": "6.1",
+          "anchor": "kapitel-6-1"
+        }
+      ]
+    },
+    {
+      "id": "HW-DEV-OLED",
+      "name": "OLED optional an X1",
+      "role": "Optionales Display",
+      "i2c_address": "0x3C typisch, ggf. 0x3D",
+      "optional": true,
+      "spec_refs": [
+        {
+          "chapter": "6.3",
+          "anchor": "kapitel-6-3"
+        }
+      ]
+    },
+    {
+      "id": "HW-DEV-RP2354A",
+      "name": "RP2354A Encoder-Erweiterung",
+      "role": "Optionales Zusatzmodul für ENC03–ENC10",
+      "optional": true,
+      "build_policy": "nur_bei_bedarf",
+      "schematic_status": "fehlt",
+      "i2c_address": "0x30 vorläufig",
+      "notes": "Kein freigegebener Schaltplan. Das Modul wird nur bei Bedarf gebaut und angeschlossen. Die Hauptplatine bleibt ohne Erweiterung vollständig funktionsfähig.",
+      "spec_refs": [
+        {
+          "chapter": "6.10",
+          "anchor": "kapitel-6-10"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-01",
+      "name": "SW01",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P00",
+      "connector": "X1.2",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-02",
+      "name": "SW02",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P01",
+      "connector": "X1.4",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-03",
+      "name": "SW03",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P02",
+      "connector": "X1.6",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-04",
+      "name": "SW04",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P03",
+      "connector": "X1.8",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-05",
+      "name": "SW05",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P04",
+      "connector": "X1.10",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-06",
+      "name": "SW06",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P05",
+      "connector": "X1.12",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-07",
+      "name": "SW07",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P06",
+      "connector": "X1.14",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-08",
+      "name": "SW08",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P07",
+      "connector": "X1.16",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-09",
+      "name": "SW09",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P10",
+      "connector": "X1.18",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-10",
+      "name": "SW10",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P11",
+      "connector": "X1.20",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-11",
+      "name": "SW11",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P12",
+      "connector": "X1.22",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-12",
+      "name": "SW12",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P13",
+      "connector": "X1.24",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-13",
+      "name": "SW13",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P14",
+      "connector": "X1.26",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-14",
+      "name": "SW14",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P15",
+      "connector": "X1.28",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-15",
+      "name": "SW15",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P16",
+      "connector": "X1.30",
+      "notes": "Rev. 1E1: X2.3 liegt physisch an SW15. Rev. 1E2: X2.3 darf nicht mehr an SW15 liegen.",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-SW-16",
+      "name": "SW16",
+      "role": "PCF8575-Eingang, aktiv LOW gegen GND",
+      "pcf_port": "P17",
+      "connector": "X1.32",
+      "notes": "Rev. 1E1: Encoder-2-Taster separat an X1.32, X2.3 dafür unbenutzt. Rev. 1E2: X2.3 auf SW16 umlegen.",
+      "spec_refs": [
+        {
+          "chapter": "6.6",
+          "anchor": "kapitel-6-6"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-00",
+      "name": "LED0",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED00",
+      "connector": "X1.1",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-01",
+      "name": "LED1",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED01",
+      "connector": "X1.3",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-02",
+      "name": "LED2",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED02",
+      "connector": "X1.5",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-03",
+      "name": "LED3",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED03",
+      "connector": "X1.7",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-04",
+      "name": "LED4",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED04",
+      "connector": "X1.9",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-05",
+      "name": "LED5",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED05",
+      "connector": "X1.11",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-06",
+      "name": "LED6",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED06",
+      "connector": "X1.13",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-07",
+      "name": "LED7",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED07",
+      "connector": "X1.15",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-08",
+      "name": "LED8",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED08",
+      "connector": "X1.17",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-09",
+      "name": "LED9",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED09",
+      "connector": "X1.19",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-10",
+      "name": "LED10",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED10",
+      "connector": "X1.21",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-11",
+      "name": "LED11",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED11",
+      "connector": "X1.23",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-12",
+      "name": "LED12",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED12",
+      "connector": "X1.25",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-13",
+      "name": "LED13",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED13",
+      "connector": "X1.27",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-14",
+      "name": "LED14",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED14",
+      "connector": "X1.29",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    },
+    {
+      "id": "HW-LED-15",
+      "name": "LED15",
+      "role": "PCA9955B-Stromsenke, kein Push-Pull-GPIO",
+      "net": "LED15",
+      "connector": "X1.31",
+      "spec_refs": [
+        {
+          "chapter": "6.7",
+          "anchor": "kapitel-6-7"
+        }
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "HW-CONN-J3",
+      "name": "USB-C J3",
+      "function": "Native USB und Versorgung der Hauptplatine",
+      "spec_refs": [
+        {
+          "chapter": "6.1",
+          "anchor": "kapitel-6-1"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-X1",
+      "name": "Frontpanel X1 40-polig",
+      "function": "LED00–LED15, SW01–SW16, I²C-0, Encoder 1, NeoPixel, +5 V, +3,3 V, GND",
+      "spec_refs": [
+        {
+          "chapter": "6.4",
+          "anchor": "kapitel-6-4"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-X2",
+      "name": "Encoder-Zusatzanschluss X2 5-polig",
+      "function": "+3,3 V, GND, SW, Encoder-2 A/B",
+      "notes": "Rev. 1E1: X2.3 = SW15. Rev. 1E2: X2.3 muss SW16 werden. Encoder-2-Taster in 1E1 separat an X1.32.",
+      "spec_refs": [
+        {
+          "chapter": "6.5",
+          "anchor": "kapitel-6-5"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-J2",
+      "name": "Service J2 6-polig",
+      "function": "UART0 an J2.3/J2.4, GND an J2.1",
+      "notes": "J2.2, J2.5 und J2.6 laut Netzliste unverbunden. Keine Versorgung und kein USB über J2 voraussetzen. ICSP-Beschriftung ist nicht die tatsächliche Funktion.",
+      "spec_refs": [
+        {
+          "chapter": "6.9",
+          "anchor": "kapitel-6-9"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-RP-BUS",
+      "name": "RP2354A-Bus 5-polig",
+      "function": "SCL1, SDA1, +3,3 V, GND, ENC_INT#",
+      "optional": true,
+      "notes": "Pinreihenfolge erst im noch zu erstellenden Schaltplan festlegen. Anschluss nur im ausgeschalteten Zustand.",
+      "spec_refs": [
+        {
+          "chapter": "6.10",
+          "anchor": "kapitel-6-10"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-RP-USB",
+      "name": "USB-C der RP2354A-Erweiterung",
+      "function": "Programmierung, Recovery und Diagnose des Zusatzmoduls",
+      "optional": true,
+      "spec_refs": [
+        {
+          "chapter": "6.10",
+          "anchor": "kapitel-6-10"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-ENC03",
+      "name": "ENC03 5-polig",
+      "function": "CLK/A, DT/B, SW, 3,3 V, GND am optionalen Zusatzmodul",
+      "optional": true,
+      "notes": "Pinreihenfolge und RP-GPIOs erst nach Schaltplan. Nur 3,3-V-Encoder.",
+      "spec_refs": [
+        {
+          "chapter": "6.10",
+          "anchor": "kapitel-6-10"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-ENC04",
+      "name": "ENC04 5-polig",
+      "function": "CLK/A, DT/B, SW, 3,3 V, GND am optionalen Zusatzmodul",
+      "optional": true,
+      "notes": "Pinreihenfolge und RP-GPIOs erst nach Schaltplan. Nur 3,3-V-Encoder.",
+      "spec_refs": [
+        {
+          "chapter": "6.10",
+          "anchor": "kapitel-6-10"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-ENC05",
+      "name": "ENC05 5-polig",
+      "function": "CLK/A, DT/B, SW, 3,3 V, GND am optionalen Zusatzmodul",
+      "optional": true,
+      "notes": "Pinreihenfolge und RP-GPIOs erst nach Schaltplan. Nur 3,3-V-Encoder.",
+      "spec_refs": [
+        {
+          "chapter": "6.10",
+          "anchor": "kapitel-6-10"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-ENC06",
+      "name": "ENC06 5-polig",
+      "function": "CLK/A, DT/B, SW, 3,3 V, GND am optionalen Zusatzmodul",
+      "optional": true,
+      "notes": "Pinreihenfolge und RP-GPIOs erst nach Schaltplan. Nur 3,3-V-Encoder.",
+      "spec_refs": [
+        {
+          "chapter": "6.10",
+          "anchor": "kapitel-6-10"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-ENC07",
+      "name": "ENC07 5-polig",
+      "function": "CLK/A, DT/B, SW, 3,3 V, GND am optionalen Zusatzmodul",
+      "optional": true,
+      "notes": "Pinreihenfolge und RP-GPIOs erst nach Schaltplan. Nur 3,3-V-Encoder.",
+      "spec_refs": [
+        {
+          "chapter": "6.10",
+          "anchor": "kapitel-6-10"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-ENC08",
+      "name": "ENC08 5-polig",
+      "function": "CLK/A, DT/B, SW, 3,3 V, GND am optionalen Zusatzmodul",
+      "optional": true,
+      "notes": "Pinreihenfolge und RP-GPIOs erst nach Schaltplan. Nur 3,3-V-Encoder.",
+      "spec_refs": [
+        {
+          "chapter": "6.10",
+          "anchor": "kapitel-6-10"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-ENC09",
+      "name": "ENC09 5-polig",
+      "function": "CLK/A, DT/B, SW, 3,3 V, GND am optionalen Zusatzmodul",
+      "optional": true,
+      "notes": "Pinreihenfolge und RP-GPIOs erst nach Schaltplan. Nur 3,3-V-Encoder.",
+      "spec_refs": [
+        {
+          "chapter": "6.10",
+          "anchor": "kapitel-6-10"
+        }
+      ]
+    },
+    {
+      "id": "HW-CONN-ENC10",
+      "name": "ENC10 5-polig",
+      "function": "CLK/A, DT/B, SW, 3,3 V, GND am optionalen Zusatzmodul",
+      "optional": true,
+      "notes": "Pinreihenfolge und RP-GPIOs erst nach Schaltplan. Nur 3,3-V-Encoder.",
+      "spec_refs": [
+        {
+          "chapter": "6.10",
+          "anchor": "kapitel-6-10"
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "i2c_normal_khz": 400,
+    "i2c_degraded_khz": 100,
+    "i2c_rise_time_ns_max": 300,
+    "fram_bytes": 2048,
+    "fram_checkpoint_bytes": 256,
+    "fram_log_records": 64,
+    "fram_log_record_bytes": 24,
+    "pca_start_current_ma": 5,
+    "pca_theoretical_max_current_ma": 19.1,
+    "usb_fuse_hold_a": 1,
+    "oe_safe_start": "HIGH sperrt",
+    "main_encoders": 2,
+    "optional_extension_encoders": 8,
+    "max_encoders_with_extension": 10,
+    "pcf_inputs": 16,
+    "pca_channels": 16,
+    "reserved_unlisted_gpios": "GPIOs ohne Netzlistenfunktion bleiben reserviert",
+    "extension_supply": "nur 3,3 V, keine 5-V-Encoder",
+    "extension_boards_v1": 1
+  }
+}

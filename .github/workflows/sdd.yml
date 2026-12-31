@@ -1,0 +1,29 @@
+name: SDD
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Werkzeugabhängigkeiten installieren
+        run: pip install -r Tools/requirements.txt
+
+      - name: Werkzeugtests ausführen
+        run: python -m pytest Tools/tests
+
+      - name: SDD-Pipeline ausführen
+        run: python Tools/run_sdd.py
+
+      - name: Erzeugte Dateien müssen aktuell sein
+        run: git diff --exit-code -- Generated

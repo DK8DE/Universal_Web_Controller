@@ -1,0 +1,659 @@
+{
+  "schema_version": "1.0.0",
+  "spec_source": "Doku/Spezifikation_Universal_Controller.html",
+  "modules": [
+    {
+      "id": "firmware.i2c_manager",
+      "name": "I²C Manager",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [],
+      "requirements": [
+        "ARCH-005",
+        "HW-004"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "firmware.pcf8575",
+      "name": "PCF8575",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.i2c_manager"
+      ],
+      "requirements": [
+        "HW-007",
+        "BTN-002"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "firmware.pca9955",
+      "name": "PCA9955",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.i2c_manager"
+      ],
+      "requirements": [
+        "HW-008",
+        "LED-002"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "firmware.fram",
+      "name": "FM24CL16B",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.i2c_manager"
+      ],
+      "requirements": [
+        "HW-010",
+        "CFG-016"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "firmware.encoder",
+      "name": "Encoder PCNT",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.system_hardware"
+      ],
+      "requirements": [
+        "ENC-002",
+        "ENC-004",
+        "HW-006"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "firmware.ws2812b",
+      "name": "WS2812B",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.system_hardware"
+      ],
+      "requirements": [
+        "LED-008",
+        "HW-008"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "firmware.oled_sh1106",
+      "name": "OLED SH1106",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.i2c_manager"
+      ],
+      "requirements": [
+        "DSP-002"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "firmware.oled_ssd1306",
+      "name": "OLED SSD1306",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.i2c_manager"
+      ],
+      "requirements": [
+        "DSP-002"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "firmware.oled_128",
+      "name": "OLED 128x128",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.i2c_manager"
+      ],
+      "requirements": [
+        "DSP-002"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "firmware.usb_transport",
+      "name": "USB Transport",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.system_hardware"
+      ],
+      "requirements": [
+        "ARCH-011",
+        "USB-002"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "firmware.system_hardware",
+      "name": "System Hardware",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [],
+      "requirements": [
+        "HW-001",
+        "HW-003",
+        "HW-009"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "firmware.rp2354a",
+      "name": "RP2354A-Treiber",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.i2c_manager"
+      ],
+      "requirements": [
+        "EXT-003",
+        "EXT-005",
+        "EXT-006"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "firmware.rp2354a_fw",
+      "name": "RP2354A-Firmware",
+      "path": "extern:DK8DE/Universal_Controller_Encoder_Expansion",
+      "area": "firmware",
+      "depends_on": [],
+      "requirements": [
+        "EXT-003",
+        "EXT-004",
+        "EXT-007"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.12",
+          "anchor": "kapitel-19-12"
+        }
+      ]
+    },
+    {
+      "id": "firmware.protocol",
+      "name": "Protokoll",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.usb_transport"
+      ],
+      "requirements": [
+        "PROTO-002",
+        "PROTO-004",
+        "ARCH-010"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.9",
+          "anchor": "kapitel-19-9"
+        }
+      ]
+    },
+    {
+      "id": "firmware.event_engine",
+      "name": "Ereignisverwaltung",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.pcf8575",
+        "firmware.encoder"
+      ],
+      "requirements": [
+        "ARCH-008",
+        "BTN-012"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.7",
+          "anchor": "kapitel-19-7"
+        }
+      ]
+    },
+    {
+      "id": "firmware.object_store",
+      "name": "Objekt- und Zustandsverwaltung",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [],
+      "requirements": [
+        "ARCH-009",
+        "IDN-002"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.8",
+          "anchor": "kapitel-19-8"
+        }
+      ]
+    },
+    {
+      "id": "firmware.config_store",
+      "name": "Konfigurationsspeicher",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.fram"
+      ],
+      "requirements": [
+        "CFG-002",
+        "ARCH-012"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.8",
+          "anchor": "kapitel-19-8"
+        }
+      ]
+    },
+    {
+      "id": "firmware.diagnostics",
+      "name": "Diagnose",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.system_hardware"
+      ],
+      "requirements": [
+        "DIAG-002",
+        "DIAG-016"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.2",
+          "anchor": "kapitel-19-2"
+        }
+      ]
+    },
+    {
+      "id": "firmware.safety",
+      "name": "Sicherheitsdienste",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.event_engine"
+      ],
+      "requirements": [
+        "BTN-010",
+        "BTN-011",
+        "ARCH-007"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.6",
+          "anchor": "kapitel-19-6"
+        }
+      ]
+    },
+    {
+      "id": "firmware.led_engine",
+      "name": "LED-Engine",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.pca9955",
+        "firmware.ws2812b"
+      ],
+      "requirements": [
+        "LED-006",
+        "LED-009"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.2",
+          "anchor": "kapitel-19-2"
+        }
+      ]
+    },
+    {
+      "id": "firmware.display_engine",
+      "name": "Display-Engine",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.oled_ssd1306",
+        "firmware.oled_sh1106"
+      ],
+      "requirements": [
+        "DSP-004",
+        "DSP-010"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.2",
+          "anchor": "kapitel-19-2"
+        }
+      ]
+    },
+    {
+      "id": "firmware.action_engine",
+      "name": "Aktions-Engine",
+      "path": "Firmware/",
+      "area": "firmware",
+      "depends_on": [
+        "firmware.event_engine",
+        "firmware.object_store"
+      ],
+      "requirements": [
+        "CFG-013",
+        "ARCH-008"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.2",
+          "anchor": "kapitel-19-2"
+        }
+      ]
+    },
+    {
+      "id": "protocol.schema",
+      "name": "Gemeinsame Protokolldefinition",
+      "path": "Spec/",
+      "area": "protocol",
+      "depends_on": [],
+      "requirements": [
+        "ARCH-010",
+        "PROTO-006"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.9",
+          "anchor": "kapitel-19-9"
+        }
+      ]
+    },
+    {
+      "id": "javascript.api",
+      "name": "JavaScript-API",
+      "path": "JavaScript/",
+      "area": "host",
+      "depends_on": [
+        "protocol.schema"
+      ],
+      "requirements": [
+        "JS-002",
+        "JS-012"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "14",
+          "anchor": "kapitel-14"
+        }
+      ]
+    },
+    {
+      "id": "python.api",
+      "name": "Python-API",
+      "path": "Python/",
+      "area": "host",
+      "depends_on": [
+        "protocol.schema"
+      ],
+      "requirements": [
+        "PY-002",
+        "PY-003"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "15",
+          "anchor": "kapitel-15"
+        }
+      ]
+    },
+    {
+      "id": "webconfig.editor",
+      "name": "Grafischer Konfigurator",
+      "path": "WebConfig/",
+      "area": "host",
+      "depends_on": [
+        "javascript.api"
+      ],
+      "requirements": [
+        "EDIT-002",
+        "EDIT-005"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "16",
+          "anchor": "kapitel-16"
+        }
+      ]
+    },
+    {
+      "id": "python.configurator",
+      "name": "Python-Konfigurator",
+      "path": "Python/",
+      "area": "host",
+      "depends_on": [
+        "python.api"
+      ],
+      "requirements": [
+        "EDIT-002",
+        "PY-007"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "16.1",
+          "anchor": "kapitel-16-1"
+        }
+      ]
+    },
+    {
+      "id": "ref.ft991",
+      "name": "Referenzanwendung FT-991/A",
+      "path": "Python/",
+      "area": "host",
+      "depends_on": [
+        "python.api"
+      ],
+      "requirements": [
+        "REF-002",
+        "REF-003"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "20",
+          "anchor": "kapitel-20"
+        }
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "if.i2c0",
+      "name": "I²C-0-Buszugriff",
+      "provider": "firmware.i2c_manager",
+      "consumers": [
+        "firmware.pcf8575",
+        "firmware.pca9955",
+        "firmware.fram",
+        "firmware.oled_ssd1306",
+        "firmware.oled_sh1106",
+        "firmware.oled_128"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.4",
+          "anchor": "kapitel-19-4"
+        }
+      ]
+    },
+    {
+      "id": "if.i2c1",
+      "name": "I²C-1-Zugriff auf RP2354A",
+      "provider": "firmware.i2c_manager",
+      "consumers": [
+        "firmware.rp2354a"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.4",
+          "anchor": "kapitel-19-4"
+        }
+      ]
+    },
+    {
+      "id": "if.usb",
+      "name": "USB-Transport",
+      "provider": "firmware.usb_transport",
+      "consumers": [
+        "firmware.protocol"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.10",
+          "anchor": "kapitel-19-10"
+        }
+      ]
+    },
+    {
+      "id": "if.protocol",
+      "name": "Binäres CDC-Protokoll",
+      "provider": "firmware.protocol",
+      "consumers": [
+        "javascript.api",
+        "python.api"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "13",
+          "anchor": "kapitel-13"
+        }
+      ]
+    },
+    {
+      "id": "if.events",
+      "name": "Ereignisverteilung",
+      "provider": "firmware.event_engine",
+      "consumers": [
+        "firmware.action_engine",
+        "firmware.led_engine",
+        "firmware.display_engine",
+        "firmware.safety"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.7",
+          "anchor": "kapitel-19-7"
+        }
+      ]
+    },
+    {
+      "id": "if.objects",
+      "name": "Objekt- und Zustandszugriff",
+      "provider": "firmware.object_store",
+      "consumers": [
+        "firmware.action_engine",
+        "firmware.protocol"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.8",
+          "anchor": "kapitel-19-8"
+        }
+      ]
+    },
+    {
+      "id": "if.inputs",
+      "name": "Gemeinsame Eingangsprovider",
+      "provider": "firmware.pcf8575",
+      "consumers": [
+        "firmware.event_engine"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    },
+    {
+      "id": "if.encoders",
+      "name": "Gemeinsame Encoderprovider",
+      "provider": "firmware.encoder",
+      "consumers": [
+        "firmware.event_engine"
+      ],
+      "spec_refs": [
+        {
+          "chapter": "19.3",
+          "anchor": "kapitel-19-3"
+        }
+      ]
+    }
+  ]
+}

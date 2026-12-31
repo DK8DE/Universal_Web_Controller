@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dk8de-sdd/project.schema.json",
+  "title": "PROJECT",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "name",
+    "spec_source",
+    "phase",
+    "implementation_started"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "defs.schema.json#/$defs/schema_version" },
+    "project_id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "spec_source": { "type": "string", "minLength": 1 },
+    "spec_version": { "type": ["string", "null"] },
+    "phase": {
+      "enum": ["spezifikation", "ueberfuehrung", "implementierung", "abnahme", "freigabe"]
+    },
+    "implementation_started": { "type": "boolean" },
+    "notes": { "type": "string" }
+  }
+}

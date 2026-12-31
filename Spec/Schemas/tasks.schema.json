@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dk8de-sdd/tasks.schema.json",
+  "title": "TASKS",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "tasks"],
+  "properties": {
+    "schema_version": { "$ref": "defs.schema.json#/$defs/schema_version" },
+    "tasks": { "type": "array", "items": { "$ref": "#/$defs/task" } }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "status", "priority"],
+      "properties": {
+        "id": { "$ref": "defs.schema.json#/$defs/task_id" },
+        "title": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["offen", "in_arbeit", "blockiert", "erledigt", "verworfen"] },
+        "priority": { "enum": ["sehr_hoch", "hoch", "mittel", "niedrig"] },
+        "requirements": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/requirement_id" }
+        },
+        "depends_on": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/task_id" }
+        },
+        "github_issue": { "type": ["integer", "null"] },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

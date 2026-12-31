@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DK8DE Development Monitor</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#0b1220; --fg:#e5eefc; --muted:#93a4bf; --card:#152238; --line:#2a3b57; --accent:#38bdf8; --ok:#34d399; --wait:#fbbf24; }
+    body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+    main { max-width: 980px; margin: 0 auto; padding: 28px 20px 48px; }
+    h1 { margin: 0 0 6px; }
+    .muted { color: var(--muted); }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 20px 0; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .card strong { display:block; font-size: 28px; }
+    table { width:100%; border-collapse: collapse; }
+    th, td { text-align:left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    .bar { height: 8px; background: #0f1b2e; border-radius: 99px; overflow: hidden; }
+    .bar span { display:block; height:100%; background: var(--accent); }
+    .ok { color: var(--ok); }
+    .wait { color: var(--wait); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="muted">DK8DE · Development Monitor</p>
+    <h1>DK8DE Universal USB Controller</h1>
+    <p class="muted">Phase: spezifikation · Werte stammen nur aus Spec, Nachweisen und Tests.</p>
+    <div class="grid">
+      <div class="card"><strong>295</strong><span>Anforderungen</span></div>
+      <div class="card"><strong>0</strong><span>Implementiert</span></div>
+      <div class="card"><strong>0 %</strong><span>Testabdeckung</span></div>
+      <div class="card"><strong>753</strong><span>Graphknoten</span></div>
+    </div>
+    <section class="card">
+      <h2>Bereiche</h2>
+      <table>
+        <thead><tr><th>Bereich</th><th>Stand</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>I²C Manager</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>PCF8575</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>PCA9955</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>FM24CL16B</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Encoder PCNT</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>WS2812B</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>OLED SH1106</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>OLED SSD1306</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>OLED 128x128</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>USB Transport</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>System Hardware</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>RP2354A-Treiber</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>RP2354A-Firmware</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Protokoll</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Ereignisverwaltung</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Objekt- und Zustandsverwaltung</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Konfigurationsspeicher</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Diagnose</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Sicherheitsdienste</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>LED-Engine</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Display-Engine</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Aktions-Engine</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Gemeinsame Protokolldefinition</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>JavaScript-API</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Python-API</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Grafischer Konfigurator</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Python-Konfigurator</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+<tr><td>Referenzanwendung FT-991/A</td><td>0 %</td><td><div class="bar"><span style="width:0%"></span></div></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="card" style="margin-top:16px">
+      <h2>Prüfungen</h2>
+      <table>
+        <tbody>
+          <tr><td>Spezifikationsvalidator</td><td class="ok">Bestanden</td></tr>
+          <tr><td>Implementierung</td><td class="wait">Nicht begonnen</td></tr>
+          <tr><td>Hardware-Validierung</td><td class="wait">Überführt, Prüfung ausstehend</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

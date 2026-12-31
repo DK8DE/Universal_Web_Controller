@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "stable": true,
+  "reuse_forbidden": true,
+  "renumber_forbidden": true,
+  "kinds": {
+    "requirement": {
+      "pattern": "^[A-Z][A-Z0-9]{1,11}-[0-9]{3,}$",
+      "example": "PREFIX-001",
+      "description": "Dauerhafte Anforderungs-ID. Das Präfix bleibt erhalten, auch wenn Kapitel verschoben werden."
+    },
+    "test": {
+      "pattern": "^T-[A-Z][A-Z0-9]{1,11}-[0-9]{3,}$",
+      "example": "T-PREFIX-001",
+      "description": "Test-ID. Der zweite Teil verweist auf das Anforderungspräfix."
+    },
+    "task": {
+      "pattern": "^TASK-[0-9]{3,}$",
+      "example": "TASK-001",
+      "description": "Aufgaben-ID im Aufgabenregister."
+    },
+    "adr": {
+      "pattern": "^ADR-[0-9]{4}$",
+      "example": "ADR-0001",
+      "description": "Architecture Decision Record."
+    },
+    "module": {
+      "pattern": "^[a-z][a-z0-9_.-]*$",
+      "example": "firmware.encoder",
+      "description": "Modulkennung in ARCHITECTURE.json."
+    },
+    "hardware": {
+      "pattern": "^HW-[A-Z0-9][A-Z0-9_.-]*$",
+      "example": "HW-GPIO-00",
+      "description": "Hardwareobjekt in HARDWARE.json."
+    },
+    "protocol": {
+      "pattern": "^CMD-[A-Z0-9][A-Z0-9_.-]*$",
+      "example": "CMD-EXAMPLE",
+      "description": "Protokollbefehl in PROTOCOL.json."
+    }
+  },
+  "prefixes": [
+    {
+      "prefix": "SYS",
+      "meaning": "System, Anwendungsbereich und Dokumentstand"
+    },
+    {
+      "prefix": "HW",
+      "meaning": "Hardware der Hauptplatine"
+    },
+    {
+      "prefix": "EXT",
+      "meaning": "Optionale RP2354A-Encoder-Erweiterung"
+    },
+    {
+      "prefix": "CFG",
+      "meaning": "Konfiguration, Profile und Speicherung"
+    },
+    {
+      "prefix": "IDN",
+      "meaning": "Identität, Handles und Zuordnung"
+    },
+    {
+      "prefix": "BTN",
+      "meaning": "Taster, Schalter und Ereignisse"
+    },
+    {
+      "prefix": "ENC",
+      "meaning": "Encoder-Auswertung"
+    },
+    {
+      "prefix": "LED",
+      "meaning": "LED-, RGB- und NeoPixel-Steuerung"
+    },
+    {
+      "prefix": "DSP",
+      "meaning": "OLED-Display und Menüs"
+    },
+    {
+      "prefix": "PROTO",
+      "meaning": "Serielles Kommunikationsprotokoll"
+    },
+    {
+      "prefix": "JS",
+      "meaning": "JavaScript-API"
+    },
+    {
+      "prefix": "PY",
+      "meaning": "Python-API"
+    },
+    {
+      "prefix": "EDIT",
+      "meaning": "Grafischer Konfigurator"
+    },
+    {
+      "prefix": "UPD",
+      "meaning": "Firmware-Updates und Versionen"
+    },
+    {
+      "prefix": "DIAG",
+      "meaning": "Diagnose und Fehlerbehandlung"
+    },
+    {
+      "prefix": "ARCH",
+      "meaning": "Softwarearchitektur und Entwicklung"
+    },
+    {
+      "prefix": "REF",
+      "meaning": "Referenzanwendung FT-991/A"
+    },
+    {
+      "prefix": "USB",
+      "meaning": "USB, MIDI, HID und Machbarkeitsnachweis"
+    },
+    {
+      "prefix": "UI",
+      "meaning": "Visuelles Design System"
+    }
+  ],
+  "code_markers": {
+    "implements": "implements:",
+    "verifies": "verifies:"
+  }
+}

@@ -1,0 +1,30 @@
+name: Architekturentscheidung
+description: ADR vorschlagen oder eine bestehende Entscheidung hinterfragen
+title: "[ADR] "
+labels: ["adr"]
+body:
+  - type: input
+    id: adr_id
+    attributes:
+      label: ADR-ID
+      placeholder: ADR-0002
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Kontext
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Vorgeschlagene Entscheidung
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Auswirkungen auf Anforderungen, Hardware oder Tests
+    validations:
+      required: false

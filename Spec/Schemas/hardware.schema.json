@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dk8de-sdd/hardware.schema.json",
+  "title": "HARDWARE",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "spec_source", "boards", "gpios", "buses", "devices", "connectors", "limits"],
+  "properties": {
+    "schema_version": { "$ref": "defs.schema.json#/$defs/schema_version" },
+    "spec_source": { "type": "string", "minLength": 1 },
+    "boards": { "type": "array", "items": { "$ref": "#/$defs/named_item" } },
+    "gpios": { "type": "array", "items": { "$ref": "#/$defs/gpio" } },
+    "buses": { "type": "array", "items": { "$ref": "#/$defs/named_item" } },
+    "devices": { "type": "array", "items": { "$ref": "#/$defs/named_item" } },
+    "connectors": { "type": "array", "items": { "$ref": "#/$defs/named_item" } },
+    "limits": { "type": "object" }
+  },
+  "$defs": {
+    "named_item": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "defs.schema.json#/$defs/hardware_id" },
+        "name": { "type": "string", "minLength": 1 },
+        "spec_refs": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/spec_ref" }
+        }
+      }
+    },
+    "gpio": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "defs.schema.json#/$defs/hardware_id" },
+        "name": { "type": "string", "minLength": 1 },
+        "gpio": { "type": ["integer", "null"] },
+        "direction": { "type": "string" },
+        "spec_refs": {
+          "type": "array",
+          "items": { "$ref": "defs.schema.json#/$defs/spec_ref" }
+        }
+      }
+    }
+  }
+}
