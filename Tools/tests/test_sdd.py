@@ -8,6 +8,7 @@ from conftest import REPO_ROOT
 from sdd.context import generate_context
 from sdd.coverage import check_coverage
 from sdd.graph import build_graph, write_graph
+from sdd.markers import iter_source_files
 from sdd.pipeline import run_pipeline
 from sdd.spec_sections import extract_section
 from sdd.validate import validate_root
@@ -170,6 +171,20 @@ def test_spec_section_extracts_text_and_images() -> None:
     chapter = extract_section(html, "kapitel-18")
     assert chapter is not None
     assert "kapitel-18-1" in chapter["html"]
+
+
+def test_source_scan_order_is_stable() -> None:
+    files = [path.relative_to(REPO_ROOT).as_posix() for path in iter_source_files(REPO_ROOT)]
+    assert files == sorted(files)
+
+
+def test_duplicate_call_nodes_use_stable_path(tmp_path: Path) -> None:
+    root = _copy_repo_skeleton(tmp_path)
+    (root / "Tools" / "b_sample.py").write_text("def load():\n    return Path()\n", encoding="utf-8")
+    (root / "Tools" / "a_sample.py").write_text("def load():\n    return Path()\n", encoding="utf-8")
+    graph = build_graph(root)
+    node = next(item for item in graph["nodes"] if item["id"] == "call:Path")
+    assert node["path"] == "Tools/a_sample.py"
 
 
 def test_graph_marks_python_imports_as_proven(tmp_path: Path) -> None:

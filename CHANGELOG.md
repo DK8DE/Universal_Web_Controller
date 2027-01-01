@@ -17,6 +17,8 @@
 - Projektgraph als anklickbare Listenansicht ohne Zoom- und Zeichenfläche.
 - Projektgraph und Entwicklungsmonitor im Erscheinungsbild der Spezifikation, mit eckigen Flächen.
 - Projektgraph zeigt zu jedem Punkt den zugehörigen Spezifikationsabschnitt mit Originaltext und Bildern.
+- Projektgraph bleibt über Betriebssysteme hinweg gleich, damit die GitHub-Prüfung der erzeugten Dateien gelingt.
+- GitHub-Workflow verwendet Actions mit Node.js 24.
 
 ### Unverändert
 

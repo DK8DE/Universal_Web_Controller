@@ -44,6 +44,7 @@
     "import:sdd.context",
     "import:sdd.coverage",
     "import:sdd.graph",
+    "import:sdd.markers",
     "import:sdd.pipeline",
     "import:sdd.report",
     "import:sdd.spec_sections",

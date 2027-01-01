@@ -3760,6 +3760,18 @@
       "evidence": "suspected",
       "kind": "calls",
       "source": "py:Tools/sdd/graph.py",
+      "target": "call:chosen.get"
+    },
+    {
+      "evidence": "suspected",
+      "kind": "calls",
+      "source": "py:Tools/sdd/graph.py",
+      "target": "call:chosen.values"
+    },
+    {
+      "evidence": "suspected",
+      "kind": "calls",
+      "source": "py:Tools/sdd/graph.py",
       "target": "call:collect_markers"
     },
     {
@@ -3767,6 +3779,12 @@
       "kind": "calls",
       "source": "py:Tools/sdd/graph.py",
       "target": "call:collect_spec_refs"
+    },
+    {
+      "evidence": "suspected",
+      "kind": "calls",
+      "source": "py:Tools/sdd/graph.py",
+      "target": "call:current.get"
     },
     {
       "evidence": "suspected",
@@ -3838,6 +3856,12 @@
       "evidence": "suspected",
       "kind": "calls",
       "source": "py:Tools/sdd/graph.py",
+      "target": "call:list"
+    },
+    {
+      "evidence": "suspected",
+      "kind": "calls",
+      "source": "py:Tools/sdd/graph.py",
       "target": "call:load_catalog"
     },
     {
@@ -3898,12 +3922,6 @@
       "evidence": "suspected",
       "kind": "calls",
       "source": "py:Tools/sdd/graph.py",
-      "target": "call:result.append"
-    },
-    {
-      "evidence": "suspected",
-      "kind": "calls",
-      "source": "py:Tools/sdd/graph.py",
       "target": "call:scan_sources"
     },
     {
@@ -3929,6 +3947,12 @@
       "kind": "calls",
       "source": "py:Tools/sdd/graph.py",
       "target": "call:split"
+    },
+    {
+      "evidence": "suspected",
+      "kind": "calls",
+      "source": "py:Tools/sdd/graph.py",
+      "target": "call:str"
     },
     {
       "evidence": "suspected",
@@ -4385,6 +4409,18 @@
       "kind": "calls",
       "source": "py:Tools/sdd/markers.py",
       "target": "call:base.rglob"
+    },
+    {
+      "evidence": "suspected",
+      "kind": "calls",
+      "source": "py:Tools/sdd/markers.py",
+      "target": "call:found.append"
+    },
+    {
+      "evidence": "suspected",
+      "kind": "calls",
+      "source": "py:Tools/sdd/markers.py",
+      "target": "call:found.sort"
     },
     {
       "evidence": "suspected",
@@ -6046,6 +6082,12 @@
       "evidence": "suspected",
       "kind": "calls",
       "source": "py:Tools/tests/test_sdd.py",
+      "target": "call:as_posix"
+    },
+    {
+      "evidence": "suspected",
+      "kind": "calls",
+      "source": "py:Tools/tests/test_sdd.py",
       "target": "call:build_graph"
     },
     {
@@ -6088,6 +6130,12 @@
       "evidence": "suspected",
       "kind": "calls",
       "source": "py:Tools/tests/test_sdd.py",
+      "target": "call:iter_source_files"
+    },
+    {
+      "evidence": "suspected",
+      "kind": "calls",
+      "source": "py:Tools/tests/test_sdd.py",
       "target": "call:json.dumps"
     },
     {
@@ -6118,6 +6166,12 @@
       "evidence": "suspected",
       "kind": "calls",
       "source": "py:Tools/tests/test_sdd.py",
+      "target": "call:path.relative_to"
+    },
+    {
+      "evidence": "suspected",
+      "kind": "calls",
+      "source": "py:Tools/tests/test_sdd.py",
       "target": "call:path.write_text"
     },
     {
@@ -6143,6 +6197,12 @@
       "kind": "calls",
       "source": "py:Tools/tests/test_sdd.py",
       "target": "call:shutil.copytree"
+    },
+    {
+      "evidence": "suspected",
+      "kind": "calls",
+      "source": "py:Tools/tests/test_sdd.py",
+      "target": "call:sorted"
     },
     {
       "evidence": "suspected",
@@ -6208,6 +6268,12 @@
       "evidence": "proven",
       "kind": "imports",
       "source": "py:Tools/tests/test_sdd.py",
+      "target": "import:sdd.markers"
+    },
+    {
+      "evidence": "proven",
+      "kind": "imports",
+      "source": "py:Tools/tests/test_sdd.py",
       "target": "import:sdd.pipeline"
     },
     {
@@ -6250,6 +6316,12 @@
       "evidence": "proven",
       "kind": "contains",
       "source": "py:Tools/tests/test_sdd.py",
+      "target": "py:Tools/tests/test_sdd.py::test_duplicate_call_nodes_use_stable_path"
+    },
+    {
+      "evidence": "proven",
+      "kind": "contains",
+      "source": "py:Tools/tests/test_sdd.py",
       "target": "py:Tools/tests/test_sdd.py::test_graph_connects_hardware_and_protocol"
     },
     {
@@ -6275,6 +6347,12 @@
       "kind": "contains",
       "source": "py:Tools/tests/test_sdd.py",
       "target": "py:Tools/tests/test_sdd.py::test_requirement_catalog_is_valid"
+    },
+    {
+      "evidence": "proven",
+      "kind": "contains",
+      "source": "py:Tools/tests/test_sdd.py",
+      "target": "py:Tools/tests/test_sdd.py::test_source_scan_order_is_stable"
     },
     {
       "evidence": "proven",
@@ -11571,7 +11649,7 @@
       "id": "call:Path",
       "kind": "call",
       "name": "Path",
-      "path": "Tools/validate_spec.py"
+      "path": "Tools/build_project_graph.py"
     },
     {
       "evidence": "suspected",
@@ -11627,7 +11705,7 @@
       "id": "call:SystemExit",
       "kind": "call",
       "name": "SystemExit",
-      "path": "Tools/validate_spec.py"
+      "path": "Tools/build_project_graph.py"
     },
     {
       "evidence": "suspected",
@@ -11711,7 +11789,7 @@
       "id": "call:_edge",
       "kind": "call",
       "name": "_edge",
-      "path": "Tools/sdd/scan.py"
+      "path": "Tools/sdd/graph.py"
     },
     {
       "evidence": "suspected",
@@ -11746,7 +11824,7 @@
       "id": "call:_node",
       "kind": "call",
       "name": "_node",
-      "path": "Tools/sdd/scan.py"
+      "path": "Tools/sdd/graph.py"
     },
     {
       "evidence": "suspected",
@@ -11802,7 +11880,7 @@
       "id": "call:argparse.ArgumentParser",
       "kind": "call",
       "name": "argparse.ArgumentParser",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -11897,10 +11975,24 @@
     },
     {
       "evidence": "suspected",
+      "id": "call:chosen.get",
+      "kind": "call",
+      "name": "chosen.get",
+      "path": "Tools/sdd/graph.py"
+    },
+    {
+      "evidence": "suspected",
+      "id": "call:chosen.values",
+      "kind": "call",
+      "name": "chosen.values",
+      "path": "Tools/sdd/graph.py"
+    },
+    {
+      "evidence": "suspected",
       "id": "call:collect_markers",
       "kind": "call",
       "name": "collect_markers",
-      "path": "Tools/sdd/graph.py"
+      "path": "Tools/sdd/coverage.py"
     },
     {
       "evidence": "suspected",
@@ -11939,6 +12031,13 @@
     },
     {
       "evidence": "suspected",
+      "id": "call:current.get",
+      "kind": "call",
+      "name": "current.get",
+      "path": "Tools/sdd/graph.py"
+    },
+    {
+      "evidence": "suspected",
       "id": "call:doku.mkdir",
       "kind": "call",
       "name": "doku.mkdir",
@@ -11949,7 +12048,7 @@
       "id": "call:dump_json",
       "kind": "call",
       "name": "dump_json",
-      "path": "Tools/sdd/graph.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -11963,14 +12062,14 @@
       "id": "call:edges.append",
       "kind": "call",
       "name": "edges.append",
-      "path": "Tools/sdd/scan.py"
+      "path": "Tools/sdd/graph.py"
     },
     {
       "evidence": "suspected",
       "id": "call:edges.extend",
       "kind": "call",
       "name": "edges.extend",
-      "path": "Tools/sdd/scan.py"
+      "path": "Tools/sdd/graph.py"
     },
     {
       "evidence": "suspected",
@@ -12012,7 +12111,21 @@
       "id": "call:find_root",
       "kind": "call",
       "name": "find_root",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
+    },
+    {
+      "evidence": "suspected",
+      "id": "call:found.append",
+      "kind": "call",
+      "name": "found.append",
+      "path": "Tools/sdd/markers.py"
+    },
+    {
+      "evidence": "suspected",
+      "id": "call:found.sort",
+      "kind": "call",
+      "name": "found.sort",
+      "path": "Tools/sdd/markers.py"
     },
     {
       "evidence": "suspected",
@@ -12026,7 +12139,7 @@
       "id": "call:generated_dir",
       "kind": "call",
       "name": "generated_dir",
-      "path": "Tools/sdd/graph.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12152,7 +12265,7 @@
       "id": "call:item.get",
       "kind": "call",
       "name": "item.get",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12166,14 +12279,14 @@
       "id": "call:join",
       "kind": "call",
       "name": "join",
-      "path": "Tools/sdd/schema.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
       "id": "call:json.dumps",
       "kind": "call",
       "name": "json.dumps",
-      "path": "Tools/sdd/io.py"
+      "path": "Tools/sdd/graph.py"
     },
     {
       "evidence": "suspected",
@@ -12194,7 +12307,7 @@
       "id": "call:len",
       "kind": "call",
       "name": "len",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12215,14 +12328,14 @@
       "id": "call:list",
       "kind": "call",
       "name": "list",
-      "path": "Tools/sdd/schema.py"
+      "path": "Tools/sdd/graph.py"
     },
     {
       "evidence": "suspected",
       "id": "call:load_catalog",
       "kind": "call",
       "name": "load_catalog",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12250,7 +12363,7 @@
       "id": "call:main",
       "kind": "call",
       "name": "main",
-      "path": "Tools/validate_spec.py"
+      "path": "Tools/build_project_graph.py"
     },
     {
       "evidence": "suspected",
@@ -12313,7 +12426,7 @@
       "id": "call:module_map",
       "kind": "call",
       "name": "module_map",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12327,21 +12440,21 @@
       "id": "call:nodes.append",
       "kind": "call",
       "name": "nodes.append",
-      "path": "Tools/sdd/scan.py"
+      "path": "Tools/sdd/graph.py"
     },
     {
       "evidence": "suspected",
       "id": "call:nodes.extend",
       "kind": "call",
       "name": "nodes.extend",
-      "path": "Tools/sdd/scan.py"
+      "path": "Tools/sdd/graph.py"
     },
     {
       "evidence": "suspected",
       "id": "call:parser.add_argument",
       "kind": "call",
       "name": "parser.add_argument",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12362,7 +12475,7 @@
       "id": "call:parser.parse_args",
       "kind": "call",
       "name": "parser.parse_args",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12446,14 +12559,14 @@
       "id": "call:print",
       "kind": "call",
       "name": "print",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
       "id": "call:project.get",
       "kind": "call",
       "name": "project.get",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12481,21 +12594,21 @@
       "id": "call:read_html_toc",
       "kind": "call",
       "name": "read_html_toc",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
       "id": "call:read_text",
       "kind": "call",
       "name": "read_text",
-      "path": "Tools/sdd/html_toc.py"
+      "path": "Tools/sdd/graph.py"
     },
     {
       "evidence": "suspected",
       "id": "call:ref.get",
       "kind": "call",
       "name": "ref.get",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/spec_sections.py"
     },
     {
       "evidence": "suspected",
@@ -12537,7 +12650,7 @@
       "id": "call:requirement_map",
       "kind": "call",
       "name": "requirement_map",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12565,14 +12678,7 @@
       "id": "call:resolve",
       "kind": "call",
       "name": "resolve",
-      "path": "Tools/validate_spec.py"
-    },
-    {
-      "evidence": "suspected",
-      "id": "call:result.append",
-      "kind": "call",
-      "name": "result.append",
-      "path": "Tools/sdd/graph.py"
+      "path": "Tools/build_project_graph.py"
     },
     {
       "evidence": "suspected",
@@ -12635,7 +12741,7 @@
       "id": "call:scan_sources",
       "kind": "call",
       "name": "scan_sources",
-      "path": "Tools/sdd/graph.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12649,7 +12755,7 @@
       "id": "call:seen.add",
       "kind": "call",
       "name": "seen.add",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/graph.py"
     },
     {
       "evidence": "suspected",
@@ -12705,7 +12811,7 @@
       "id": "call:sorted",
       "kind": "call",
       "name": "sorted",
-      "path": "Tools/sdd/schema.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12719,14 +12825,14 @@
       "id": "call:split",
       "kind": "call",
       "name": "split",
-      "path": "Tools/sdd/html_toc.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
       "id": "call:str",
       "kind": "call",
       "name": "str",
-      "path": "Tools/validate_spec.py"
+      "path": "Tools/build_project_graph.py"
     },
     {
       "evidence": "suspected",
@@ -12740,7 +12846,7 @@
       "id": "call:sum",
       "kind": "call",
       "name": "sum",
-      "path": "Tools/sdd/graph.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12754,7 +12860,7 @@
       "id": "call:sys.path.insert",
       "kind": "call",
       "name": "sys.path.insert",
-      "path": "Tools/validate_spec.py"
+      "path": "Tools/build_project_graph.py"
     },
     {
       "evidence": "suspected",
@@ -12768,7 +12874,7 @@
       "id": "call:test.get",
       "kind": "call",
       "name": "test.get",
-      "path": "Tools/sdd/coverage.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -12831,7 +12937,7 @@
       "id": "call:validate_root",
       "kind": "call",
       "name": "validate_root",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/pipeline.py"
     },
     {
       "evidence": "suspected",
@@ -12880,14 +12986,14 @@
       "id": "call:write_report",
       "kind": "call",
       "name": "write_report",
-      "path": "Tools/sdd/report.py"
+      "path": "Tools/sdd/pipeline.py"
     },
     {
       "evidence": "suspected",
       "id": "call:write_text",
       "kind": "call",
       "name": "write_text",
-      "path": "Tools/sdd/io.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "suspected",
@@ -14551,14 +14657,14 @@
       "id": "import:__future__",
       "kind": "import",
       "name": "__future__",
-      "path": "Tools/validate_spec.py"
+      "path": "Tools/build_project_graph.py"
     },
     {
       "evidence": "proven",
       "id": "import:argparse",
       "kind": "import",
       "name": "argparse",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "proven",
@@ -14572,7 +14678,7 @@
       "id": "import:catalog",
       "kind": "import",
       "name": "catalog",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "proven",
@@ -14593,7 +14699,7 @@
       "id": "import:coverage",
       "kind": "import",
       "name": "coverage",
-      "path": "Tools/sdd/report.py"
+      "path": "Tools/sdd/pipeline.py"
     },
     {
       "evidence": "proven",
@@ -14621,7 +14727,7 @@
       "id": "import:html_toc",
       "kind": "import",
       "name": "html_toc",
-      "path": "Tools/sdd/validate.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "proven",
@@ -14635,7 +14741,7 @@
       "id": "import:json",
       "kind": "import",
       "name": "json",
-      "path": "Tools/sdd/io.py"
+      "path": "Tools/sdd/graph.py"
     },
     {
       "evidence": "proven",
@@ -14649,14 +14755,14 @@
       "id": "import:markers",
       "kind": "import",
       "name": "markers",
-      "path": "Tools/sdd/scan.py"
+      "path": "Tools/sdd/coverage.py"
     },
     {
       "evidence": "proven",
       "id": "import:pathlib",
       "kind": "import",
       "name": "pathlib",
-      "path": "Tools/validate_spec.py"
+      "path": "Tools/build_project_graph.py"
     },
     {
       "evidence": "proven",
@@ -14698,7 +14804,7 @@
       "id": "import:scan",
       "kind": "import",
       "name": "scan",
-      "path": "Tools/sdd/graph.py"
+      "path": "Tools/sdd/context.py"
     },
     {
       "evidence": "proven",
@@ -14730,6 +14836,13 @@
     },
     {
       "evidence": "proven",
+      "id": "import:sdd.markers",
+      "kind": "import",
+      "name": "sdd.markers",
+      "path": "Tools/tests/test_sdd.py"
+    },
+    {
+      "evidence": "proven",
       "id": "import:sdd.pipeline",
       "kind": "import",
       "name": "sdd.pipeline",
@@ -14754,7 +14867,7 @@
       "id": "import:sdd.validate",
       "kind": "import",
       "name": "sdd.validate",
-      "path": "Tools/validate_spec.py"
+      "path": "Tools/tests/test_sdd.py"
     },
     {
       "evidence": "proven",
@@ -14775,21 +14888,21 @@
       "id": "import:sys",
       "kind": "import",
       "name": "sys",
-      "path": "Tools/validate_spec.py"
+      "path": "Tools/build_project_graph.py"
     },
     {
       "evidence": "proven",
       "id": "import:typing",
       "kind": "import",
       "name": "typing",
-      "path": "Tools/sdd/io.py"
+      "path": "Tools/sdd/catalog.py"
     },
     {
       "evidence": "proven",
       "id": "import:validate",
       "kind": "import",
       "name": "validate",
-      "path": "Tools/sdd/report.py"
+      "path": "Tools/sdd/pipeline.py"
     },
     {
       "evidence": "proven",
@@ -15852,6 +15965,13 @@
     },
     {
       "evidence": "proven",
+      "id": "py:Tools/tests/test_sdd.py::test_duplicate_call_nodes_use_stable_path",
+      "kind": "python_function",
+      "name": "test_duplicate_call_nodes_use_stable_path",
+      "path": "Tools/tests/test_sdd.py"
+    },
+    {
+      "evidence": "proven",
       "id": "py:Tools/tests/test_sdd.py::test_graph_connects_hardware_and_protocol",
       "kind": "python_function",
       "name": "test_graph_connects_hardware_and_protocol",
@@ -15883,6 +16003,13 @@
       "id": "py:Tools/tests/test_sdd.py::test_requirement_catalog_is_valid",
       "kind": "python_function",
       "name": "test_requirement_catalog_is_valid",
+      "path": "Tools/tests/test_sdd.py"
+    },
+    {
+      "evidence": "proven",
+      "id": "py:Tools/tests/test_sdd.py::test_source_scan_order_is_stable",
+      "kind": "python_function",
+      "name": "test_source_scan_order_is_stable",
       "path": "Tools/tests/test_sdd.py"
     },
     {
@@ -22013,10 +22140,10 @@
   "schema_version": "1.0.0",
   "spec_source": "Doku/Spezifikation_Universal_Controller.html",
   "stats": {
-    "edges": 1912,
-    "nodes": 803,
-    "proven_edges": 1528,
+    "edges": 1925,
+    "nodes": 810,
+    "proven_edges": 1531,
     "source_files": 23,
-    "suspected_edges": 384
+    "suspected_edges": 394
   }
 }

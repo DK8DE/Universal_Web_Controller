@@ -14,6 +14,7 @@ VERIFIES_RE = re.compile(r"verifies:\s*([A-Z][A-Z0-9]{1,11}-[0-9]{3,})", re.IGNO
 
 
 def iter_source_files(root: Path) -> Iterable[Path]:
+    found: list[Path] = []
     for relative in SOURCE_ROOTS:
         base = root / relative
         if not base.exists():
@@ -24,7 +25,9 @@ def iter_source_files(root: Path) -> Iterable[Path]:
             if any(part in SKIP_DIR_NAMES for part in path.parts):
                 continue
             if path.suffix.lower() in CODE_SUFFIXES:
-                yield path
+                found.append(path)
+    found.sort(key=lambda path: path.relative_to(root).as_posix())
+    return found
 
 
 def collect_markers(root: Path) -> dict[str, list[dict[str, str]]]:

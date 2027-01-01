@@ -15,15 +15,13 @@ from .spec_sections import collect_spec_refs
 
 
 def _unique(items: list[dict[str, Any]], key: str) -> list[dict[str, Any]]:
-    seen: set[str] = set()
-    result: list[dict[str, Any]] = []
+    chosen: dict[str, dict[str, Any]] = {}
     for item in items:
         value = item[key]
-        if value in seen:
-            continue
-        seen.add(value)
-        result.append(item)
-    return result
+        current = chosen.get(value)
+        if current is None or str(item.get("path", "")) < str(current.get("path", "")):
+            chosen[value] = item
+    return list(chosen.values())
 
 
 def _hardware_group(hardware_id: str) -> str:
@@ -334,7 +332,7 @@ def write_graph(root: Path, graph: dict[str, Any] | None = None) -> dict[str, An
 def _embed_json(data: dict[str, Any]) -> str:
     import json
 
-    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    return json.dumps(data, ensure_ascii=False, sort_keys=True).replace("<", "\\u003c")
 
 
 def main(argv: list[str] | None = None) -> int:
