@@ -13,6 +13,10 @@
 - Überblickskatalog der Anforderungen mit dauerhaften IDs aus Spezifikation V0.25.
 - Hardwareobjekte, Protokollbefehle, Architekturmodule, Testmatrix und Aufgabenregister aus Spezifikation V0.25.
 - Optionales RP2354A-Zusatzmodul als nur bei Bedarf zu bauendes Hardwareobjekt ohne vorhandenen Schaltplan.
+- Bedienbarer Projektgraph mit Gruppenübersicht, Suche, Auswahl und Detailansicht.
+- Projektgraph als anklickbare Listenansicht ohne Zoom- und Zeichenfläche.
+- Projektgraph und Entwicklungsmonitor im Erscheinungsbild der Spezifikation, mit eckigen Flächen.
+- Projektgraph zeigt zu jedem Punkt den zugehörigen Spezifikationsabschnitt mit Originaltext und Bildern.
 
 ### Unverändert
 

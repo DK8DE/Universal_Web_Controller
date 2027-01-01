@@ -7,8 +7,9 @@ from pathlib import Path
 from conftest import REPO_ROOT
 from sdd.context import generate_context
 from sdd.coverage import check_coverage
-from sdd.graph import build_graph
+from sdd.graph import build_graph, write_graph
 from sdd.pipeline import run_pipeline
+from sdd.spec_sections import extract_section
 from sdd.validate import validate_root
 
 
@@ -123,6 +124,52 @@ def test_pipeline_writes_generated_files(tmp_path: Path) -> None:
         "CONTEXT/index.json",
     ):
         assert (generated / name).is_file(), name
+
+
+def test_graph_connects_hardware_and_protocol() -> None:
+    graph = build_graph(REPO_ROOT)
+    kinds = {edge["kind"] for edge in graph["edges"]}
+    assert "uses_hardware" in kinds
+    assert "uses_protocol" in kinds
+    write_graph(REPO_ROOT)
+    html = (REPO_ROOT / "Generated" / "PROJECT_GRAPH.html").read_text(encoding="utf-8")
+    assert "Gruppenübersicht" in html
+    assert "item-list" in html
+    assert "<canvas" not in html
+    assert "border-radius: 0" in html
+    assert "--accent: #2563eb" in html
+    assert "function nodeLink" in html
+    assert 'document.getElementById("edges").addEventListener("click"' in html
+    assert "nachgewiesen" in html
+    assert "if (state.selected && nodesById[state.selected])" in html
+    assert "overflow-wrap: anywhere" in html
+    assert "table-layout: fixed" in html
+    assert ".spec-excerpt table" in html
+    assert "table-layout: auto" in html
+    assert "function wrapSpecTables" in html
+    assert "function softWrap" in html
+    assert "Spezifikation zum Punkt" in html
+    assert "function extractSection" in html
+    diag = next(node for node in graph["nodes"] if node["id"] == "req:DIAG-001")
+    assert diag["spec_refs"][0]["anchor"] == "kapitel-18"
+    hardware = next(node for node in graph["nodes"] if node["id"] == "hw:HW-GPIO-04")
+    assert hardware["spec_refs"][0]["anchor"] == "kapitel-6-2"
+
+
+def test_spec_section_extracts_text_and_images() -> None:
+    html = (REPO_ROOT / "Doku" / "Spezifikation_Universal_Controller.html").read_text(encoding="utf-8")
+    basics = extract_section(html, "kapitel-1-1")
+    assert basics is not None
+    assert "Grundidee" in basics["title"]
+    assert "universell einsetzbare" in basics["text"]
+    assert "1.2 Mögliche Anwendungsbereiche" not in basics["html"]
+    controls = extract_section(html, "kapitel-1-4")
+    assert controls is not None
+    assert controls["has_images"] is True
+    assert "<svg" in controls["html"]
+    chapter = extract_section(html, "kapitel-18")
+    assert chapter is not None
+    assert "kapitel-18-1" in chapter["html"]
 
 
 def test_graph_marks_python_imports_as_proven(tmp_path: Path) -> None:

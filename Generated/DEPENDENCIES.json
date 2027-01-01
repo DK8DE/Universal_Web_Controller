@@ -46,8 +46,10 @@
     "import:sdd.graph",
     "import:sdd.pipeline",
     "import:sdd.report",
+    "import:sdd.spec_sections",
     "import:sdd.validate",
     "import:shutil",
+    "import:spec_sections",
     "import:sys",
     "import:typing",
     "import:validate"
@@ -72,6 +74,7 @@
     "Tools/sdd/report.py",
     "Tools/sdd/scan.py",
     "Tools/sdd/schema.py",
+    "Tools/sdd/spec_sections.py",
     "Tools/sdd/validate.py",
     "Tools/tests/conftest.py",
     "Tools/tests/test_sdd.py",

@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projektgraph</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fff;
+      --fg: #202124;
+      --muted: #60646c;
+      --line: #dedfe2;
+      --soft: #f5f6f7;
+      --blue-bg: #eaf1ff;
+      --amber-bg: #fff5e0;
+      --accent: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #181a1b;
+        --fg: #f0f0f0;
+        --muted: #a9adb5;
+        --line: #3d4147;
+        --soft: #262a2e;
+        --blue-bg: #202e48;
+        --amber-bg: #3a2c19;
+        --accent: #85b2ff;
+      }
+    }
+    * { box-sizing: border-box; border-radius: 0; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    header, .workspace, main { max-width: 1280px; margin: 0 auto; padding: 28px 32px; }
+    header { padding-bottom: 8px; }
+    h1 { font-size: clamp(30px, 5vw, 39px); line-height: 1.16; letter-spacing: -.03em; margin: 0 0 12px; font-weight: 720; }
+    .subtitle { font-size: 22px; font-weight: 600; margin: 0 0 15px; color: var(--muted); }
+    h2 { font-size: 22px; line-height: 1.35; letter-spacing: -.015em; margin: 0 0 14px; }
+    p { margin: 0 0 15px; }
+    label { color: var(--muted); }
+    .stats, .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+    .card { background: var(--soft); border: 1px solid var(--line); padding: 12px 14px; }
+    .stats .card { min-width: 110px; }
+    .stats strong { display: block; font-size: 1.3rem; }
+    input, select, button {
+      background: var(--bg); color: var(--fg); border: 1px solid var(--line);
+      padding: 7px 10px; font: inherit;
+    }
+    button { cursor: pointer; }
+    button:hover, .group-btn:hover, .item-btn:hover { color: var(--accent); border-color: var(--accent); }
+    button.active, .group-btn.active, .item-btn.active { border-color: var(--accent); color: var(--accent); background: var(--blue-bg); }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .workspace { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr) minmax(240px, 340px); gap: 12px; padding-top: 0; }
+    .workspace > * { min-width: 0; }
+    .panel { background: var(--soft); border: 1px solid var(--line); padding: 16px; min-height: 640px; min-width: 0; overflow: hidden; }
+    .group-list, .item-list, .detail-list { display: flex; flex-direction: column; gap: 6px; max-height: 580px; overflow: auto; min-width: 0; }
+    .group-btn, .item-btn { width: 100%; min-width: 0; text-align: left; display: flex; justify-content: space-between; gap: 8px; }
+    .group-btn span:first-child, .item-btn span:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .group-btn span:last-child, .item-btn span:last-child { flex: 0 0 auto; color: var(--muted); }
+    .crumb { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .crumb button { padding: 4px 8px; }
+    #detail, #detail p, .detail-list, .linkish, .node-link, .node-link span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+    .linkish { background: transparent; border: 0; color: var(--accent); padding: 0; text-align: left; white-space: normal; }
+    .linkish:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .node-link { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; width: 100%; }
+    .node-link .muted { font-size: 13px; }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; table-layout: fixed; }
+    .table-wrap th, .table-wrap td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
+    .table-wrap th { background: var(--soft); font-weight: 650; }
+    .table-wrap th:nth-child(1), .table-wrap td:nth-child(1), .table-wrap th:nth-child(2), .table-wrap td:nth-child(2) { width: 38%; }
+    .table-wrap th:nth-child(3), .table-wrap td:nth-child(3) { width: 12%; }
+    .table-wrap th:nth-child(4), .table-wrap td:nth-child(4) { width: 12%; }
+    .proven { color: var(--accent); }
+    .suspected { color: #9a6700; }
+    .muted { color: var(--muted); }
+    .spec-panel { margin-top: 12px; }
+    .spec-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+    .spec-head a { color: var(--accent); }
+    .spec-excerpt { max-height: 70vh; overflow: auto; border: 1px solid var(--line); background: var(--bg); padding: 16px 18px; }
+    .spec-excerpt h2 { font-size: 29px; letter-spacing: -.025em; line-height: 1.25; margin: 32px 0 22px; }
+    .spec-excerpt h3 { font-size: 22px; line-height: 1.35; letter-spacing: -.015em; margin: 28px 0 14px; }
+    .spec-excerpt h4 { font-size: 18px; margin: 22px 0 10px; }
+    .spec-excerpt > :first-child, .spec-excerpt h2:first-child, .spec-excerpt h3:first-child, .spec-excerpt h4:first-child { margin-top: 0; }
+    .spec-excerpt p, .spec-excerpt ul, .spec-excerpt ol { margin: 0 0 15px; }
+    .spec-excerpt ul, .spec-excerpt ol { padding-left: 25px; }
+    .spec-excerpt code { background: var(--soft); padding: 2px 5px; font-size: .92em; }
+    .spec-table-wrap { overflow-x: auto; margin: 18px 0 22px; }
+    .spec-excerpt table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; table-layout: auto; margin: 0; }
+    .spec-excerpt th, .spec-excerpt td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; word-break: normal; white-space: normal; width: auto; }
+    .spec-excerpt th { background: var(--soft); font-weight: 650; white-space: nowrap; }
+    .spec-excerpt figure { margin: 22px 0; }
+    .spec-excerpt svg, .spec-excerpt img { display: block; width: 100%; height: auto; max-width: 100%; }
+    .spec-excerpt figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .spec-excerpt .component-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 20px 0; }
+    .spec-excerpt .component { border: 1px solid var(--line); padding: 12px; margin: 0; min-width: 0; }
+    .spec-excerpt .component svg { margin-bottom: 12px; }
+    .spec-excerpt .component strong { display: block; line-height: 1.4; }
+    .spec-block + .spec-block { margin-top: 18px; }
+    @media (max-width: 1100px) {
+      header, .workspace, main { padding: 22px 17px; }
+      .workspace { grid-template-columns: 1fr; }
+      .panel { min-height: auto; }
+      .spec-excerpt .component-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="muted">DK8DE · Projektgraph</p>
+    <h1>DK8DE Universal USB Controller</h1>
+    <p class="subtitle">Firmware- und Softwarekonzept V0.25</p>
+    <p>Gruppen und Knoten stehen als anklickbare Listen bereit. Ein Klick öffnet die zugehörigen Einträge, Verbindungen und den Originalabschnitt der Spezifikation mit Text und Bildern.</p>
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <label>Suche <input id="query" type="search" placeholder="ID, Name oder Pfad"></label>
+      <label>Ansicht
+        <select id="view">
+          <option value="overview">Gruppenübersicht</option>
+          <option value="selection">Aktuelle Auswahl</option>
+          <option value="source">Quellcode</option>
+        </select>
+      </label>
+      <label>Nachweis
+        <select id="evidence">
+          <option value="">alle</option>
+          <option value="proven">nachgewiesen</option>
+          <option value="suspected">vermutet</option>
+        </select>
+      </label>
+      <button type="button" id="reset">Zurücksetzen</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="panel">
+      <h2>Gruppen</h2>
+      <div class="group-list" id="groups"></div>
+    </aside>
+    <section class="panel">
+      <div class="crumb" id="crumb"></div>
+      <div class="item-list" id="items"></div>
+    </section>
+    <aside class="panel">
+      <h2>Details</h2>
+      <div id="detail"><p class="muted">Eine Gruppe oder einen Knoten wählen.</p></div>
+    </aside>
+  </div>
+  <main>
+    <section class="card spec-panel" id="spec-panel">
+      <div class="spec-head">
+        <h2>Spezifikation zum Punkt</h2>
+        <a id="spec-open" href="../Doku/Spezifikation_Universal_Controller.html" target="_blank" rel="noopener">Gesamte Spezifikation öffnen</a>
+      </div>
+      <div id="spec-body"><p class="muted">Einen Punkt wählen, um Text und Bilder aus der Spezifikation zu sehen.</p></div>
+    </section>
+    <section class="card">
+      <h2>Verbindungen der Auswahl</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Von</th><th>Nach</th><th>Art</th><th>Nachweis</th></tr></thead>
+          <tbody id="edges"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    const graph = __GRAPH_DATA__;
+    const KIND_LABEL = {
+      project: "Projekt",
+      specification: "Spezifikation",
+      requirement: "Anforderung",
+      module: "Modul",
+      test: "Test",
+      task: "Aufgabe",
+      hardware: "Hardware",
+      protocol: "Protokoll",
+      repository: "Repository",
+      source_file: "Quelldatei",
+      function: "Funktion",
+      directory: "Ordner",
+      call: "Aufrufe",
+      import: "Importe",
+      python_module: "Python-Module",
+      python_function: "Python-Funktionen",
+      python_class: "Python-Klassen"
+    };
+    const GROUP_LABEL = {
+      project: "Projekt",
+      specification: "Spezifikation",
+      firmware: "Firmware-Module",
+      host: "Host-Module",
+      protocol: "Protokollschema",
+      module: "Module",
+      test: "Tests",
+      task: "Aufgaben",
+      board: "Platinen",
+      gpio: "GPIOs",
+      bus: "Busse",
+      device: "Geräte",
+      switch: "Taster",
+      led: "LEDs",
+      connector: "Stecker",
+      "CDC-ACM": "CDC-Befehle",
+      "I2C-1": "I²C-Register",
+      repository: "Repositories",
+      source: "Quellcode"
+    };
+    const nodesById = Object.fromEntries(graph.nodes.map(node => [node.id, node]));
+    const state = {
+      view: "overview",
+      group: null,
+      selected: null,
+      query: "",
+      evidence: ""
+    };
+
+    const stats = document.getElementById("stats");
+    stats.innerHTML = [
+      ["Knoten", graph.stats.nodes],
+      ["Kanten", graph.stats.edges],
+      ["Nachgewiesen", graph.stats.proven_edges],
+      ["Vermutet", graph.stats.suspected_edges]
+    ].map(([label, value]) => `<div class="card"><strong>${value}</strong><div>${label}</div></div>`).join("");
+
+    function kindLabel(kind) {
+      return KIND_LABEL[kind] || kind;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function softWrap(value) {
+      return escapeHtml(value).replace(/([/._:-])/g, "$1<wbr>");
+    }
+
+    function nodeCaption(node) {
+      if (!node) return "";
+      return `${node.short || node.id} · ${node.name}`;
+    }
+
+    function nodeLink(id) {
+      const node = nodesById[id];
+      if (!node) return escapeHtml(id);
+      return `<button type="button" class="linkish node-link" data-node="${escapeHtml(id)}">
+        <span>${softWrap(nodeCaption(node))}</span>
+        <span class="muted">${escapeHtml(kindLabel(node.kind))} · ${softWrap(node.path)}</span>
+      </button>`;
+    }
+
+    const EDGE_LABEL = {
+      documented_by: "dokumentiert durch",
+      specifies: "spezifiziert",
+      depends_on: "hängt ab von",
+      uses_hardware: "nutzt Hardware",
+      uses_protocol: "nutzt Protokoll",
+      covers: "deckt ab",
+      implements: "setzt um",
+      uses_interface: "nutzt Schnittstelle",
+      verifies: "prüft",
+      tracks: "verfolgt",
+      connects: "verbindet",
+      uses_pin: "nutzt Pin",
+      imports: "importiert",
+      calls: "ruft auf",
+      contains: "enthält",
+      includes: "bindet ein"
+    };
+    const EVIDENCE_LABEL = {
+      proven: "nachgewiesen",
+      suspected: "vermutet"
+    };
+    const SOURCE_KINDS = new Set(["source_file", "function", "directory", "python_module", "python_function", "python_class", "call", "import"]);
+
+    function isSourceNode(node) {
+      return SOURCE_KINDS.has(node.kind);
+    }
+
+    function groupKey(node) {
+      if (node.kind === "requirement") return `req:${node.group || node.short?.split("-")[0] || "REQ"}`;
+      if (node.kind === "hardware") return `hw:${node.group || "device"}`;
+      if (node.kind === "protocol") return `cmd:${node.group || "protocol"}`;
+      if (node.kind === "module") return `mod:${node.group || "module"}`;
+      if (isSourceNode(node)) return `src:${node.kind}`;
+      return node.kind;
+    }
+
+    function groupTitle(key) {
+      if (key.startsWith("req:")) return `Anforderungen ${key.slice(4)}`;
+      if (key.startsWith("hw:")) return GROUP_LABEL[key.slice(3)] || key.slice(3);
+      if (key.startsWith("cmd:")) return GROUP_LABEL[key.slice(4)] || key.slice(4);
+      if (key.startsWith("mod:")) return GROUP_LABEL[key.slice(4)] || key.slice(4);
+      if (key.startsWith("src:")) return kindLabel(key.slice(4));
+      return GROUP_LABEL[key] || kindLabel(key);
+    }
+
+    function matchesQuery(node) {
+      if (!state.query) return true;
+      const hay = `${node.id} ${node.short || ""} ${node.kind} ${node.name} ${node.path}`.toLowerCase();
+      return hay.includes(state.query);
+    }
+
+    function visibleEdges() {
+      return graph.edges.filter(edge => !state.evidence || edge.evidence === state.evidence);
+    }
+
+    function neighbors(nodeId) {
+      const ids = new Set([nodeId]);
+      visibleEdges().forEach(edge => {
+        if (edge.source === nodeId) ids.add(edge.target);
+        if (edge.target === nodeId) ids.add(edge.source);
+      });
+      return [...ids].map(id => nodesById[id]).filter(Boolean);
+    }
+
+    function groupedNodes() {
+      const groups = new Map();
+      graph.nodes.forEach(node => {
+        if (state.view !== "source" && !state.query && isSourceNode(node)) return;
+        if (state.view === "source" && !isSourceNode(node)) return;
+        if (!matchesQuery(node)) return;
+        const key = groupKey(node);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(node);
+      });
+      return groups;
+    }
+
+    function sortNodes(nodes) {
+      return [...nodes].sort((a, b) => (a.short || a.id).localeCompare(b.short || b.id, "de", { numeric: true }));
+    }
+
+    function currentNodes() {
+      if (state.selected && nodesById[state.selected]) {
+        return sortNodes(neighbors(state.selected));
+      }
+      if (state.query) {
+        return sortNodes(graph.nodes.filter(matchesQuery));
+      }
+      if (state.view === "source" && !state.group && !state.selected) {
+        return sortNodes(graph.nodes.filter(isSourceNode));
+      }
+      if (state.group) {
+        return sortNodes(graph.nodes.filter(node => groupKey(node) === state.group));
+      }
+      return [];
+    }
+
+    function currentEdges(nodes) {
+      const ids = new Set(nodes.map(node => node.id));
+      return visibleEdges().filter(edge => ids.has(edge.source) && ids.has(edge.target));
+    }
+
+    function renderGroups() {
+      const groups = [...groupedNodes().entries()].sort((a, b) => groupTitle(a[0]).localeCompare(groupTitle(b[0]), "de"));
+      document.getElementById("groups").innerHTML = groups.map(([key, members]) => (
+        `<button type="button" class="group-btn${state.group === key ? " active" : ""}" data-group="${key}">
+          <span>${groupTitle(key)}</span><span>${members.length}</span>
+        </button>`
+      )).join("");
+    }
+
+    function renderCrumb() {
+      const parts = [`<button type="button" data-nav="overview">Übersicht</button>`];
+      const selected = state.selected ? nodesById[state.selected] : null;
+      const selectedLabel = selected ? (selected.short || selected.id) : "";
+      if (state.group && groupTitle(state.group) !== selectedLabel) {
+        parts.push(`<button type="button" data-nav="group">${escapeHtml(groupTitle(state.group))}</button>`);
+      }
+      if (selected) parts.push(`<span>${escapeHtml(selectedLabel)}</span>`);
+      document.getElementById("crumb").innerHTML = parts.join("<span>›</span>");
+    }
+
+    function renderItems() {
+      const items = document.getElementById("items");
+      const showOverview = state.view === "overview" && !state.group && !state.selected && !state.query;
+      if (showOverview) {
+        const groups = [...groupedNodes().entries()].sort((a, b) => groupTitle(a[0]).localeCompare(groupTitle(b[0]), "de"));
+        items.innerHTML = groups.map(([key, members]) => (
+          `<button type="button" class="item-btn" data-group="${key}">
+            <span>${groupTitle(key)}</span><span>${members.length}</span>
+          </button>`
+        )).join("");
+        return;
+      }
+      const nodes = currentNodes();
+      if (!nodes.length) {
+        items.innerHTML = `<p class="muted">Keine Einträge für die aktuelle Auswahl.</p>`;
+        return;
+      }
+      items.innerHTML = nodes.map(node => (
+        `<button type="button" class="item-btn${state.selected === node.id ? " active" : ""}" data-node="${escapeHtml(node.id)}">
+          <span>${softWrap(`${node.short || node.id} · ${node.name}`)}</span><span>${escapeHtml(kindLabel(node.kind))}</span>
+        </button>`
+      )).join("");
+    }
+
+    function renderDetail() {
+      const detail = document.getElementById("detail");
+      if (state.selected && nodesById[state.selected]) {
+        const node = nodesById[state.selected];
+        const related = neighbors(node.id).filter(item => item.id !== node.id);
+        const nameLine = node.name && node.name !== node.short ? `<p>${softWrap(node.name)}</p>` : "";
+        const pathLine = node.path && node.path !== node.name
+          ? `<p class="muted">${escapeHtml(kindLabel(node.kind))} · ${softWrap(node.path)}</p>`
+          : `<p class="muted">${escapeHtml(kindLabel(node.kind))}</p>`;
+        detail.innerHTML = `
+          <p><strong>${escapeHtml(node.short || node.id)}</strong></p>
+          ${nameLine}
+          ${pathLine}
+          <p>${related.length} verbundene Knoten</p>
+          <p><button type="button" class="linkish" data-scroll-spec>Spezifikationsabschnitt anzeigen</button></p>
+          <div class="detail-list">
+            ${related.map(item => `<button type="button" class="linkish" data-node="${escapeHtml(item.id)}">${softWrap(`${item.short || item.id} · ${item.name}`)}</button>`).join("")}
+          </div>`;
+        return;
+      }
+      if (state.group) {
+        const members = sortNodes(graph.nodes.filter(node => groupKey(node) === state.group));
+        detail.innerHTML = `
+          <p><strong>${groupTitle(state.group)}</strong></p>
+          <p>${members.length} Knoten</p>
+          <div class="detail-list">
+            ${members.map(item => `<button type="button" class="linkish" data-node="${escapeHtml(item.id)}">${softWrap(`${item.short || item.id} · ${item.name}`)}</button>`).join("")}
+          </div>`;
+        return;
+      }
+      detail.innerHTML = `<p class="muted">Eine Gruppe oder einen Knoten in der Liste anklicken.</p>`;
+    }
+
+    function renderEdges() {
+      const nodes = currentNodes();
+      const edges = currentEdges(nodes);
+      document.getElementById("edges").innerHTML = edges.length
+        ? edges.map(edge => `<tr>
+            <td>${nodeLink(edge.source)}</td>
+            <td>${nodeLink(edge.target)}</td>
+            <td>${escapeHtml(EDGE_LABEL[edge.kind] || edge.kind)}</td>
+            <td class="${escapeHtml(edge.evidence)}">${escapeHtml(EVIDENCE_LABEL[edge.evidence] || edge.evidence)}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="4" class="muted">Keine Verbindungen in der aktuellen Auswahl.</td></tr>`;
+    }
+
+    const SPEC_URL = `../${graph.spec_source || "Doku/Spezifikation_Universal_Controller.html"}`;
+    let specDocument = null;
+    let specLoadError = "";
+
+    function headingLevel(tag) {
+      return { H2: 2, H3: 3, H4: 4 }[tag] || 0;
+    }
+
+    function sanitizeSpec(root) {
+      root.querySelectorAll("script, iframe, object, embed").forEach(node => node.remove());
+      root.querySelectorAll("*").forEach(element => {
+        [...element.attributes].forEach(attribute => {
+          if (attribute.name.toLowerCase().startsWith("on")) element.removeAttribute(attribute.name);
+        });
+      });
+    }
+
+    function extractSection(doc, anchor) {
+      const element = doc.getElementById(anchor);
+      if (!element) return null;
+      if (element.tagName === "SECTION") {
+        const clone = element.cloneNode(true);
+        sanitizeSpec(clone);
+        return {
+          title: clone.querySelector("h2, h3, h4")?.textContent.trim() || anchor,
+          html: clone.innerHTML
+        };
+      }
+      const level = headingLevel(element.tagName);
+      const wrapper = doc.createElement("div");
+      wrapper.appendChild(element.cloneNode(true));
+      let sibling = element.nextElementSibling;
+      while (sibling) {
+        const nextLevel = headingLevel(sibling.tagName);
+        if (sibling.tagName === "SECTION" || (nextLevel && nextLevel <= level)) break;
+        wrapper.appendChild(sibling.cloneNode(true));
+        sibling = sibling.nextElementSibling;
+      }
+      sanitizeSpec(wrapper);
+      return {
+        title: element.textContent.trim() || anchor,
+        html: wrapper.innerHTML
+      };
+    }
+
+    async function loadSpecDocument() {
+      if (specDocument || specLoadError) return specDocument;
+      try {
+        const response = await fetch(SPEC_URL);
+        if (!response.ok) throw new Error(String(response.status));
+        specDocument = new DOMParser().parseFromString(await response.text(), "text/html");
+      } catch (error) {
+        specLoadError = "Die Spezifikation konnte nicht geladen werden.";
+      }
+      return specDocument;
+    }
+
+    function specRefsFor(node) {
+      if (!node) return [];
+      if (node.spec_refs && node.spec_refs.length) return node.spec_refs;
+      if (node.kind === "specification") return [{ chapter: "", anchor: "" }];
+      return [];
+    }
+
+    function wrapSpecTables(root) {
+      root.querySelectorAll(".spec-excerpt table").forEach(table => {
+        if (table.parentElement?.classList.contains("spec-table-wrap")) return;
+        const wrap = document.createElement("div");
+        wrap.className = "spec-table-wrap";
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+    }
+
+    async function renderSpec() {
+      const body = document.getElementById("spec-body");
+      const openLink = document.getElementById("spec-open");
+      openLink.href = SPEC_URL;
+      const node = state.selected ? nodesById[state.selected] : null;
+      if (!node) {
+        body.innerHTML = `<p class="muted">Einen Punkt wählen, um Text und Bilder aus der Spezifikation zu sehen.</p>`;
+        return;
+      }
+      const refs = specRefsFor(node);
+      if (!refs.length) {
+        body.innerHTML = `<p class="muted">Für diesen Punkt ist kein Spezifikationsabschnitt hinterlegt.</p>`;
+        return;
+      }
+      body.innerHTML = `<p class="muted">Spezifikation wird geladen …</p>`;
+      const doc = await loadSpecDocument();
+      if (state.selected !== node.id) return;
+      if (!doc) {
+        body.innerHTML = `<p class="muted">${escapeHtml(specLoadError)} <a href="${escapeHtml(SPEC_URL)}" target="_blank" rel="noopener">Spezifikation öffnen</a></p>`;
+        return;
+      }
+      if (node.kind === "specification") {
+        openLink.href = SPEC_URL;
+        body.innerHTML = `<p>Die verbindliche Gesamtdokumentation liegt in <a href="${escapeHtml(SPEC_URL)}" target="_blank" rel="noopener">${escapeHtml(node.name)}</a>.</p>`;
+        return;
+      }
+      const blocks = refs.map(ref => {
+        const section = extractSection(doc, ref.anchor);
+        const href = `${SPEC_URL}#${encodeURIComponent(ref.anchor)}`;
+        if (!section) {
+          return `<article class="spec-block"><p class="muted">Abschnitt ${escapeHtml(ref.chapter || ref.anchor)} wurde in der Spezifikation nicht gefunden.</p><p><a href="${escapeHtml(href)}" target="_blank" rel="noopener">In der Spezifikation öffnen</a></p></article>`;
+        }
+        return `<article class="spec-block">
+          <p class="muted">Kapitel ${escapeHtml(ref.chapter || "")}</p>
+          <p><a href="${escapeHtml(href)}" target="_blank" rel="noopener">In der Spezifikation öffnen</a></p>
+          <div class="spec-excerpt">${section.html}</div>
+        </article>`;
+      });
+      openLink.href = `${SPEC_URL}#${encodeURIComponent(refs[0].anchor)}`;
+      body.innerHTML = blocks.join("");
+      wrapSpecTables(body);
+    }
+
+    function render() {
+      document.getElementById("view").value = state.view;
+      renderGroups();
+      renderCrumb();
+      renderItems();
+      renderDetail();
+      renderEdges();
+      renderSpec();
+    }
+
+    function selectGroup(key) {
+      state.group = key;
+      state.selected = null;
+      state.view = "selection";
+      render();
+    }
+
+    function selectNode(id) {
+      const node = nodesById[id];
+      if (!node) return;
+      state.selected = id;
+      state.group = groupKey(node);
+      state.view = "selection";
+      render();
+    }
+
+    function resetView() {
+      state.view = "overview";
+      state.group = null;
+      state.selected = null;
+      state.query = "";
+      state.evidence = "";
+      document.getElementById("query").value = "";
+      document.getElementById("evidence").value = "";
+      render();
+    }
+
+    document.getElementById("groups").addEventListener("click", event => {
+      const button = event.target.closest("[data-group]");
+      if (button) selectGroup(button.dataset.group);
+    });
+    document.getElementById("items").addEventListener("click", event => {
+      const groupButton = event.target.closest("[data-group]");
+      if (groupButton) {
+        selectGroup(groupButton.dataset.group);
+        return;
+      }
+      const nodeButton = event.target.closest("[data-node]");
+      if (nodeButton) selectNode(nodeButton.dataset.node);
+    });
+    document.getElementById("detail").addEventListener("click", event => {
+      const specButton = event.target.closest("[data-scroll-spec]");
+      if (specButton) {
+        document.getElementById("spec-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      const button = event.target.closest("[data-node]");
+      if (button) selectNode(button.dataset.node);
+    });
+    document.getElementById("edges").addEventListener("click", event => {
+      const button = event.target.closest("[data-node]");
+      if (button) selectNode(button.dataset.node);
+    });
+    document.getElementById("crumb").addEventListener("click", event => {
+      const button = event.target.closest("[data-nav]");
+      if (!button) return;
+      if (button.dataset.nav === "overview") resetView();
+      if (button.dataset.nav === "group") {
+        state.selected = null;
+        render();
+      }
+    });
+    document.getElementById("query").addEventListener("input", event => {
+      state.query = event.target.value.trim().toLowerCase();
+      if (state.query) {
+        state.view = "selection";
+        state.selected = null;
+        state.group = null;
+      }
+      render();
+    });
+    document.getElementById("view").addEventListener("change", event => {
+      state.view = event.target.value;
+      if (state.view === "overview") {
+        state.group = null;
+        state.selected = null;
+      }
+      if (state.view === "source") {
+        state.group = null;
+        state.selected = null;
+      }
+      render();
+    });
+    document.getElementById("evidence").addEventListener("change", event => {
+      state.evidence = event.target.value;
+      render();
+    });
+    document.getElementById("reset").addEventListener("click", resetView);
+    window.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        if (state.selected) {
+          state.selected = null;
+          render();
+        } else {
+          resetView();
+        }
+      }
+    });
+    render();
+  </script>
+</body>
+</html>

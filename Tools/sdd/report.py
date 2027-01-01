@@ -73,17 +73,23 @@ def render_status(root: Path) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DK8DE Development Monitor</title>
   <style>
-    :root {{ color-scheme: light dark; --bg:#0b1220; --fg:#e5eefc; --muted:#93a4bf; --card:#152238; --line:#2a3b57; --accent:#38bdf8; --ok:#34d399; --wait:#fbbf24; }}
-    body {{ margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--fg); }}
-    main {{ max-width: 980px; margin: 0 auto; padding: 28px 20px 48px; }}
-    h1 {{ margin: 0 0 6px; }}
+    :root {{ color-scheme: light; --bg:#fff; --fg:#202124; --muted:#60646c; --line:#dedfe2; --soft:#f5f6f7; --accent:#2563eb; --ok:#15803d; --wait:#9a6700; }}
+    @media (prefers-color-scheme: dark) {{
+      :root {{ color-scheme: dark; --bg:#181a1b; --fg:#f0f0f0; --muted:#a9adb5; --line:#3d4147; --soft:#262a2e; --accent:#85b2ff; --ok:#4ade80; --wait:#fbbf24; }}
+    }}
+    * {{ box-sizing: border-box; border-radius: 0; }}
+    body {{ margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.65; }}
+    main {{ max-width: 920px; margin: 0 auto; padding: 40px 32px 72px; }}
+    h1 {{ font-size: clamp(30px, 5vw, 39px); line-height: 1.16; letter-spacing: -.03em; margin: 0 0 12px; font-weight: 720; }}
+    h2 {{ font-size: 22px; line-height: 1.35; letter-spacing: -.015em; margin: 0 0 14px; }}
     .muted {{ color: var(--muted); }}
     .grid {{ display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 20px 0; }}
-    .card {{ background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }}
+    .card {{ background: var(--soft); border: 1px solid var(--line); padding: 14px 16px; }}
     .card strong {{ display:block; font-size: 28px; }}
-    table {{ width:100%; border-collapse: collapse; }}
-    th, td {{ text-align:left; padding: 10px 8px; border-bottom: 1px solid var(--line); }}
-    .bar {{ height: 8px; background: #0f1b2e; border-radius: 99px; overflow: hidden; }}
+    table {{ width:100%; border-collapse: collapse; font-size: 15px; }}
+    th, td {{ text-align:left; padding: 11px 12px; border-bottom: 1px solid var(--line); }}
+    th {{ background: var(--soft); font-weight: 650; }}
+    .bar {{ height: 8px; background: var(--line); overflow: hidden; }}
     .bar span {{ display:block; height:100%; background: var(--accent); }}
     .ok {{ color: var(--ok); }}
     .wait {{ color: var(--wait); }}
