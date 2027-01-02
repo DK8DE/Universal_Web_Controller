@@ -1,0 +1,655 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="2390" viewBox="0 0 2200 2390" role="img" aria-label="DK8DE detaillierter Schaltplan RS232, TTL und CI-V" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="2200" height="2390" rx="0" fill="#f3f6f8" stroke="#f3f6f8" stroke-width="1.4"/>
+<text x="30" y="40" font-size="31" font-weight="700" text-anchor="start" fill="#223445">DK8DE · Universal USB Controller — RS232 / TTL / Icom CI-V</text>
+<text x="31" y="68" font-size="17" font-weight="400" text-anchor="start" fill="#52687a">Schaltplanentwurf Rev. 1E1 · ESD-Ergänzung · 02.01.2027 · alle Netze aus Sicht des Controllers · nicht zur Fertigung freigegeben</text>
+<rect x="24" y="88" width="1020" height="600" rx="4" fill="#fff" stroke="#aebbc5" stroke-width="1.4"/>
+<text x="44" y="117" font-size="21" font-weight="700" text-anchor="start" fill="#223445">A · UART0 — U1 MAX3222ECPWR (TSSOP-20), 3,3 V</text>
+<path d="M40 130H1028" fill="none" stroke="#dbe3e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="410" y="150" width="270" height="480" rx="3" fill="#f7fafb" stroke="#223445" stroke-width="1.4"/>
+<text x="545" y="171" font-size="17" font-weight="700" text-anchor="middle" fill="#223445">U1 · MAX3222ECPWR</text>
+<path d="M410 197h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="405" y="190" font-size="12" font-weight="700" text-anchor="end" fill="#223445">2</text>
+<text x="421" y="202" font-size="15" font-weight="400" text-anchor="start" fill="#223445">C1+</text>
+<path d="M410 242h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="405" y="235" font-size="12" font-weight="700" text-anchor="end" fill="#223445">4</text>
+<text x="421" y="247" font-size="15" font-weight="400" text-anchor="start" fill="#223445">C1−</text>
+<path d="M410 278h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="405" y="271" font-size="12" font-weight="700" text-anchor="end" fill="#223445">5</text>
+<text x="421" y="283" font-size="15" font-weight="400" text-anchor="start" fill="#223445">C2+</text>
+<path d="M410 323h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="405" y="316" font-size="12" font-weight="700" text-anchor="end" fill="#223445">6</text>
+<text x="421" y="328" font-size="15" font-weight="400" text-anchor="start" fill="#223445">C2−</text>
+<path d="M410 363h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="405" y="356" font-size="12" font-weight="700" text-anchor="end" fill="#223445">3</text>
+<text x="421" y="368" font-size="15" font-weight="400" text-anchor="start" fill="#223445">V+</text>
+<path d="M410 445h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="405" y="438" font-size="12" font-weight="700" text-anchor="end" fill="#223445">7</text>
+<text x="421" y="450" font-size="15" font-weight="400" text-anchor="start" fill="#223445">V−</text>
+<path d="M410 530h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="405" y="523" font-size="12" font-weight="700" text-anchor="end" fill="#223445">19</text>
+<text x="421" y="535" font-size="15" font-weight="400" text-anchor="start" fill="#223445">VCC</text>
+<path d="M410 590h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="405" y="583" font-size="12" font-weight="700" text-anchor="end" fill="#223445">18</text>
+<text x="421" y="595" font-size="15" font-weight="400" text-anchor="start" fill="#223445">GND</text>
+<path d="M382 197H225 M382 242H225" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M225 197V213.5 M212 213.5h26 M212 225.5h26 M225 225.5V242" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="205" y="214.5" font-size="14" font-weight="700" text-anchor="end" fill="#223445">C1</text>
+<text x="205" y="232.5" font-size="13" font-weight="400" text-anchor="end" fill="#223445">100 nF</text>
+<path d="M382 278H225 M382 323H225" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M225 278V294.5 M212 294.5h26 M212 306.5h26 M225 306.5V323" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="205" y="295.5" font-size="14" font-weight="700" text-anchor="end" fill="#223445">C2</text>
+<text x="205" y="313.5" font-size="13" font-weight="400" text-anchor="end" fill="#223445">100 nF</text>
+<path d="M382 363H225" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M225 363V381 M212 381h26 M212 393h26 M225 393V411" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="205" y="382" font-size="14" font-weight="700" text-anchor="end" fill="#223445">C3</text>
+<text x="205" y="400" font-size="13" font-weight="400" text-anchor="end" fill="#223445">100 nF</text>
+<path d="M225 411v8 m-12 0h24 m-19 5h14 m-11 5h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M382 445H225" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M225 445V463 M212 463h26 M212 475h26 M225 475V493" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="205" y="464" font-size="14" font-weight="700" text-anchor="end" fill="#223445">C4</text>
+<text x="205" y="482" font-size="13" font-weight="400" text-anchor="end" fill="#223445">100 nF</text>
+<path d="M225 493v8 m-12 0h24 m-19 5h14 m-11 5h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M382 530H225" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="215" y="535" font-size="16" font-weight="700" text-anchor="end" fill="#17633e">+3V3</text>
+<path d="M382 590H225" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M225 590v8 m-12 0h24 m-19 5h14 m-11 5h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M680 197h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="190" font-size="12" font-weight="700" text-anchor="start" fill="#223445">13</text>
+<text x="669" y="202" font-size="15" font-weight="400" text-anchor="end" fill="#223445">DIN1</text>
+<path d="M708 197H770" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="202" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">U0_TX</text>
+<path d="M680 233h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="226" font-size="12" font-weight="700" text-anchor="start" fill="#223445">12</text>
+<text x="669" y="238" font-size="15" font-weight="400" text-anchor="end" fill="#223445">DIN2</text>
+<path d="M708 233H770" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="238" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">U0_RTS</text>
+<path d="M680 269h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="262" font-size="12" font-weight="700" text-anchor="start" fill="#223445">15</text>
+<text x="669" y="274" font-size="15" font-weight="400" text-anchor="end" fill="#223445">ROUT1</text>
+<path d="M708 269H770" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="274" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">MAX_RX</text>
+<path d="M680 305h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="298" font-size="12" font-weight="700" text-anchor="start" fill="#223445">10</text>
+<text x="669" y="310" font-size="15" font-weight="400" text-anchor="end" fill="#223445">ROUT2</text>
+<path d="M708 305H770" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="310" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">MAX_CTS</text>
+<path d="M680 341h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="334" font-size="12" font-weight="700" text-anchor="start" fill="#223445">17</text>
+<text x="669" y="346" font-size="15" font-weight="400" text-anchor="end" fill="#223445">DOUT1</text>
+<path d="M708 341H770" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="346" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">RS_TX</text>
+<path d="M680 377h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="370" font-size="12" font-weight="700" text-anchor="start" fill="#223445">8</text>
+<text x="669" y="382" font-size="15" font-weight="400" text-anchor="end" fill="#223445">DOUT2</text>
+<path d="M708 377H770" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="382" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">RS_RTS</text>
+<path d="M680 413h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="406" font-size="12" font-weight="700" text-anchor="start" fill="#223445">16</text>
+<text x="669" y="418" font-size="15" font-weight="400" text-anchor="end" fill="#223445">RIN1</text>
+<path d="M708 413H770" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="418" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">RS_RX</text>
+<path d="M680 449h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="442" font-size="12" font-weight="700" text-anchor="start" fill="#223445">9</text>
+<text x="669" y="454" font-size="15" font-weight="400" text-anchor="end" fill="#223445">RIN2</text>
+<path d="M708 449H770" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="454" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">RS_CTS</text>
+<path d="M680 485h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="478" font-size="12" font-weight="700" text-anchor="start" fill="#223445">1</text>
+<text x="669" y="490" font-size="15" font-weight="400" text-anchor="end" fill="#223445">EN#</text>
+<path d="M708 485H770" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="490" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">CAT_EN#</text>
+<path d="M680 521h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="514" font-size="12" font-weight="700" text-anchor="start" fill="#223445">20</text>
+<text x="669" y="526" font-size="15" font-weight="400" text-anchor="end" fill="#223445">PWRDOWN#</text>
+<path d="M708 521H770" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="526" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">CAT_PWRDOWN#</text>
+<path d="M680 557h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="550" font-size="12" font-weight="700" text-anchor="start" fill="#223445">11</text>
+<text x="669" y="562" font-size="15" font-weight="400" text-anchor="end" fill="#223445">NC</text>
+<path d="M700 553l8 8 m-8 0l8 -8" fill="none" stroke="#a64929" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M680 593h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="685" y="586" font-size="12" font-weight="700" text-anchor="start" fill="#223445">14</text>
+<text x="669" y="598" font-size="15" font-weight="400" text-anchor="end" fill="#223445">NC</text>
+<path d="M700 589l8 8 m-8 0l8 -8" fill="none" stroke="#a64929" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="45" y="655" font-size="15" font-weight="400" text-anchor="start" fill="#223445">C1–C4: 100 nF / 16 V X7R · C5: 100 nF VCC-Abblockung (siehe G).</text>
+<text x="45" y="675" font-size="14" font-weight="400" text-anchor="start" fill="#52687a">RS232: interner MAX3222E-ESD-Schutz + D5/D6 an der Buchse (B.1). V+/V− nicht extern nutzen.</text>
+<rect x="1060" y="88" width="1116" height="600" rx="4" fill="#fff" stroke="#aebbc5" stroke-width="1.4"/>
+<text x="1080" y="117" font-size="21" font-weight="700" text-anchor="start" fill="#223445">B · DB9 — Jumpergruppe JP1–JP6 / J_CAT (DTE)</text>
+<path d="M1076 130H2160" fill="none" stroke="#dbe3e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1328" y="152" font-size="14" font-weight="700" text-anchor="middle" fill="#223445">1 · RS232</text>
+<text x="1493" y="152" font-size="14" font-weight="700" text-anchor="middle" fill="#223445">2 · COM</text>
+<text x="1658" y="152" font-size="14" font-weight="700" text-anchor="middle" fill="#223445">3 · TTL</text>
+<text x="1078" y="170" font-size="14" font-weight="700" text-anchor="start" fill="#223445">JP1 · TX</text>
+<path d="M1250 185H1320 M1666 185H1710 M1493 193v22" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1244" y="190" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">RS_TX</text>
+<text x="1714" y="190" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_TX_EXT</text>
+<text x="1493" y="228" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">DB9_TX</text>
+<circle cx="1328" cy="185" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1328" y="173" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">1</text>
+<circle cx="1493" cy="185" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1493" y="173" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">2</text>
+<circle cx="1658" cy="185" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1658" y="173" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">3</text>
+<path d="M1328 194v6H1493v-6" fill="none" stroke="#3569b0" stroke-width="2.3" stroke-dasharray="6 4"/>
+<path d="M1078 237H1810" fill="none" stroke="#e7ebee" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1078" y="243" font-size="14" font-weight="700" text-anchor="start" fill="#223445">JP2 · RTS</text>
+<path d="M1250 258H1320 M1666 258H1710 M1493 266v22" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1244" y="263" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">RS_RTS</text>
+<text x="1714" y="263" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_RTS_EXT</text>
+<text x="1493" y="301" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">DB9_RTS</text>
+<circle cx="1328" cy="258" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1328" y="246" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">1</text>
+<circle cx="1493" cy="258" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1493" y="246" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">2</text>
+<circle cx="1658" cy="258" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1658" y="246" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">3</text>
+<path d="M1328 267v6H1493v-6" fill="none" stroke="#3569b0" stroke-width="2.3" stroke-dasharray="6 4"/>
+<path d="M1078 310H1810" fill="none" stroke="#e7ebee" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1078" y="316" font-size="14" font-weight="700" text-anchor="start" fill="#223445">JP3 · RX Buchse</text>
+<path d="M1250 331H1320 M1666 331H1710 M1493 339v22" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1244" y="336" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">RS_RX</text>
+<text x="1714" y="336" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_RX_EXT</text>
+<text x="1493" y="374" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">DB9_RX</text>
+<circle cx="1328" cy="331" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1328" y="319" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">1</text>
+<circle cx="1493" cy="331" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1493" y="319" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">2</text>
+<circle cx="1658" cy="331" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1658" y="319" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">3</text>
+<path d="M1328 340v6H1493v-6" fill="none" stroke="#3569b0" stroke-width="2.3" stroke-dasharray="6 4"/>
+<path d="M1078 383H1810" fill="none" stroke="#e7ebee" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1078" y="389" font-size="14" font-weight="700" text-anchor="start" fill="#223445">JP4 · RX ESP</text>
+<path d="M1250 404H1320 M1666 404H1710 M1493 412v22" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1244" y="409" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">MAX_RX</text>
+<text x="1714" y="409" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_RX_LOG</text>
+<text x="1493" y="447" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">U0_RX</text>
+<circle cx="1328" cy="404" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1328" y="392" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">1</text>
+<circle cx="1493" cy="404" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1493" y="392" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">2</text>
+<circle cx="1658" cy="404" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1658" y="392" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">3</text>
+<path d="M1328 413v6H1493v-6" fill="none" stroke="#3569b0" stroke-width="2.3" stroke-dasharray="6 4"/>
+<path d="M1078 456H1810" fill="none" stroke="#e7ebee" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1078" y="462" font-size="14" font-weight="700" text-anchor="start" fill="#223445">JP5 · CTS Buchse</text>
+<path d="M1250 477H1320 M1666 477H1710 M1493 485v22" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1244" y="482" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">RS_CTS</text>
+<text x="1714" y="482" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_CTS_EXT</text>
+<text x="1493" y="520" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">DB9_CTS</text>
+<circle cx="1328" cy="477" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1328" y="465" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">1</text>
+<circle cx="1493" cy="477" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1493" y="465" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">2</text>
+<circle cx="1658" cy="477" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1658" y="465" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">3</text>
+<path d="M1328 486v6H1493v-6" fill="none" stroke="#3569b0" stroke-width="2.3" stroke-dasharray="6 4"/>
+<path d="M1078 529H1810" fill="none" stroke="#e7ebee" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1078" y="535" font-size="14" font-weight="700" text-anchor="start" fill="#223445">JP6 · CTS ESP</text>
+<path d="M1250 550H1320 M1666 550H1710 M1493 558v22" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1244" y="555" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">MAX_CTS</text>
+<text x="1714" y="555" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_CTS_LOG</text>
+<text x="1493" y="593" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">U0_CTS</text>
+<circle cx="1328" cy="550" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1328" y="538" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">1</text>
+<circle cx="1493" cy="550" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1493" y="538" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">2</text>
+<circle cx="1658" cy="550" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1658" y="538" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">3</text>
+<path d="M1328 559v6H1493v-6" fill="none" stroke="#3569b0" stroke-width="2.3" stroke-dasharray="6 4"/>
+<rect x="1962" y="154" width="192" height="370" rx="4" fill="#f7fafb" stroke="#223445" stroke-width="1.4"/>
+<text x="2058" y="178" font-size="16" font-weight="700" text-anchor="middle" fill="#223445">J_CAT · DE-9</text>
+<path d="M1962 203h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1957" y="196" font-size="12" font-weight="700" text-anchor="end" fill="#223445">1</text>
+<text x="1973" y="208" font-size="15" font-weight="400" text-anchor="start" fill="#223445">NC</text>
+<path d="M1934 199l8 8 m-8 0l8 -8" fill="none" stroke="#a64929" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1962 240h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1957" y="233" font-size="12" font-weight="700" text-anchor="end" fill="#223445">2</text>
+<text x="1973" y="245" font-size="15" font-weight="400" text-anchor="start" fill="#223445">RX</text>
+<path d="M1934 240H1924" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1919" y="245" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">DB9_RX</text>
+<path d="M1962 277h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1957" y="270" font-size="12" font-weight="700" text-anchor="end" fill="#223445">3</text>
+<text x="1973" y="282" font-size="15" font-weight="400" text-anchor="start" fill="#223445">TX</text>
+<path d="M1934 277H1924" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1919" y="282" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">DB9_TX</text>
+<path d="M1962 314h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1957" y="307" font-size="12" font-weight="700" text-anchor="end" fill="#223445">4</text>
+<text x="1973" y="319" font-size="15" font-weight="400" text-anchor="start" fill="#223445">NC</text>
+<path d="M1934 310l8 8 m-8 0l8 -8" fill="none" stroke="#a64929" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1962 351h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1957" y="344" font-size="12" font-weight="700" text-anchor="end" fill="#223445">5</text>
+<text x="1973" y="356" font-size="15" font-weight="400" text-anchor="start" fill="#223445">GND</text>
+<path d="M1934 351H1924" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1919" y="356" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">GND</text>
+<path d="M1962 388h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1957" y="381" font-size="12" font-weight="700" text-anchor="end" fill="#223445">6</text>
+<text x="1973" y="393" font-size="15" font-weight="400" text-anchor="start" fill="#223445">NC</text>
+<path d="M1934 384l8 8 m-8 0l8 -8" fill="none" stroke="#a64929" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1962 425h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1957" y="418" font-size="12" font-weight="700" text-anchor="end" fill="#223445">7</text>
+<text x="1973" y="430" font-size="15" font-weight="400" text-anchor="start" fill="#223445">RTS</text>
+<path d="M1934 425H1924" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1919" y="430" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">DB9_RTS</text>
+<path d="M1962 462h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1957" y="455" font-size="12" font-weight="700" text-anchor="end" fill="#223445">8</text>
+<text x="1973" y="467" font-size="15" font-weight="400" text-anchor="start" fill="#223445">CTS</text>
+<path d="M1934 462H1924" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1919" y="467" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">DB9_CTS</text>
+<path d="M1962 499h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1957" y="492" font-size="12" font-weight="700" text-anchor="end" fill="#223445">9</text>
+<text x="1973" y="504" font-size="15" font-weight="400" text-anchor="start" fill="#223445">NC</text>
+<path d="M1934 495l8 8 m-8 0l8 -8" fill="none" stroke="#a64929" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1963" y="549" font-size="13" font-weight="700" text-anchor="start" fill="#223445">Buchse · Signalrichtung DTE</text>
+<text x="1080" y="642" font-size="17" font-weight="700" text-anchor="start" fill="#223445">Alle 1–2: RS232  ·  alle 2–3: TTL  ·  alle entfernt: OFF</text>
+<text x="1080" y="665" font-size="14" font-weight="400" text-anchor="start" fill="#52687a">Alle sechs Jumper gemeinsam umstecken, spannungsfrei und ohne Kabel. TTL niemals mit RS232-Pegel verbinden.</text>
+<text x="1080" y="617" font-size="15" font-weight="700" text-anchor="start" fill="#3569b0">D5/D6: 4 × bidirektionaler 15-V-TVS-Schutz an DB9_TX/RX/RTS/CTS (B.1).</text>
+<rect x="24" y="705" width="2152" height="284" rx="4" fill="#fff" stroke="#aebbc5" stroke-width="1.4"/>
+<text x="44" y="734" font-size="21" font-weight="700" text-anchor="start" fill="#223445">B.1 · DB9 — ESD-Schutz vor der RS232-/TTL-Umschaltung</text>
+<path d="M40 747H2160" fill="none" stroke="#dbe3e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="773" font-size="17" font-weight="700" text-anchor="start" fill="#3569b0">D5 · UMW PESD15VL2BT</text>
+<text x="544" y="773" font-size="14" font-weight="400" text-anchor="start" fill="#52687a">SOT-23 · 2 Kanäle · 15 V VRWM</text>
+<rect x="384" y="785" width="470" height="143" rx="4" fill="#f7fafb" stroke="#223445" stroke-width="1.4"/>
+<text x="54" y="815" font-size="15" font-weight="700" text-anchor="start" fill="#17633e">DB9_TX</text>
+<text x="54" y="835" font-size="13" font-weight="400" text-anchor="start" fill="#52687a">J_CAT.3 / JP1.2</text>
+<path d="M244 820H494" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="396" y="812" font-size="12" font-weight="700" text-anchor="start" fill="#223445">1</text>
+<rect x="494" y="804" width="144" height="32" rx="2" fill="#e8f0fc" stroke="#3569b0" stroke-width="1.4"/>
+<text x="566" y="825" font-size="14" font-weight="700" text-anchor="middle" fill="#3569b0">TVS ↔ 15 V</text>
+<path d="M638 820H740" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="881" font-size="15" font-weight="700" text-anchor="start" fill="#17633e">DB9_RX</text>
+<text x="54" y="901" font-size="13" font-weight="400" text-anchor="start" fill="#52687a">J_CAT.2 / JP3.2</text>
+<path d="M244 886H494" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="396" y="878" font-size="12" font-weight="700" text-anchor="start" fill="#223445">2</text>
+<rect x="494" y="870" width="144" height="32" rx="2" fill="#e8f0fc" stroke="#3569b0" stroke-width="1.4"/>
+<text x="566" y="891" font-size="14" font-weight="700" text-anchor="middle" fill="#3569b0">TVS ↔ 15 V</text>
+<path d="M638 886H740" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M740 820V886 M740 853H908" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="740" cy="853" r="3" fill="#17633e"/>
+<text x="844" y="846" font-size="12" font-weight="700" text-anchor="end" fill="#223445">3</text>
+<path d="M908 853v20 m-12 0h24 m-19 6h14 m-11 6h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="908" y="907" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">GND</text>
+<text x="1100" y="773" font-size="17" font-weight="700" text-anchor="start" fill="#3569b0">D6 · UMW PESD15VL2BT</text>
+<text x="1590" y="773" font-size="14" font-weight="400" text-anchor="start" fill="#52687a">SOT-23 · 2 Kanäle · 15 V VRWM</text>
+<rect x="1430" y="785" width="470" height="143" rx="4" fill="#f7fafb" stroke="#223445" stroke-width="1.4"/>
+<text x="1100" y="815" font-size="15" font-weight="700" text-anchor="start" fill="#17633e">DB9_RTS</text>
+<text x="1100" y="835" font-size="13" font-weight="400" text-anchor="start" fill="#52687a">J_CAT.7 / JP2.2</text>
+<path d="M1290 820H1540" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1442" y="812" font-size="12" font-weight="700" text-anchor="start" fill="#223445">1</text>
+<rect x="1540" y="804" width="144" height="32" rx="2" fill="#e8f0fc" stroke="#3569b0" stroke-width="1.4"/>
+<text x="1612" y="825" font-size="14" font-weight="700" text-anchor="middle" fill="#3569b0">TVS ↔ 15 V</text>
+<path d="M1684 820H1786" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1100" y="881" font-size="15" font-weight="700" text-anchor="start" fill="#17633e">DB9_CTS</text>
+<text x="1100" y="901" font-size="13" font-weight="400" text-anchor="start" fill="#52687a">J_CAT.8 / JP5.2</text>
+<path d="M1290 886H1540" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1442" y="878" font-size="12" font-weight="700" text-anchor="start" fill="#223445">2</text>
+<rect x="1540" y="870" width="144" height="32" rx="2" fill="#e8f0fc" stroke="#3569b0" stroke-width="1.4"/>
+<text x="1612" y="891" font-size="14" font-weight="700" text-anchor="middle" fill="#3569b0">TVS ↔ 15 V</text>
+<path d="M1684 886H1786" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1786 820V886 M1786 853H1954" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1786" cy="853" r="3" fill="#17633e"/>
+<text x="1890" y="846" font-size="12" font-weight="700" text-anchor="end" fill="#223445">3</text>
+<path d="M1954 853v20 m-12 0h24 m-19 6h14 m-11 6h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1954" y="907" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">GND</text>
+<text x="44" y="951" font-size="15" font-weight="700" text-anchor="start" fill="#223445">Die vier DB9-Netze bleiben direkt mit ihren Jumpern verbunden. D5/D6 liegen parallel gegen GND, nicht in Reihe.</text>
+<text x="44" y="975" font-size="14" font-weight="400" text-anchor="start" fill="#52687a">Layout: D5/D6 direkt an J_CAT, kurze GND-Rückführung. 15-V-TVS ersetzt nicht D1–D3 (TPD2E2U06) für TTL und CI-V.</text>
+<g transform="translate(0 300)">
+<rect x="24" y="705" width="1020" height="530" rx="4" fill="#fff" stroke="#aebbc5" stroke-width="1.4"/>
+<text x="44" y="734" font-size="21" font-weight="700" text-anchor="start" fill="#223445">C · TTL-Puffer — getrennte Sende- und Empfangskanäle</text>
+<path d="M40 747H1028" fill="none" stroke="#dbe3e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="179" y="780" width="212" height="296" rx="4" fill="#f7fafb" stroke="#223445" stroke-width="1.4"/>
+<text x="285" y="802" font-size="15" font-weight="700" text-anchor="middle" fill="#223445">U2 · 74LVC2G125</text>
+<text x="285" y="822" font-size="14" font-weight="400" text-anchor="middle" fill="#52687a">-Q100 · TX</text>
+<path d="M179 849h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="174" y="842" font-size="12" font-weight="700" text-anchor="end" fill="#223445">2</text>
+<text x="190" y="854" font-size="15" font-weight="400" text-anchor="start" fill="#223445">1A</text>
+<path d="M151 849H142" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="137" y="854" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">U0_TX</text>
+<path d="M179 888h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="174" y="881" font-size="12" font-weight="700" text-anchor="end" fill="#223445">5</text>
+<text x="190" y="893" font-size="15" font-weight="400" text-anchor="start" fill="#223445">2A</text>
+<path d="M151 888H142" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="137" y="893" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">U0_RTS</text>
+<path d="M179 927h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="174" y="920" font-size="12" font-weight="700" text-anchor="end" fill="#223445">1</text>
+<text x="190" y="932" font-size="15" font-weight="400" text-anchor="start" fill="#223445">1OE#</text>
+<path d="M151 927H142" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="137" y="932" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">TTL_OE#</text>
+<path d="M179 966h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="174" y="959" font-size="12" font-weight="700" text-anchor="end" fill="#223445">7</text>
+<text x="190" y="971" font-size="15" font-weight="400" text-anchor="start" fill="#223445">2OE#</text>
+<path d="M151 966H142" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="137" y="971" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">TTL_OE#</text>
+<path d="M179 1005h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="174" y="998" font-size="12" font-weight="700" text-anchor="end" fill="#223445">8</text>
+<text x="190" y="1010" font-size="15" font-weight="400" text-anchor="start" fill="#223445">VCC</text>
+<path d="M151 1005H142" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="137" y="1010" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">+3V3</text>
+<path d="M179 1044h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="174" y="1037" font-size="12" font-weight="700" text-anchor="end" fill="#223445">4</text>
+<text x="190" y="1049" font-size="15" font-weight="400" text-anchor="start" fill="#223445">GND</text>
+<path d="M151 1044H142" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="137" y="1049" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">GND</text>
+<path d="M391 849h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="396" y="842" font-size="12" font-weight="700" text-anchor="start" fill="#223445">6</text>
+<text x="380" y="854" font-size="15" font-weight="400" text-anchor="end" fill="#223445">1Y</text>
+<path d="M419 849H425" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="430" y="854" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_TX_DRV</text>
+<path d="M391 888h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="396" y="881" font-size="12" font-weight="700" text-anchor="start" fill="#223445">3</text>
+<text x="380" y="893" font-size="15" font-weight="400" text-anchor="end" fill="#223445">2Y</text>
+<path d="M419 888H425" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="430" y="893" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_RTS_DRV</text>
+<rect x="680" y="780" width="212" height="296" rx="4" fill="#f7fafb" stroke="#223445" stroke-width="1.4"/>
+<text x="786" y="802" font-size="15" font-weight="700" text-anchor="middle" fill="#223445">U3 · 74LVC2G125</text>
+<text x="786" y="822" font-size="14" font-weight="400" text-anchor="middle" fill="#52687a">-Q100 · RX</text>
+<path d="M680 849h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="675" y="842" font-size="12" font-weight="700" text-anchor="end" fill="#223445">2</text>
+<text x="691" y="854" font-size="15" font-weight="400" text-anchor="start" fill="#223445">1A</text>
+<path d="M652 849H643" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="638" y="854" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">TTL_RX_IN</text>
+<path d="M680 888h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="675" y="881" font-size="12" font-weight="700" text-anchor="end" fill="#223445">5</text>
+<text x="691" y="893" font-size="15" font-weight="400" text-anchor="start" fill="#223445">2A</text>
+<path d="M652 888H643" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="638" y="893" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">TTL_CTS_IN</text>
+<path d="M680 927h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="675" y="920" font-size="12" font-weight="700" text-anchor="end" fill="#223445">1</text>
+<text x="691" y="932" font-size="15" font-weight="400" text-anchor="start" fill="#223445">1OE#</text>
+<path d="M652 927H643" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="638" y="932" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">TTL_OE#</text>
+<path d="M680 966h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="675" y="959" font-size="12" font-weight="700" text-anchor="end" fill="#223445">7</text>
+<text x="691" y="971" font-size="15" font-weight="400" text-anchor="start" fill="#223445">2OE#</text>
+<path d="M652 966H643" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="638" y="971" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">TTL_OE#</text>
+<path d="M680 1005h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="675" y="998" font-size="12" font-weight="700" text-anchor="end" fill="#223445">8</text>
+<text x="691" y="1010" font-size="15" font-weight="400" text-anchor="start" fill="#223445">VCC</text>
+<path d="M652 1005H643" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="638" y="1010" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">+3V3</text>
+<path d="M680 1044h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="675" y="1037" font-size="12" font-weight="700" text-anchor="end" fill="#223445">4</text>
+<text x="691" y="1049" font-size="15" font-weight="400" text-anchor="start" fill="#223445">GND</text>
+<path d="M652 1044H643" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="638" y="1049" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">GND</text>
+<path d="M892 849h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="897" y="842" font-size="12" font-weight="700" text-anchor="start" fill="#223445">6</text>
+<text x="881" y="854" font-size="15" font-weight="400" text-anchor="end" fill="#223445">1Y</text>
+<path d="M920 849H926" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="931" y="854" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_RX_LOG</text>
+<path d="M892 888h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="897" y="881" font-size="12" font-weight="700" text-anchor="start" fill="#223445">3</text>
+<text x="881" y="893" font-size="15" font-weight="400" text-anchor="end" fill="#223445">2Y</text>
+<path d="M920 888H926" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="931" y="893" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_CTS_LOG</text>
+<text x="44" y="1100" font-size="16" font-weight="700" text-anchor="start" fill="#223445">U2: 3,3-V-Push-Pull-TX/RTS. U3: 5-V-tolerante Eingänge, Ausgangspegel 3,3 V.</text>
+<text x="44" y="1124" font-size="15" font-weight="400" text-anchor="start" fill="#223445">U3 trennt externe TTL-Eingänge von ESP32-Pins; JP4 und JP6 wählen MAX- oder TTL-Logikausgang.</text>
+<text x="44" y="1148" font-size="15" font-weight="400" text-anchor="start" fill="#223445">U2/U3: 1OE# und 2OE# gemeinsam an TTL_OE#, Freigabe über JP7 (siehe D).</text>
+<text x="44" y="1172" font-size="14" font-weight="400" text-anchor="start" fill="#52687a">Pinbelegung DP (TSSOP8) / DC (VSSOP8) identisch; Footprint anhand des tatsächlichen Bestelltyps prüfen.</text>
+<text x="44" y="1196" font-size="14" font-weight="400" text-anchor="start" fill="#52687a">U2 + U3 je 100 nF direkt zwischen Pin 8 und 4. Keine 5-V-TX-Ausgangspegel vorgesehen.</text>
+<rect x="1060" y="705" width="1116" height="530" rx="4" fill="#fff" stroke="#aebbc5" stroke-width="1.4"/>
+<text x="1080" y="734" font-size="21" font-weight="700" text-anchor="start" fill="#223445">D · TTL-ESD, Serienwiderstände und Debug-Jumper</text>
+<path d="M1076 747H2160" fill="none" stroke="#dbe3e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1300 787H1392 M1438 787H1530" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1392" y="780" width="46" height="14" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1415" y="774" font-size="13" font-weight="700" text-anchor="middle" fill="#223445">R10 · 100 Ω</text>
+<text x="1293" y="792" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">TTL_TX_DRV</text>
+<text x="1537" y="792" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_TX_EXT</text>
+<path d="M1300 844H1392 M1438 844H1530" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1392" y="837" width="46" height="14" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1415" y="831" font-size="13" font-weight="700" text-anchor="middle" fill="#223445">R11 · 100 Ω</text>
+<text x="1293" y="849" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">TTL_RTS_DRV</text>
+<text x="1537" y="849" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_RTS_EXT</text>
+<path d="M1300 901H1392 M1438 901H1530" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1392" y="894" width="46" height="14" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1415" y="888" font-size="13" font-weight="700" text-anchor="middle" fill="#223445">R12 · 220 Ω</text>
+<text x="1293" y="906" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">TTL_RX_EXT</text>
+<text x="1537" y="906" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_RX_IN</text>
+<path d="M1300 958H1392 M1438 958H1530" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1392" y="951" width="46" height="14" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1415" y="945" font-size="13" font-weight="700" text-anchor="middle" fill="#223445">R13 · 220 Ω</text>
+<text x="1293" y="963" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">TTL_CTS_EXT</text>
+<text x="1537" y="963" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">TTL_CTS_IN</text>
+<rect x="1740" y="760" width="409" height="106" rx="4" fill="#f7fafb" stroke="#3569b0" stroke-width="1.4"/>
+<text x="1752" y="780" font-size="15" font-weight="700" text-anchor="start" fill="#3569b0">D1 · TPD2E2U06 (DCK)</text>
+<text x="1752" y="800" font-size="14" font-weight="400" text-anchor="start" fill="#223445">Pin 1  TTL_TX_EXT</text>
+<text x="1752" y="819" font-size="14" font-weight="400" text-anchor="start" fill="#223445">Pin 2  TTL_RTS_EXT</text>
+<text x="1752" y="840" font-size="14" font-weight="400" text-anchor="start" fill="#223445">Pin 3  GND</text>
+<path d="M2122 833v8 m-12 0h24 m-19 5h14 m-11 5h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1740" y="876" width="409" height="106" rx="4" fill="#f7fafb" stroke="#3569b0" stroke-width="1.4"/>
+<text x="1752" y="896" font-size="15" font-weight="700" text-anchor="start" fill="#3569b0">D2 · TPD2E2U06 (DCK)</text>
+<text x="1752" y="916" font-size="14" font-weight="400" text-anchor="start" fill="#223445">Pin 1  TTL_RX_EXT</text>
+<text x="1752" y="935" font-size="14" font-weight="400" text-anchor="start" fill="#223445">Pin 2  TTL_CTS_EXT</text>
+<text x="1752" y="956" font-size="14" font-weight="400" text-anchor="start" fill="#223445">Pin 3  GND</text>
+<path d="M2122 949v8 m-12 0h24 m-19 5h14 m-11 5h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1080" y="1010" font-size="17" font-weight="700" text-anchor="start" fill="#223445">JP7 · TTL_OE# — 3-polig, Standard CAT</text>
+<circle cx="1245" cy="1066" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1245" y="1054" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">1</text>
+<circle cx="1445" cy="1066" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1445" y="1054" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">2</text>
+<circle cx="1645" cy="1066" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="1645" y="1054" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">3</text>
+<path d="M1165 1066H1237 M1653 1066H1715 M1445 1074v23" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1159" y="1071" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">CAT_EN#</text>
+<text x="1720" y="1071" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">GND</text>
+<text x="1445" y="1115" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">TTL_OE#</text>
+<path d="M1245 1075v6H1445v-6" fill="none" stroke="#3569b0" stroke-width="2.3" stroke-dasharray="6 4"/>
+<text x="1080" y="1141" font-size="15" font-weight="700" text-anchor="start" fill="#223445">1–2 CAT: Freigabe per GPIO41 · 2–3 DEBUG: immer aktiv, Boot-Ausgabe sichtbar.</text>
+<text x="1080" y="1164" font-size="14" font-weight="400" text-anchor="start" fill="#52687a">Ohne Brücke: R5 zieht TTL_OE# auf HIGH. Im Debug-Modus kein Funkgerät anschließen.</text>
+<text x="1080" y="1187" font-size="14" font-weight="400" text-anchor="start" fill="#52687a">D1/D2 nur hinter TTL-Jumpern. DCK: 1 = IO1, 2 = IO2, 3 = GND; keine VCC-Verbindung.</text>
+<text x="1080" y="1208" font-size="14" font-weight="400" text-anchor="start" fill="#a64929">Serienwiderstände sind Startwerte. TVS-Klemmung und Pegel unter Last am Prototyp prüfen.</text>
+<rect x="24" y="1252" width="1330" height="532" rx="4" fill="#fff" stroke="#aebbc5" stroke-width="1.4"/>
+<text x="44" y="1281" font-size="21" font-weight="700" text-anchor="start" fill="#223445">E · UART1 — Icom CI-V · U4 74LVC2G07GW-Q100 (TSSOP6)</text>
+<path d="M40 1294H1338" fill="none" stroke="#dbe3e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="385" y="1335" width="250" height="265" rx="4" fill="#f7fafb" stroke="#223445" stroke-width="1.4"/>
+<text x="510" y="1358" font-size="16" font-weight="700" text-anchor="middle" fill="#223445">U4 · 74LVC2G07-Q100</text>
+<path d="M385 1402h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="380" y="1395" font-size="12" font-weight="700" text-anchor="end" fill="#223445">1</text>
+<text x="396" y="1407" font-size="15" font-weight="400" text-anchor="start" fill="#223445">1A</text>
+<path d="M357 1402H315" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="310" y="1407" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">CIV_TX</text>
+<path d="M385 1448h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="380" y="1441" font-size="12" font-weight="700" text-anchor="end" fill="#223445">4</text>
+<text x="396" y="1453" font-size="15" font-weight="400" text-anchor="start" fill="#223445">2Y</text>
+<path d="M357 1448H315" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="310" y="1453" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">CIV_RX</text>
+<path d="M385 1510h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="380" y="1503" font-size="12" font-weight="700" text-anchor="end" fill="#223445">5</text>
+<text x="396" y="1515" font-size="15" font-weight="400" text-anchor="start" fill="#223445">VCC</text>
+<path d="M357 1510H315" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="310" y="1515" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">+3V3</text>
+<path d="M385 1555h-28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="380" y="1548" font-size="12" font-weight="700" text-anchor="end" fill="#223445">2</text>
+<text x="396" y="1560" font-size="15" font-weight="400" text-anchor="start" fill="#223445">GND</text>
+<path d="M357 1555H315" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="310" y="1560" font-size="14" font-weight="700" text-anchor="end" fill="#17633e">GND</text>
+<path d="M635 1402h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="640" y="1395" font-size="12" font-weight="700" text-anchor="start" fill="#223445">6</text>
+<text x="624" y="1407" font-size="15" font-weight="400" text-anchor="end" fill="#223445">1Y</text>
+<path d="M635 1448h28" fill="none" stroke="#223445" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="640" y="1441" font-size="12" font-weight="700" text-anchor="start" fill="#223445">3</text>
+<text x="624" y="1453" font-size="15" font-weight="400" text-anchor="end" fill="#223445">2A</text>
+<path d="M663 1402H750V1448H663" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="750" cy="1402" r="3.3" fill="#17633e"/>
+<path d="M750 1402H786" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="750" y="1385" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">CIV_BUS_INT</text>
+<path d="M786 1402H877.5 M923.5 1402H1015" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="877.5" y="1395" width="46" height="14" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="900.5" y="1389" font-size="13" font-weight="700" text-anchor="middle" fill="#223445">R17 · 0 Ω*</text>
+<path d="M1015 1402H1166" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1043" cy="1402" r="3.3" fill="#17633e"/>
+<text x="1086" y="1391" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">CIV_BUS</text>
+<rect x="1166" y="1369" width="159" height="110" rx="4" fill="#f7fafb" stroke="#223445" stroke-width="1.4"/>
+<text x="1245" y="1390" font-size="15" font-weight="700" text-anchor="middle" fill="#223445">J_CIV · 3,5 mm TS</text>
+<text x="1178" y="1407" font-size="14" font-weight="700" text-anchor="start" fill="#223445">TIP</text>
+<text x="1178" y="1453" font-size="14" font-weight="400" text-anchor="start" fill="#223445">SLEEVE</text>
+<path d="M1166 1448H1132" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1132 1448v8 m-12 0h24 m-19 5h14 m-11 5h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1000" y="1507" width="325" height="106" rx="4" fill="#f7fafb" stroke="#3569b0" stroke-width="1.4"/>
+<text x="1012" y="1527" font-size="15" font-weight="700" text-anchor="start" fill="#3569b0">D3 · TPD2E2U06 (DCK)</text>
+<text x="1012" y="1547" font-size="14" font-weight="400" text-anchor="start" fill="#223445">Pin 1  CIV_BUS</text>
+<text x="1012" y="1566" font-size="14" font-weight="400" text-anchor="start" fill="#223445">Pin 2  NC</text>
+<text x="1012" y="1587" font-size="14" font-weight="400" text-anchor="start" fill="#223445">Pin 3  GND</text>
+<path d="M1298 1580v8 m-12 0h24 m-19 5h14 m-11 5h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1043 1402V1507" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40" y="1322" font-size="15" font-weight="700" text-anchor="start" fill="#223445">UART1: GPIO47 TX / GPIO48 RX (vorgeschlagen, Modul/Netzliste prüfen)</text>
+<path d="M124 1370V1371 M124 1401V1402" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="117" y="1371" width="14" height="30" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="136" y="1383" font-size="13" font-weight="700" text-anchor="start" fill="#223445">R14</text>
+<text x="136" y="1399" font-size="13" font-weight="400" text-anchor="start" fill="#223445">10 kΩ</text>
+<text x="124" y="1361" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<text x="124" y="1421" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">CIV_TX</text>
+<path d="M124 1490V1508.5 M124 1538.5V1557" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="117" y="1508.5" width="14" height="30" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="136" y="1520.5" font-size="13" font-weight="700" text-anchor="start" fill="#223445">R15</text>
+<text x="136" y="1536.5" font-size="13" font-weight="400" text-anchor="start" fill="#223445">4,7 kΩ</text>
+<text x="124" y="1481" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<text x="124" y="1576" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">CIV_RX</text>
+<text x="40" y="1619" font-size="14" font-weight="400" text-anchor="start" fill="#52687a">R14 hält TX beim Reset HIGH; R15 erzeugt 3,3-V-RX-HIGH.</text>
+<text x="42" y="1635" font-size="16" font-weight="700" text-anchor="start" fill="#223445">CI-V-Pull-up aus +5 V · JP8 ab Werk geschlossen</text>
+<text x="56" y="1695" font-size="16" font-weight="700" text-anchor="start" fill="#17633e">+5V</text>
+<path d="M106 1690H170" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M170 1680L170 1700L191 1690Z M192 1679V1701 M192 1690H240" fill="none" stroke="#223445" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="181" y="1670" font-size="13" font-weight="700" text-anchor="middle" fill="#223445">D4 BAS70</text>
+<text x="181" y="1719" font-size="12" font-weight="400" text-anchor="middle" fill="#52687a">A1 → K3</text>
+<path d="M240 1690H286" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="294" cy="1690" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="294" y="1678" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">1</text>
+<circle cx="370" cy="1690" r="8" fill="#fff" stroke="#223445" stroke-width="2"/>
+<text x="370" y="1678" font-size="12" font-weight="700" text-anchor="middle" fill="#223445">2</text>
+<path d="M378 1690H430" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M294 1699v6H370v-6" stroke="#3569b0" stroke-width="2.3" stroke-dasharray="6 4" fill="none"/>
+<text x="332" y="1662" font-size="14" font-weight="700" text-anchor="middle" fill="#223445">JP8 · ON</text>
+<path d="M430 1690H522 M568 1690H660" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="522" y="1683" width="46" height="14" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="545" y="1677" font-size="13" font-weight="700" text-anchor="middle" fill="#223445">R16 · 10 kΩ</text>
+<text x="667" y="1695" font-size="14" font-weight="700" text-anchor="start" fill="#17633e">CIV_BUS</text>
+<text x="775" y="1674" font-size="14" font-weight="400" text-anchor="start" fill="#223445">D4 reduziert Rückspeisung in abgeschaltete +5-V-Schiene.</text>
+<text x="775" y="1698" font-size="14" font-weight="400" text-anchor="start" fill="#223445">Durchlassabfall: Pull-up-Pegel knapp unter +5 V.</text>
+<text x="775" y="1722" font-size="14" font-weight="400" text-anchor="start" fill="#223445">Jumper offen: nur Pull-up des Funkgeräts.</text>
+<text x="42" y="1753" font-size="14" font-weight="400" text-anchor="start" fill="#52687a">* R17: 0 Ω als Startwert; alternativ 47 Ω nach Messung des LOW-Pegels, Timing und ESD. CI-V ist Open Drain, kein RS232.</text>
+<rect x="1370" y="1252" width="806" height="532" rx="4" fill="#fff" stroke="#aebbc5" stroke-width="1.4"/>
+<text x="1390" y="1281" font-size="21" font-weight="700" text-anchor="start" fill="#223445">F · Pull-ups und Startzustände</text>
+<path d="M1386 1294H2160" fill="none" stroke="#dbe3e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1500 1336V1358 M1500 1388V1410" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1493" y="1358" width="14" height="30" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1512" y="1370" font-size="13" font-weight="700" text-anchor="start" fill="#223445">R1</text>
+<text x="1512" y="1386" font-size="13" font-weight="400" text-anchor="start" fill="#223445">10 kΩ</text>
+<text x="1500" y="1327" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<text x="1500" y="1429" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">CAT_EN#</text>
+<path d="M1740 1336V1358 M1740 1388V1410" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1733" y="1358" width="14" height="30" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1752" y="1370" font-size="13" font-weight="700" text-anchor="start" fill="#223445">R2</text>
+<text x="1752" y="1386" font-size="13" font-weight="400" text-anchor="start" fill="#223445">10 kΩ</text>
+<text x="1740" y="1327" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">CAT_PWRDOWN#</text>
+<path d="M1740 1410v8 m-12 0h24 m-19 5h14 m-11 5h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1980 1336V1358 M1980 1388V1410" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1973" y="1358" width="14" height="30" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1992" y="1370" font-size="13" font-weight="700" text-anchor="start" fill="#223445">R3</text>
+<text x="1992" y="1386" font-size="13" font-weight="400" text-anchor="start" fill="#223445">10 kΩ</text>
+<text x="1980" y="1327" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<text x="1980" y="1429" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">U0_RX</text>
+<path d="M1500 1466V1488 M1500 1518V1540" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1493" y="1488" width="14" height="30" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1512" y="1500" font-size="13" font-weight="700" text-anchor="start" fill="#223445">R4</text>
+<text x="1512" y="1516" font-size="13" font-weight="400" text-anchor="start" fill="#223445">10 kΩ</text>
+<text x="1500" y="1457" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<text x="1500" y="1559" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">U0_CTS</text>
+<path d="M1740 1466V1488 M1740 1518V1540" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1733" y="1488" width="14" height="30" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1752" y="1500" font-size="13" font-weight="700" text-anchor="start" fill="#223445">R5</text>
+<text x="1752" y="1516" font-size="13" font-weight="400" text-anchor="start" fill="#223445">10 kΩ</text>
+<text x="1740" y="1457" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<text x="1740" y="1559" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">TTL_OE#</text>
+<path d="M1980 1466V1488 M1980 1518V1540" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1973" y="1488" width="14" height="30" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1992" y="1500" font-size="13" font-weight="700" text-anchor="start" fill="#223445">R6</text>
+<text x="1992" y="1516" font-size="13" font-weight="400" text-anchor="start" fill="#223445">10 kΩ</text>
+<text x="1980" y="1457" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<text x="1980" y="1559" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">U0_TX</text>
+<path d="M1500 1596V1618 M1500 1648V1670" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1493" y="1618" width="14" height="30" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1512" y="1630" font-size="13" font-weight="700" text-anchor="start" fill="#223445">R7</text>
+<text x="1512" y="1646" font-size="13" font-weight="400" text-anchor="start" fill="#223445">10 kΩ</text>
+<text x="1500" y="1587" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<text x="1500" y="1689" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">U0_RTS</text>
+<path d="M1740 1596V1618 M1740 1648V1670" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1733" y="1618" width="14" height="30" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1752" y="1630" font-size="13" font-weight="700" text-anchor="start" fill="#223445">R8</text>
+<text x="1752" y="1646" font-size="13" font-weight="400" text-anchor="start" fill="#223445">100 kΩ</text>
+<text x="1740" y="1587" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<text x="1740" y="1689" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">TTL_RX_IN</text>
+<path d="M1980 1596V1618 M1980 1648V1670" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1973" y="1618" width="14" height="30" rx="0" fill="#fff" stroke="#17633e" stroke-width="1.4"/>
+<text x="1992" y="1630" font-size="13" font-weight="700" text-anchor="start" fill="#223445">R9</text>
+<text x="1992" y="1646" font-size="13" font-weight="400" text-anchor="start" fill="#223445">100 kΩ</text>
+<text x="1980" y="1587" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<text x="1980" y="1689" font-size="14" font-weight="700" text-anchor="middle" fill="#17633e">TTL_CTS_IN</text>
+<text x="1390" y="1755" font-size="14" font-weight="700" text-anchor="start" fill="#223445">Reset: CAT_EN# HIGH · PWRDOWN# LOW · TTL_OE# HIGH (JP7 CAT).</text>
+<rect x="24" y="1801" width="2152" height="251" rx="4" fill="#fff" stroke="#aebbc5" stroke-width="1.4"/>
+<text x="44" y="1830" font-size="21" font-weight="700" text-anchor="start" fill="#223445">G · Abblockung, Betriebsarten und GPIO-Zuordnung</text>
+<path d="M40 1843H2160" fill="none" stroke="#dbe3e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M160 1881V1902 M147 1902h26 M147 1914h26 M160 1914V1935" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="140" y="1903" font-size="14" font-weight="700" text-anchor="end" fill="#223445">C5</text>
+<text x="140" y="1921" font-size="13" font-weight="400" text-anchor="end" fill="#223445">100 nF</text>
+<text x="160" y="1872" font-size="13" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<path d="M160 1935v8 m-12 0h24 m-19 5h14 m-11 5h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="160" y="1976" font-size="13" font-weight="400" text-anchor="middle" fill="#223445">U1 Pin 19/18</text>
+<path d="M337 1881V1902 M324 1902h26 M324 1914h26 M337 1914V1935" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="317" y="1903" font-size="14" font-weight="700" text-anchor="end" fill="#223445">C6</text>
+<text x="317" y="1921" font-size="13" font-weight="400" text-anchor="end" fill="#223445">100 nF</text>
+<text x="337" y="1872" font-size="13" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<path d="M337 1935v8 m-12 0h24 m-19 5h14 m-11 5h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="337" y="1976" font-size="13" font-weight="400" text-anchor="middle" fill="#223445">U2 Pin 8/4</text>
+<path d="M514 1881V1902 M501 1902h26 M501 1914h26 M514 1914V1935" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="494" y="1903" font-size="14" font-weight="700" text-anchor="end" fill="#223445">C7</text>
+<text x="494" y="1921" font-size="13" font-weight="400" text-anchor="end" fill="#223445">100 nF</text>
+<text x="514" y="1872" font-size="13" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<path d="M514 1935v8 m-12 0h24 m-19 5h14 m-11 5h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="514" y="1976" font-size="13" font-weight="400" text-anchor="middle" fill="#223445">U3 Pin 8/4</text>
+<path d="M691 1881V1902 M678 1902h26 M678 1914h26 M691 1914V1935" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="671" y="1903" font-size="14" font-weight="700" text-anchor="end" fill="#223445">C8</text>
+<text x="671" y="1921" font-size="13" font-weight="400" text-anchor="end" fill="#223445">100 nF</text>
+<text x="691" y="1872" font-size="13" font-weight="700" text-anchor="middle" fill="#17633e">+3V3</text>
+<path d="M691 1935v8 m-12 0h24 m-19 5h14 m-11 5h8" fill="none" stroke="#17633e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="691" y="1976" font-size="13" font-weight="400" text-anchor="middle" fill="#223445">U4 Pin 5/2</text>
+<text x="42" y="2005" font-size="14" font-weight="400" text-anchor="start" fill="#52687a">C1–C8: X7R 16 V; C5–C8 je direkt an VCC/GND.</text>
+<text x="817" y="1864" font-size="15" font-weight="700" text-anchor="start" fill="#223445">Modus</text>
+<text x="1027" y="1864" font-size="15" font-weight="700" text-anchor="start" fill="#223445">JP1–6</text>
+<text x="1142" y="1864" font-size="15" font-weight="700" text-anchor="start" fill="#223445">JP7</text>
+<text x="1242" y="1864" font-size="15" font-weight="700" text-anchor="start" fill="#223445">GPIO41</text>
+<text x="1352" y="1864" font-size="15" font-weight="700" text-anchor="start" fill="#223445">GPIO42</text>
+<text x="817" y="1890" font-size="14" font-weight="400" text-anchor="start" fill="#223445">RS232 CAT</text>
+<text x="1027" y="1890" font-size="14" font-weight="400" text-anchor="start" fill="#223445">1–2</text>
+<text x="1142" y="1890" font-size="14" font-weight="400" text-anchor="start" fill="#223445">1–2</text>
+<text x="1242" y="1890" font-size="14" font-weight="400" text-anchor="start" fill="#223445">LOW</text>
+<text x="1352" y="1890" font-size="14" font-weight="400" text-anchor="start" fill="#223445">HIGH</text>
+<path d="M817 1898H1432" fill="none" stroke="#e4e9ec" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="817" y="1915" font-size="14" font-weight="400" text-anchor="start" fill="#223445">TTL CAT</text>
+<text x="1027" y="1915" font-size="14" font-weight="400" text-anchor="start" fill="#223445">2–3</text>
+<text x="1142" y="1915" font-size="14" font-weight="400" text-anchor="start" fill="#223445">1–2</text>
+<text x="1242" y="1915" font-size="14" font-weight="400" text-anchor="start" fill="#223445">LOW</text>
+<text x="1352" y="1915" font-size="14" font-weight="400" text-anchor="start" fill="#223445">LOW</text>
+<path d="M817 1923H1432" fill="none" stroke="#e4e9ec" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="817" y="1940" font-size="14" font-weight="400" text-anchor="start" fill="#223445">TTL Debug</text>
+<text x="1027" y="1940" font-size="14" font-weight="400" text-anchor="start" fill="#223445">2–3</text>
+<text x="1142" y="1940" font-size="14" font-weight="400" text-anchor="start" fill="#223445">2–3</text>
+<text x="1242" y="1940" font-size="14" font-weight="400" text-anchor="start" fill="#223445">HIGH</text>
+<text x="1352" y="1940" font-size="14" font-weight="400" text-anchor="start" fill="#223445">LOW</text>
+<path d="M817 1948H1432" fill="none" stroke="#e4e9ec" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="817" y="1965" font-size="14" font-weight="400" text-anchor="start" fill="#223445">AUS/Reset*</text>
+<text x="1027" y="1965" font-size="14" font-weight="400" text-anchor="start" fill="#223445">off*</text>
+<text x="1142" y="1965" font-size="14" font-weight="400" text-anchor="start" fill="#223445">1–2</text>
+<text x="1242" y="1965" font-size="14" font-weight="400" text-anchor="start" fill="#223445">HIGH</text>
+<text x="1352" y="1965" font-size="14" font-weight="400" text-anchor="start" fill="#223445">LOW</text>
+<path d="M817 1973H1432" fill="none" stroke="#e4e9ec" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="817" y="2010" font-size="13" font-weight="400" text-anchor="start" fill="#52687a">* Reset: JP1–6 bleiben gesteckt; AUS mechanisch = alle entfernt.</text>
+<text x="1480" y="1864" font-size="16" font-weight="700" text-anchor="start" fill="#223445">ESP32-S3 (gleichnamige Netze verbinden)</text>
+<text x="1480" y="1890" font-size="15" font-weight="700" text-anchor="start" fill="#17633e">U0_TX GPIO43 · U0_RX GPIO44</text>
+<text x="1480" y="1915" font-size="15" font-weight="700" text-anchor="start" fill="#17633e">U0_RTS GPIO18 · U0_CTS GPIO21</text>
+<text x="1480" y="1940" font-size="15" font-weight="700" text-anchor="start" fill="#17633e">CAT_EN# GPIO41 · CAT_PWRDOWN# GPIO42</text>
+<text x="1480" y="1965" font-size="15" font-weight="700" text-anchor="start" fill="#17633e">CIV_TX GPIO47 · CIV_RX GPIO48</text>
+<text x="1480" y="2007" font-size="13" font-weight="400" text-anchor="start" fill="#52687a">UART1 unabhängig von UART0 · CI-V-Echo / Kollision in Firmware.</text>
+<text x="24" y="2077" font-size="15" font-weight="700" text-anchor="start" fill="#a64929">Entwurf, lokale Bauteilnummern · 2 × PESD15VL2BT · 3 × TPD2E2U06 · ESD-Systemtest, Rückspeisung, Reset und Funkgerätepegel vor Freigabe prüfen.</text>
+</g>
+</svg>
