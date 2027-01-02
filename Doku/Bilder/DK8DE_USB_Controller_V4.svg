@@ -293,7 +293,7 @@
   </g>
 <g id="RP2354A-Erweiterung" font-family="Arial, sans-serif">
 <rect x="36" y="950" width="1528" height="366" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="56" y="980" font-size="21" font-weight="bold" fill="#1e293b">OPTIONALE ENCODER-ERWEITERUNG · Revision 1E2 (geplant)</text>
+<text x="56" y="980" font-size="21" font-weight="bold" fill="#1e293b">OPTIONALE ENCODER-ERWEITERUNG · Revision 1E1 (geplant)</text>
 <text x="56" y="1003" font-size="13" fill="#475569">Zweiter Hardware-I²C-Bus · unabhängig von OLED, PCF8575, PCA9955 und FRAM · bis zu 8 zusätzliche Encoder</text>
 <rect x="56" y="1020" width="272" height="240" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
 <text x="73" y="1048" font-size="18" font-weight="bold" fill="#2563eb">ESP32-S3 · I²C 1</text>
